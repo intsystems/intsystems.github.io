@@ -46,8 +46,8 @@ semesters:
         en: "Exam week for 3rd to 6th year students"
         ru: "Экзаменационная неделя для студентов 3-6 курсов"
       - date: 2026-12-19
-        en: "❗️ Credit on research work (be ready with paper/code/presentation)"
-        ru: "❗️ Зачет по исследовательской работе (научная статья/код/презентация)"
+        en: "❗️ Credit on research work (be ready with paper/code/presentation), [read this]({baseurl}/materials/nir-credit)"
+        ru: "❗️ Зачет по исследовательской работе (научная статья/код/презентация), [подробнее]({baseurl}/materials/nir-credit)"
       # - date: 2027-01-17
       #   en: "State exam for 6th year students"
       #   ru: "Госэкзамен для студентов 6 курса"
@@ -123,8 +123,8 @@ semesters:
         en: "13:00 conference and discussion of theses for 4th and 6th year students"
         ru: "13:00 конференция и обсуждение тезисов для студентов 4-го и 6-го курсов"
       - date: 2027-05-23
-        en: "15:00 (Saturday) Credit on research work for 3rd-6th year and postgraduate students"
-        ru: "15:00 (суббота) Зачет по научной работе для студентов 3-го-6-го курсов и аспирантов"
+        en: "15:00 (Saturday) Credit on research work for 3rd-6th year and postgraduate students, [read this]({baseurl}/materials/nir-credit)"
+        ru: "15:00 (суббота) Зачет по научной работе для студентов 3-го-6-го курсов и аспирантов, [подробнее]({baseurl}/materials/nir-credit)"
       - date: 2027-05-18
         date_end: 2027-05-24
         en: "Exam week for 3rd to 6th year students"

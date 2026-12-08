@@ -41,7 +41,7 @@ jobs:
             --exclude 'scopus\.com'
             --exclude 'mathnet\.ru'
             --exclude 'linkedin\.com'
-            '_i18n/**/*.md' '_blogs/*.md' '_people/*.md' '_course/*.md' '_data/*.yml' 'README.md'
+            '_i18n/**/*.md' '_blogs/*.md' '_people/*.md' '_course/*.md' '_data/**/*.yml' 'README.md'
           output: lychee/report.md
           fail: false
       - name: Find the open report issue

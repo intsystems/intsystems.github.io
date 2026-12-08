@@ -1,0 +1,90 @@
+{% comment %}
+  Materials table of a course from _data/courses/<id>.yml.
+
+  Parameters:
+    course — course id (file name in _data/courses/)
+    part   — "weeks" (lectures, seminars, recordings) or "homeworks"
+{% endcomment %}
+{%- assign data = site.data.courses[include.course] -%}
+{%- if include.part == "weeks" -%}
+<table class="course-materials">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>{% t course.date %}</th>
+      <th>{% t course.topic %}</th>
+      <th>{% t course.teacher %}</th>
+      <th>{% t course.lecture %}</th>
+      <th>{% t course.seminar %}</th>
+      <th>{% t course.recording %}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for w in data.weeks %}
+    {%- if w.block %}
+    <tr class="course-materials__block"><td colspan="7">{{ w.block[site.lang] | default: w.block.en }}</td></tr>
+    {%- endif %}
+    <tr>
+      <td>{{ w.week }}</td>
+      <td class="course-materials__date">{% include date_label.html date=w.date %}</td>
+      <td>{% if w.en %}{{ w[site.lang] | default: w.en }}{% else %}{% t course.tba %}{% endif %}</td>
+      <td>{% if w.teacher %}<a href="{{ site.baseurl }}/people/{{ w.teacher }}/">{% t people.{{ w.teacher }} %}</a>{% endif %}</td>
+      <td>{% if w.lecture %}{% capture label %}{% t course.lecture %}{% endcapture %}{% include course_file.html course=include.course path=w.lecture label=label %}{% endif %}</td>
+      <td>
+        {%- assign n = 0 -%}
+        {%- assign notebooks = w.seminars | where_exp: "s", "s contains '.ipynb'" -%}
+        {%- for s in w.seminars -%}
+          {%- unless forloop.first %}<br>{% endunless -%}
+          {%- if s contains '.ipynb' -%}
+            {%- assign n = n | plus: 1 -%}
+            {%- capture label %}{% t course.seminar %}{% if notebooks.size > 1 %} {{ n }}{% endif %}{% endcapture -%}
+          {%- else -%}
+            {%- capture label %}{% t course.notes %}{% endcapture -%}
+          {%- endif -%}
+          {% include course_file.html course=include.course path=s label=label %}
+        {%- endfor -%}
+      </td>
+      <td>
+        {%- for v in w.videos -%}
+          {%- unless forloop.first %}<br>{% endunless -%}
+          {%- if v.part -%}{%- capture label %}{% t course.{{ v.part }} %}{% endcapture -%}
+          {%- else -%}{%- capture label %}{% t course.recording %}{% endcapture -%}{%- endif -%}
+          <a href="{{ v.url }}" target="_blank">{{ label }}{% if v.year %} ({{ v.year }}){% endif %}</a>
+        {%- endfor -%}
+      </td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+{%- elsif include.part == "homeworks" -%}
+<table class="course-materials">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>{% t course.homework %}</th>
+      <th>{% t course.published %}</th>
+      <th>{% t course.deadline %}</th>
+      <th>{% t course.materials %}</th>
+      <th>{% t course.submit %}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for hw in data.homeworks %}
+    <tr>
+      <td>{{ hw.n }}</td>
+      <td>{{ hw[site.lang] | default: hw.en }}</td>
+      <td class="course-materials__date">{% include date_label.html date=hw.published %}</td>
+      <td class="course-materials__date">{% include date_label.html date=hw.deadline %}</td>
+      <td>
+        {%- for f in hw.files -%}
+          {%- unless forloop.first %}<br>{% endunless -%}
+          {%- assign label = f | split: '/' | last -%}
+          {% include course_file.html course=include.course path=f label=label %}
+        {%- endfor -%}
+      </td>
+      <td>{% if hw.form %}<a href="{{ hw.form }}" target="_blank">{% t course.submit %}</a>{% endif %}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+{%- endif -%}

@@ -1,0 +1,172 @@
+# Deep Learning course materials for the current year, rendered on
+# /course/deep_learning/ by _includes/course_materials.html.
+# Copied from the course repo README (fall 2026); from now on THIS file is the
+# source of the table — the course repo is only read, never edited.
+#
+# files     the repo and directories that scripts/fetch_course_files.py copies
+#           into files/courses/deep_learning/ at build time (gitignored);
+#           notebooks are also rendered to <name>.ipynb.html for the browser
+# grades    link to the grades sheet (a link only: the sheet holds student names)
+# weeks     {week, [block], date, teacher, en, ru, [lecture], [seminars], [videos]};
+#           block {en, ru} starts a group of rows; teacher = _people/ id; file paths are
+#           relative to the repo root; no `en` → "TBA"
+#           videos: {url, [part: lecture|seminar], [year]}
+# homeworks {n, published, deadline, en, ru, [files], [form]}
+
+files:
+  repo: intsystems/Deep-Learning-Course
+  ref: main
+  dirs: [lectures, seminars, homeworks]
+
+grades: https://docs.google.com/spreadsheets/d/1a3F0uq-wehHXin2d4ND1BUHpenyr895mQqtUcSu4FHQ/edit?gid=385572758#gid=385572758
+
+weeks:
+  - week: 1
+    block: {en: "Introduction to Neural Networks", ru: "Введение в нейронные сети"}
+    date: 2026-09-08
+    teacher: vladimirov_ea
+    en: "MLP, Backpropagation"
+    ru: "Многослойный персептрон, обратное распространение ошибки"
+    lecture: lectures/lecture-01.pdf
+    seminars: [seminars/Seminar_1_autodiff_impl.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=JhmIgkdTmAw"}]
+  - week: 2
+    date: 2026-09-15
+    teacher: vladimirov_ea
+    en: "Optimization, Regularization"
+    ru: "Оптимизация, регуляризация"
+    lecture: lectures/lecture-02.pdf
+    seminars: [seminars/Seminar_2_torch_intro.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=ISBiQuQoWdE", year: 2025}]
+  - week: 3
+    date: 2026-09-22
+    teacher: vladimirov_ea
+    en: "Initialization, Normalization, CNN"
+    ru: "Инициализация, нормализация, сверточные сети"
+    lecture: lectures/lecture-03.pdf
+    seminars: [seminars/Seminar_3_convolution.ipynb, seminars/Seminar_3_notes.pdf]
+  - week: 4
+    block: {en: "Natural Language Processing", ru: "Обработка естественного языка"}
+    date: 2026-09-29
+    teacher: kasiuk_va
+    en: "Intro to NLP, Word Embeddings"
+    ru: "Введение в NLP, векторные представления слов"
+    lecture: lectures/lecture-04.pdf
+    seminars: [seminars/seminar-04.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=BVJtUMOqiKM"}]
+  - week: 5
+    date: 2026-10-06
+    teacher: kasiuk_va
+    en: "RNN, LSTM, Attention, Transformer"
+    ru: "RNN, LSTM, механизм внимания, Transformer"
+    lecture: lectures/lecture-05.pdf
+    seminars: [seminars/seminar-05.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=E866_43YrcE"}]
+  - week: 6
+    date: 2026-10-13
+    teacher: kasiuk_va
+    en: "LLM, Fine-Tuning, LoRA, RAG, Agents"
+    ru: "Большие языковые модели, дообучение, LoRA, RAG, агенты"
+    lecture: lectures/lecture-06.pdf
+    videos: [{url: "https://www.youtube.com/watch?v=FGPzCFtiKsQ"}]
+  - week: 7
+    block: {en: "Computer Vision", ru: "Компьютерное зрение"}
+    date: 2026-10-20
+    teacher: dorin_dd
+    en: "Classification, Object Detection"
+    ru: "Классификация, детекция объектов"
+    lecture: lectures/lecture-07.pdf
+    seminars: [seminars/seminar-07.ipynb]
+    videos:
+      - {url: "https://www.youtube.com/live/WaMcQDVvR4Y", part: lecture}
+      - {url: "https://www.youtube.com/live/_F9TGFGVGBY", part: seminar}
+  - week: 8
+    date: 2026-10-27
+    teacher: dorin_dd
+    en: "Segmentation, Style Transfer"
+    ru: "Сегментация, перенос стиля"
+    lecture: lectures/lecture-08.pdf
+    seminars: [seminars/seminar-08-1.ipynb, seminars/seminar-08-2.ipynb]
+    videos:
+      - {url: "https://www.youtube.com/live/tHgqSVijlGA", part: lecture}
+      - {url: "https://www.youtube.com/live/5gowDNue8N8", part: seminar}
+  - week: 9
+    block: {en: "Generative Models", ru: "Генеративные модели"}
+    date: 2026-11-03
+    teacher: kiselev_ns
+    en: "Autoregression, VAE, GAN"
+    ru: "Авторегрессионные модели, VAE, GAN"
+    lecture: lectures/lecture-09.pdf
+    seminars: [seminars/seminar-09.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=vg1Vp-OYNEo"}]
+  - week: 10
+    date: 2026-11-10
+    teacher: kiselev_ns
+    en: "Diffusion Models, Flow Matching"
+    ru: "Диффузионные модели, Flow Matching"
+    lecture: lectures/lecture-10.pdf
+    seminars: [seminars/seminar-10.ipynb]
+    videos: [{url: "https://www.youtube.com/watch?v=YdHJ2SiZ0eo"}]
+  - week: 11
+    date: 2026-11-17
+    teacher: dorin_dd
+    en: "Multimodality, CLIP, BLIP, LLaVA, Qwen"
+    ru: "Мультимодальные модели, CLIP, BLIP, LLaVA, Qwen"
+    lecture: lectures/lecture-11.pdf
+    seminars: [seminars/seminar-11.ipynb]
+    videos: [{url: "https://www.youtube.com/live/Xzvfjw9xupQ"}]
+  - week: 12
+    block: {en: "Advanced Topics", ru: "Продвинутые темы"}
+    date: 2026-11-24
+    teacher: kasiuk_va
+    en: "Multi-armed Bandits, Bellman Equations, Monte Carlo Methods, TD Learning, Q-Learning"
+    ru: "Многорукие бандиты, уравнения Беллмана, методы Монте-Карло, TD-обучение, Q-обучение"
+  - week: 13
+    date: 2026-12-01
+    teacher: kiselev_ns
+    en: "Quantization, Pruning, Distillation, KV-Cache, Flash Attention"
+    ru: "Квантизация, прунинг, дистилляция, KV-cache, Flash Attention"
+    lecture: lectures/lecture-13.pdf
+    seminars: [seminars/seminar-13.ipynb]
+    videos: [{url: "https://www.youtube.com/live/76aLQSOTgWE"}]
+  - week: 14
+    date: 2026-12-08
+    teacher: kravatskiy_ay
+    en: "Theoretical Foundations of Deep Learning"
+    ru: "Теоретические основы глубокого обучения"
+
+homeworks:
+  - n: 1
+    published: 2026-09-09
+    deadline: 2026-09-30
+    en: "Autograd implementation"
+    ru: "Реализация автоматического дифференцирования"
+    form: https://forms.gle/ypn2sFsE9MrEJTi2A
+  - n: 2
+    published: 2026-10-11
+    deadline: 2026-10-25
+    en: "Image captioning"
+    ru: "Генерация подписей к изображениям"
+    form: https://forms.gle/BDhrdhK9dWsKgiNV6
+  - n: 3
+    published: 2026-11-01
+    deadline: 2026-11-15
+    en: "Image segmentation"
+    ru: "Сегментация изображений"
+    form: https://forms.gle/Wbvh3Eka5NbQKpRbA
+  - n: 4
+    published: 2026-11-10
+    deadline: 2026-11-24
+    en: "Classifier guidance for flow matching"
+    ru: "Classifier guidance для Flow Matching"
+    files:
+      - homeworks/homework-04/homework-04.ipynb
+      - homeworks/homework-04/evaluator-fashionmnist.pt
+      - homeworks/homework-04/evaluator-kmnist.pt
+    form: https://forms.gle/dWrC78vkcMXGcErU9
+  - n: 5
+    published: 2026-11-01
+    deadline: 2026-12-13
+    en: "Multi-armed bandits and CartPole"
+    ru: "Многорукие бандиты и CartPole"
+    form: https://forms.gle/FcD2c6pfHkZ1bHTKA

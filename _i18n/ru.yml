@@ -22,7 +22,9 @@ site:
       students: Студенты
       courses: Курсы
       admission: Поступающим
-      materials: Материалы
+      for_students: Студентам
+      research: Наука
+      nir_credit: Зачет по НИР
       nir: Отчеты НИР
       thesis: Дипломы
       blog: Блог
@@ -137,8 +139,8 @@ titles:
   course: Курсы
   people: Преподаватели
   students: Студенты
-  materials: Материалы
   nir: Отчеты НИР
+  nir_credit: Зачет по НИР
   scholarship: Стипендии
   conferences: Список конференций
   thesis: Дипломы
@@ -180,6 +182,17 @@ course:
   website: Страница курса
   lecture: Лекция
   seminar: Семинар
+  notes: Конспект
+  recording: Запись
+  date: Дата
+  topic: Тема
+  teacher: Преподаватель
+  homework: Задание
+  published: Выдано
+  deadline: Срок сдачи
+  materials: Материалы
+  submit: Сдать
+  tba: Будет объявлено
 
 schedule:
   time: Время

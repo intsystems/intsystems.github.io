@@ -1,34 +1,50 @@
 ### About
 
-This course provides a comprehensive exploration of modern deep learning techniques, from foundational concepts to advanced topics.
+The course provides a comprehensive overview of modern deep learning: from the multilayer perceptron and backpropagation to large language, diffusion, and multimodal models.
+Every week has a lecture and a seminar; at the seminars, the models are implemented in PyTorch.
 
-### Syllabus
+Lecture slides, seminar notebooks, recordings, and homeworks are in the [tables below](#materials); current grades are in the [grades sheet]({{ site.data.courses.deep_learning.grades }}).
+Class times are in the [schedule]({{ site.baseurl }}/education).
 
-1. MLP, Backpropagation
-2. Optimization, Regularization
-3. Initialization, Normalization, CNN
-4. Introduction to Natural Language Processing, Word Embeddings
-5. RNN, LSTM, Attention, Transformer
-6. Classification, Object Detection
-7. Segmentation
-8. Multi-armed Bandits, Bellman Equations, Monte Carlo Methods, TD Learning, Q-Learning
-9. Planning and Double Learning, Policy Improvement, Policy Gradient
-10. Autoregression, VAE, GAN
-11. Diffusion, Flow Matching
-12. LLMs, Fine-tuning, LoRA, RAG, Agents
-13. Multi-modal Models, CLIP, Qwen-VL
-14. Quantization, Pruning, Distillation, KV-Cache, Flash Attention
+### Topics
 
-### Labworks
+- **Introduction to neural networks:** MLP, backpropagation, initialization, optimization, regularization, CNN.
+- **Natural language processing:** word embeddings, RNN, LSTM, attention, Transformer, LLM, fine-tuning, LoRA, RAG, agents.
+- **Computer vision:** classification, object detection, segmentation, style transfer.
+- **Generative models:** autoregressive models, VAE, GAN, diffusion models, flow matching, multimodal models (CLIP, BLIP, LLaVA, Qwen-VL).
+- **Advanced topics:** reinforcement learning, deep learning theory, acceleration (quantization, pruning, distillation, KV-cache, Flash Attention).
 
-6 homeworks on practical implementation of Deep Learning models.
+### Materials
+
+Notebooks open in the browser; next to each are the source `.ipynb` and a link to run it in Colab.
+
+{% include course_materials.html course="deep_learning" part="weeks" %}
+
+### Homeworks
+
+{% include course_materials.html course="deep_learning" part="homeworks" %}
 
 ### Grading
 
-6 homeworks give 70 points in total + an exam for 30 points. Final score: `min(round(#points/10), 10)`.
+| Component | Points |
+| :-- | :-: |
+| 14 in-class quizzes | 14 |
+| 5 homeworks | 50 |
+| Oral exam | 40 |
+| **Maximum** | **104** |
+
+Final grade: `min(round(points / 10), 10)`.
+Current points are in the [grades sheet]({{ site.data.courses.deep_learning.grades }}).
 
 ### Prerequisites
 
-- Probability Theory + Statistics
-- Machine Learning
+- Probability theory and statistics
+- Machine learning
 - Python
+
+### Previous Years
+
+[2025](https://github.com/intsystems/Deep-Learning-Course/tree/course-2025),
+[2024](https://github.com/intsystems/Deep-Learning-Course/tree/course-2024),
+[2023](https://github.com/intsystems/Deep-Learning-Course/tree/course-2023),
+[2022](https://github.com/intsystems/Deep-Learning-Course/tree/course-2022).
