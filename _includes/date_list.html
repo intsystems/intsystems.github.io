@@ -12,15 +12,7 @@
 {%- for item in include.items -%}
   {%- assign ts = item.date | date: '%s' -%}
   {%- if include.upcoming_only and ts < today -%}{%- continue -%}{%- endif -%}
-  {%- assign month_no = item.date | date: '%-m' -%}
-  {%- capture month %}{% t months.m{{ month_no }} %}{% endcapture -%}
-  {%- assign day = item.date | date: '%-d' -%}
-  {%- if item.date_end -%}
-    {%- assign day_end = item.date_end | date: '%-d' -%}
-    {%- assign day = day | append: '-' | append: day_end -%}
-  {%- endif -%}
-  {%- if site.lang == 'ru' -%}{%- assign label = day | append: ' ' | append: month -%}
-  {%- else -%}{%- assign label = month | append: ' ' | append: day -%}{%- endif -%}
+  {%- capture label %}{% include date_label.html date=item.date date_end=item.date_end %}{% endcapture -%}
   {%- assign text = item[site.lang] | default: item.en | replace: '{baseurl}', site.baseurl | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
   <li><strong>{{ label }}:</strong> {{ text }}</li>
 {%- endfor -%}

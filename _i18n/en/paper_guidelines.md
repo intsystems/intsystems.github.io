@@ -30,6 +30,22 @@ On this page, you will find guidelines for writing scientific papers, choosing p
 2. Antiplagiat check report
 3. External reviewer's report (for Master's degrees)
 
+#### Thesis Requirements {#thesis-requirements}
+
+1. Novelty and relevance of the research.
+2. Scientific rigor and reliability of the results.
+3. Theoretical and practical significance of the results.
+4. Personal contribution to the results presented for defense.
+5. Unity of the work and a narrow research focus.
+
+About bachelor's and master's theses:
+
+1. We have no requirements for the length of the work, but we do require a beautiful mathematical idea and high quality of the work.
+2. **Therefore, AI slop and traces of AI-generated text are unacceptable.**
+3. The narrower the focus of the work, the easier it is to make it high quality.
+4. Model accuracy in the computational experiment does not matter. What matters is the reliability of the result presented for defense.
+5. Get the title of your thesis approved as early as possible.
+
 #### Scope and Content of the Final Qualifying Work (FQW)
 
 For the recommended scope, please read the [MIPT Regulations on FQW Defense](https://mipt.ru/docs/download.php?code=prikaz_ob_utverzhdenii_polozheniya_o_vypusknoy_kvalikafitsionnoy_rabote_studentov_mfti_49_1_ot_21_01). A mandatory volume is not defined.

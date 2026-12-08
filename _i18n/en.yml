@@ -22,7 +22,9 @@ site:
       students: Students
       courses: Courses
       admission: Admission
-      materials: Materials
+      for_students: For Students
+      research: Research
+      nir_credit: Research Credit
       nir: Research Reports
       thesis: Theses
       blog: Blog
@@ -137,8 +139,8 @@ titles:
   course: Course
   people: People
   students: Students
-  materials: Materials
   nir: Research Reports
+  nir_credit: Research work credit
   scholarship: Scholarships
   conferences: Conferences on scientific topics of the department
   thesis: Theses
@@ -180,6 +182,17 @@ course:
   website: Course Website
   lecture: Lecture
   seminar: Seminar
+  notes: Notes
+  recording: Recording
+  date: Date
+  topic: Topic
+  teacher: Instructor
+  homework: Homework
+  published: Published
+  deadline: Deadline
+  materials: Materials
+  submit: Submit
+  tba: TBA
 
 schedule:
   time: Time

@@ -1,0 +1,16 @@
+{% comment %}
+  Link to one course file copied by scripts/fetch_course_files.py.
+  Notebooks open as rendered HTML, with the raw .ipynb and Colab next to them.
+
+  Parameters:
+    path   — file path relative to the course repo root (as in _data/courses/<id>.yml)
+    course — course id
+    label  — link text
+{% endcomment %}
+{%- assign data = site.data.courses[include.course] -%}
+{%- assign url = site.baseurl_root | append: '/files/courses/' | append: include.course | append: '/' | append: include.path -%}
+{%- if include.path contains '.ipynb' -%}
+<a href="{{ url }}.html" target="_blank">{{ include.label }}</a> <span class="course-file-extra">(<a href="{{ url }}" download>.ipynb</a>, <a href="https://colab.research.google.com/github/{{ data.files.repo }}/blob/{{ data.files.ref }}/{{ include.path }}" target="_blank">Colab</a>)</span>
+{%- else -%}
+<a href="{{ url }}" target="_blank">{{ include.label }}</a>
+{%- endif -%}

@@ -63,6 +63,17 @@ jobs:
           xargs -0 -r jpegoptim --max=82 --strip-all --quiet < /tmp/jpg.list
           xargs -0 -r -n 50 pngquant --quality=70-90 --speed 1 --ext .png --force --skip-if-larger < /tmp/png.list || true
           du -sh images
+      # Course materials (lecture PDFs, notebooks rendered to HTML) are read
+      # from the course repos listed in _data/courses/*.yml, not committed here;
+      # the daily rebuild picks up new files.
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch course materials
+        run: |
+          pip install --quiet pyyaml nbconvert
+          python3 scripts/fetch_course_files.py
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

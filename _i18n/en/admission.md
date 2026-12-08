@@ -157,10 +157,7 @@ Your research qualifications are your primary goal at the department. The depart
 
 Scientific collaboration and exchange of ideas are the foundation of research work. Do not hesitate to write to researchers and tell them about yourself, your results, and your plans. The purpose of your research advisor is to show you the right direction for research, provide a topic, and formulate a problem in general terms. Keep in mind that the advisor works in their own field. How can you learn about their field? Go to [scholar.google.com](https://scholar.google.com/scholar?q=Vadim+Strijov&hl=en&as_sdt=0%2C5&as_ylo=2022&as_yhi=2019), enter the advisor's name, and review their work from recent years. Ask your advisor for a research task.
 
-Requirements for a research advisor:
-
-1. Doctor of Science (D.Sc.) or Candidate of Science (Ph.D.),
-2. Works in the department's field and maintains contact with the department.
+Requirements for a research advisor are listed on the [research work credit page]({{ site.baseurl }}/materials/nir-credit#advisors).
 
 The department cannot assign you a research advisor. You must find one through communication and agreement on joint work. When searching for research advisors, tell them about yourself: your qualifications, achievements, research papers, and plans.
 

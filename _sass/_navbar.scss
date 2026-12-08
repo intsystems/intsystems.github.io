@@ -103,7 +103,7 @@
   padding: 3px;
 }
 
-@media (min-width: $lt-width) {
+@media (min-width: $md-width + 1px) {
   .navbar-center {
     float: none;
     margin: 0 auto;
@@ -112,6 +112,11 @@
     > li {
       float: none;
       display: inline-block;
+
+      > a {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
     }
   }
 }
@@ -167,6 +172,7 @@
 
   ul li a {
     padding: 8px 20px;
+    white-space: nowrap;
   }
 }
 
@@ -263,8 +269,8 @@ a.navbar-social {
   }
 }
 
-// Мобильная раскладка
-@media (max-width: $lt-width) {
+// Collapsed (hamburger) layout up to $md-width, same breakpoint as _bootstrap_shim.scss
+@media (max-width: $md-width) {
   .navbar {
     min-height: auto;
     padding: 0;

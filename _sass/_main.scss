@@ -545,3 +545,9 @@ a.social-link--text {
     top: 0.5rem;
   }
 }
+
+// Unfinished content marker: <span class="todo">TODO: ...</span>
+.todo {
+  color: #e00000;
+  font-weight: 700;
+}

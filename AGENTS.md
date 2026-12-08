@@ -51,6 +51,8 @@ Never add a person/course without registering its display name in BOTH `en.yml` 
 | `redirects/*.md` | Front-matter-only stubs with `layout: redirect` that keep old URLs alive (`permalink:` old, `redirect:` new) |
 | `_data/schedule.yml` | THE schedule: semesters (dates, key dates in EN+RU, timetables). Rendered on `/education/` by `_includes/schedule.html` → `schedule_semester.html` → `schedule_table.html` / `date_list.html`; admission-tagged dates also on `/admission/` via `admission_dates.html` |
 | `_data/conferences.yml` | Conference deadlines for `/materials/conferences/`; entries with `ccfddl:` are auto-refreshed weekly from ccfddl/ccf-deadlines by `scripts/update_data.py` |
+| `_data/courses/<id>.yml` | Per-course materials of the current year (weeks: date, topic EN/RU, lecture, seminars, recordings; homeworks: dates, files, form; `grades` link). Rendered on the course page by `_includes/course_materials.html` (+ `course_file.html`). Hand-edited; the course repo is never edited |
+| `files/courses/<id>/` | Lecture PDFs, notebooks (+ `.ipynb.html` renders), homework files — NOT committed (gitignored): `scripts/fetch_course_files.py` copies them from the repo in `files:` of the course data file before every build (deploy workflow); locally run `uv run --python 3.12 --with pyyaml --with nbconvert scripts/fetch_course_files.py` first, else the links 404. Files over 50 MB are skipped |
 | `_data/stats.yml` | Home page numbers (GitHub repo count), auto-refreshed weekly by `scripts/update_data.py` |
 | `scripts/update_data.py` | Data refresh script run by `.github/workflows/refresh-data.yml` (commits to `_data/`, then triggers a deploy) |
 | `_data/research_topics.yml` | Research map taxonomy (5 directions → topics, EN/RU names, optional `open_problems`) and per-work topic tags — hand-edited |
@@ -140,6 +142,9 @@ To track a new conference add an entry with `ccfddl: <dir>/<file>` from https://
   Icons: `<i class="fa fa-NAME"></i>` / `<i class="ai ai-NAME"></i>` markup still works, but only for the classes defined in `_sass/_icons.scss` — to add a new icon, add its SVG there as a mask.
 - MathJax loads only on `layout: blog` pages or pages with `math: true`; mermaid only on `blog` layout or `mermaid: true` (see conditions in `_layouts/default.html`).
 - No inline `style="..."` in markup — every visual rule lives in `_sass/`.
+  Unfinished content is marked `<span class="todo">TODO: ...</span>` (bold red, `_sass/_main.scss`); `grep -rn 'class="todo"' _i18n` lists what is still open.
   Home page sections use dedicated classes in `_sass/_home.scss` (`.hero*`, `.stats*`, `.research-*`, `.tag-list`, `.fullwidth-figure`); person cards and social links are includes, never copy-pasted markup.
+- The top menu (`nav.pages` in `_config.yml`) is grouped by audience: For Students ▾, Research ▾, People ▾; menu items are not tied to URLs — every page keeps its `/materials/...` permalink, so regrouping needs no redirects.
+  The menu collapses into the hamburger up to `$md-width` (1152px), the same width where the logo and the language/social block hide (`_sass/_navbar.scss`, `_sass/_bootstrap_shim.scss`); the expanded menu needs about 700px (EN) / 725px (RU) plus the logo and that block, so check 1153px after adding a top-level item.
 - Responsive container widths come from the `$container-widths` map in `_sass/_variables.scss` — change breakpoint behavior there, not in per-file media queries.
 - EN and RU `index.md` must keep identical markup (only text differs, plus the `hero__title--sm` modifier on RU for the longer title).

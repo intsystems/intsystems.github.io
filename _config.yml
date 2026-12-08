@@ -52,7 +52,7 @@ plugins:
 languages: ["en", "ru"]
 
 exclude_from_localizations:
-  ["images", "favicon.ico", "javascript", "style.scss", "fonts"]
+  ["images", "favicon.ico", "javascript", "style.scss", "fonts", "files"]
 
 default_locale_in_subfolder: False
 
@@ -65,6 +65,47 @@ nav:
     - id: "education"
       href: "/education"
       name: site.nav.names.education
+    - id: "courses"
+      href: "/course"
+      name: site.nav.names.courses
+    - id: "for_students"
+      href: "/materials/nir-credit"
+      name: site.nav.names.for_students
+      dropdown:
+        - id: "nir_credit"
+          href: "/materials/nir-credit"
+          name: site.nav.names.nir_credit
+        - id: "paper_guidelines"
+          href: "/materials/paper_guidelines"
+          name: site.nav.names.paper_guidelines
+        - id: "templates"
+          href: "/materials/templates"
+          name: site.nav.names.templates
+        - id: "conferences"
+          href: "/materials/conferences"
+          name: site.nav.names.conferences
+        - id: "scholarship"
+          href: "/materials/scholarship"
+          name: site.nav.names.scholarship
+    - id: "research"
+      href: "/materials/research-map"
+      name: site.nav.names.research
+      dropdown:
+        - id: "research_map"
+          href: "/materials/research-map"
+          name: site.nav.names.research_map
+        - id: "nir"
+          href: "/materials/nir"
+          name: site.nav.names.nir
+        - id: "thesis"
+          href: "/materials/thesis"
+          name: site.nav.names.thesis
+        - id: "seminars"
+          href: "/materials/seminars"
+          name: site.nav.names.seminars
+        - id: "blog"
+          href: "/materials/blog"
+          name: site.nav.names.blog
     - id: "people"
       href: "/instructors"
       name: site.nav.names.people
@@ -75,46 +116,18 @@ nav:
         - id: "students"
           href: "/students"
           name: site.nav.names.students
-    - id: "courses"
-      href: "/course"
-      name: site.nav.names.courses
     - id: "admission"
       href: "/admission"
       name: site.nav.names.admission
-    - id: "materials"
-      href: "/materials"
-      name: site.nav.names.materials
-      dropdown:
-        - id: "nir"
-          href: "/materials/nir"
-          name: site.nav.names.nir
-        - id: "thesis"
-          href: "/materials/thesis"
-          name: site.nav.names.thesis
-        - id: "research_map"
-          href: "/materials/research-map"
-          name: site.nav.names.research_map
-        - id: "blog"
-          href: "/materials/blog"
-          name: site.nav.names.blog
-        - id: "seminars"
-          href: "/materials/seminars"
-          name: site.nav.names.seminars
-        - id: "scholarship"
-          href: "/materials/scholarship"
-          name: site.nav.names.scholarship
-        - id: "paper_guidelines"
-          href: "/materials/paper_guidelines"
-          name: site.nav.names.paper_guidelines
-        - id: "templates"
-          href: "/materials/templates"
-          name: site.nav.names.templates
-        - id: "conferences"
-          href: "/materials/conferences"
-          name: site.nav.names.conferences
 
 # Scopes
 defaults:
+  # Course materials fetched at build time (scripts/fetch_course_files.py):
+  # rendered notebooks are files, not site pages, so keep them out of the sitemap
+  - scope:
+      path: "files"
+    values:
+      sitemap: false
   - scope:
       path: ""
     values:

@@ -1,0 +1,15 @@
+{% comment %}
+  A date as "September 2" (EN) / "2 сентября" (RU); with date_end (same month) "September 2-5" / "2-5 сентября".
+
+  Parameters:
+    date      — the date
+    date_end  — optional last day of a range
+{% endcomment %}
+{%- assign month_no = include.date | date: '%-m' -%}
+{%- capture month %}{% t months.m{{ month_no }} %}{% endcapture -%}
+{%- assign day = include.date | date: '%-d' -%}
+{%- if include.date_end -%}
+  {%- assign day_end = include.date_end | date: '%-d' -%}
+  {%- assign day = day | append: '-' | append: day_end -%}
+{%- endif -%}
+{%- if site.lang == 'ru' %}{{ day }} {{ month }}{% else %}{{ month }} {{ day }}{% endif -%}
