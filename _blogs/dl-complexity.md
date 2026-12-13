@@ -1,10 +1,13 @@
----
+<img width="134" height="511" alt="image" src="https://github.com/user-attachments/assets/07d1493b-f456-4459-9938-9edb9ceaf4b1" />---
 edit: true
 title: How complex is your neural network?
 lang: en
 date: '2026-12-13'
 read_time: 6
 authors:
+- Pavel Alyabushev
+- Sergey Dementiev
+- Vladimir Kurdyukov
 - Georgii Chirkov
 summary: A hands-on look at AIC, BIC and minimum description length with the DL Complexity
   library, comparing model complexity, memorization and quantization.
