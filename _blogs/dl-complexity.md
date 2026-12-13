@@ -1,4 +1,4 @@
-<img width="134" height="511" alt="image" src="https://github.com/user-attachments/assets/07d1493b-f456-4459-9938-9edb9ceaf4b1" />---
+---
 edit: true
 title: How complex is your neural network?
 lang: en
