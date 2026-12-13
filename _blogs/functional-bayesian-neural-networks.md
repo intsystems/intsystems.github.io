@@ -103,7 +103,7 @@ At each step, draw a labelled mini-batch $B$ and extra inputs $M$, sample functi
 
 $$\frac{1}{|B|}\sum_{(x,y)\in B}\mathbb E_q[\log p(y\mid f(x))]-\lambda\,\mathrm{KL}(q(f_X)\Vert p(f_X)).$$
 
-The authors use $\lambda=1/|B|$ rather than $1/N$ ($N$ is the dataset size), strengthening regularization because the finite KL underestimates the full KL. The network can still use independent Gaussian weights because the functional objective changes the loss rather than requiring a different architecture.
+The authors use $\lambda=1/\lvert B\rvert$ rather than $1/N$ ($N$ is the dataset size), strengthening regularization because the finite KL underestimates the full KL. The network can still use independent Gaussian weights because the functional objective changes the loss rather than requiring a different architecture.
 
 ## Does it work beyond toy examples?
 
