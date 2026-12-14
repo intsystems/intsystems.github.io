@@ -140,10 +140,10 @@ conferences:
   full_name: Conference on Uncertainty in Artificial Intelligence
   rank: A
   active: true
-  submission_deadline: '2026-02-25'
-  conference_date: '2026-08-18'
-  location: Amsterdam, Netherlands (Hybrid)
-  website: https://www.auai.org/uai2026/
+  submission_deadline: '2027-02-26'
+  conference_date: '2027-08-17'
+  location: Toronto, Canada
+  website: https://www.auai.org/uai2027/
 - name: NAACL
   ccfddl: AI/naacl
   full_name: Annual Conference of the North American Chapter of the Association for Computational Linguistics
@@ -179,8 +179,18 @@ conferences:
   full_name: ACM Conference on Recommender Systems
   rank: A
   active: true
+  submission_deadline: '2027-04-08'
+  abstract_deadline: '2027-04-01'
+  conference_date: '2027-08-23'
+  location: Honolulu, O‘ahu, Hawaii, USA
+  website: https://recsys.acm.org/recsys27/
 - name: ECML-PKDD
   ccfddl: DB/pkdd
   full_name: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases
   rank: A
   active: true
+  submission_deadline: '2027-03-12'
+  abstract_deadline: '2027-03-05'
+  conference_date: '2027-08-30'
+  location: Eindhoven, The Netherlands
+  website: https://ecmlpkdd.org/2027/
