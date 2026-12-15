@@ -16,8 +16,6 @@ tags:
 cover: /images/blog/rodeo/Mem.jpeg
 ---
 
-![Overview of the discrete Stein operator idea]({{ site.baseurl_root }}/images/blog/rodeo/Mem.jpeg)
-
 Modern deep learning thrives on a remarkably simple engine: compose millions of smooth, differentiable functions together, compute a scalar loss at the end, and let automatic differentiation propagate gradients backward through every single weight. As long as every operation on the path from input to loss is continuous, gradient descent works like magic.
 
 The moment your neural network has to make a **discrete choice**, that smooth highway hits a brick wall.
