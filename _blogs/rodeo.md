@@ -5,14 +5,14 @@ lang: en
 date: 2026-12-15
 read_time: 8
 authors:
-- Lina Gorbunova
+  - Lina Gorbunova
 summary: "Backpropagating through discrete random variables usually feels like steering a car in a hurricane. Here is how RODEO uses Markov chains and Stein operators to calm the storm - without extra evaluations of the target function or biased approximations."
 tags:
-- discrete Stein operators
-- gradient estimation
-- RODEO
-- variance reduction
-- discrete VAEs
+  - discrete Stein operators
+  - gradient estimation
+  - RODEO
+  - variance reduction
+  - discrete VAEs
 cover: /images/blog/rodeo/Mem.jpeg
 ---
 
@@ -29,7 +29,9 @@ Think about how pervasive discrete latent variables and discrete actions actuall
 
 In all of these settings, the core mathematical problem looks deceptively clean. We have a parametric discrete distribution $q_\eta(x)$ - for example, a neural network encoder outputting logits $\eta$ for $d$ binary or categorical variables $x$ — and we want to minimize (or maximize) an expected objective:
 
-$$\mathcal{L}(\eta) = \mathbb{E}_{x \sim q_\eta}\big[f(x)\big].$$
+$$
+\mathcal{L}(\eta) = \mathbb{E}_{x \sim q_\eta}\big[f(x)\big].
+$$
 
 To train the parameters $\eta$ with Adam or SGD, we need the gradient $\nabla_\eta \mathcal{L}(\eta)$.
 
@@ -47,15 +49,19 @@ When $x$ is discrete, sampling involves step functions or $\arg\max$ operations 
 1. **Biased Continuous Relaxations (Gumbel-Softmax / Concrete):** You replace discrete samples with continuous approximations controlled by a temperature parameter $\tau$. While gradients flow smoothly, you pay two heavy prices: first, the gradient is *biased*, which can degrade final test performance or cause discretization gaps at inference time; second, many real-world objectives $f(x)$ (such as executing code, querying a simulator, or indexing a lookup table) are only defined on strict discrete inputs and cannot be evaluated on soft probability vectors.
 2. **Unbiased Score-Function Estimators (REINFORCE):** By applying the log-derivative trick, we obtain an estimator that requires zero differentiability of $f(x)$ and stays strictly unbiased:
 
-$$\nabla_\eta \mathbb{E}_{q_\eta}\big[f(x)\big] = \mathbb{E}_{q_\eta}\Big[f(x)\,\nabla_\eta \log q_\eta(x)\Big].$$
+   $$
+   \nabla_\eta \mathbb{E}_{q_\eta}\big[f(x)\big] = \mathbb{E}_{q_\eta}\Big[f(x)\,\nabla_\eta \log q_\eta(x)\Big].
+   $$
 
 The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ purely as a scalar reward without knowing how $f$ behaves on neighboring states, individual gradient estimates bounce around wildly. Training becomes agonizingly slow, requires tiny learning rates or huge batch sizes, and frequently stalls in poor local optima.
 
 ## Why Control Variates Matter — And Where Existing Ones Fall Short
 
-The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero ($\mathbb{E}_{q_\eta}[c(x)] = 0$), so subtracting it leaves the expected gradient untouched:
+The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero (\(\mathbb{E}&#95;{q_\eta}[c(x)] = 0\), so subtracting it leaves the expected gradient untouched:
 
-$$\hat{g}(x) = f(x)\,\nabla_\eta \log q_\eta(x) - c(x), \qquad \mathbb{E}_{q_\eta}[\hat{g}(x)] = \nabla_\eta \mathbb{E}_{q_\eta}[f(x)].$$
+$$
+\hat{g}(x) = f(x)\,\nabla_\eta \log q_\eta(x) - c(x), \qquad \mathbb{E}_{q_\eta}[\hat{g}(x)] = \nabla_\eta \mathbb{E}_{q_\eta}[f(x)].
+$$
 
 If $c(x)$ is strongly positively correlated with $f(x)\nabla_\eta \log q_\eta(x)$, the variance $\text{Var}(\hat{g}(x))$ drops dramatically.
 
@@ -75,11 +81,15 @@ When a Markov chain sits in stationary equilibrium, a fundamental balance law ho
 
 Now suppose we assign a numerical score $h(x)$ to every room $x$ using a cheap, fast neural network that approximates our expensive objective $f(x)$. Standing in room $x$, we look through all connected doorways to neighboring rooms $y$ and compute the rate-weighted net change in $h$:
 
-$$(\mathcal{A}h)(x) = \sum_{y \neq x} A_{xy}\Big(h(y) - h(x)\Big).$$
+$$
+(\mathcal{A}h)(x) = \sum_{y \neq x} A_{xy}\Big(h(y) - h(x)\Big).
+$$
 
 Because the underlying random walk is in equilibrium under $q(x)$, every jump $x \to y$ contributing $+A_{xy}(h(y)-h(x))$ is balanced in expectation by reverse transitions. As a result, for *any* bounded function $h(x)$ whatsoever, the average of $(\mathcal{A}h)(x)$ across $x \sim q(x)$ is **identically zero**:
 
-$$\mathbb{E}_{x \sim q}\big[(\mathcal{A}h)(x)\big] = 0.$$
+$$
+\mathbb{E}_{x \sim q}\big[(\mathcal{A}h)(x)\big] = 0.
+$$
 
 This linear operator $\mathcal{A}$ is called a **Discrete Stein Operator**. Think of it as an active noise-canceling filter for gradient estimation:
 
@@ -95,7 +105,9 @@ Depending on the structure of your discrete variables - binary switches, ordered
 
 Modeled after a random-scan Gibbs sampler, this operator picks a coordinate $i \in \{1,\dots,d\}$ uniformly at random and resamples $x_i$ from its conditional distribution $q(y_i \mid x_{-i})$:
 
-$$(\mathcal{A}_{\text{Gibbs}} h)(x) = \frac{1}{d} \sum_{i=1}^d \sum_{y_i \in \mathcal{X}} q(y_i \mid x_{-i}) \Big(h(x_{-i}, y_i) - h(x)\Big).$$
+$$
+(\mathcal{A}_{\text{Gibbs}} h)(x) = \frac{1}{d} \sum_{i=1}^d \sum_{y_i \in \mathcal{X}} q(y_i \mid x_{-i}) \Big(h(x_{-i}, y_i) - h(x)\Big).
+$$
 
 **Why it shines:** When $x$ is binary ($\mathcal{X} = \{0, 1\}$), each coordinate has only one flipped neighbor ($1 - x_i$), so the operator only needs the surrogate at the $d$ one-bit-flipped neighbors of $x$ (in the paper's implementation this amounts to $2d$ evaluations of the two small auxiliary functions $H$ and $H^\star$ introduced below). Moreover, for a factorized distribution $q(x) = \prod_{i=1}^d q_i(x_i)$, the conditional $q(y_i \mid x_{-i})$ simplifies directly to the marginal $q_i(y_i)$. The authors use the Gibbs operator as the default in all their experiments.
 
@@ -103,15 +115,19 @@ $$(\mathcal{A}_{\text{Gibbs}} h)(x) = \frac{1}{d} \sum_{i=1}^d \sum_{y_i \in \ma
 
 When variables take many ordered values $x_i \in \{s_0, s_1, \dots, s_{m-1}\}$ (such as discretized pixel intensities, token counts, or quantized latents), summing over all $m$ states in Gibbs becomes expensive. Instead, the Birth-Death operator restricts transitions to the immediate neighbors $\text{inc}_i(x)$ (moving $x_i$ to the next value) and $\text{dec}_i(x)$ (moving $x_i$ to the previous value), where the indices wrap around modulo $m$:
 
-$$(\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],$$
+$$
+(\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],
+$$
 
-with birth rates {% raw %}$b_{i,x} = q(\text{inc}_i(x))/q(x)${% endraw %} and death rates {% raw %}$d_{i,x} = 1${% endraw %}, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio {% raw %}$q(\text{inc}_i(x))/q(x)${% endraw %}, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same {% raw %}$\{\text{inc}_i, \text{dec}_i\}${% endraw %} neighborhood.
+with birth rates {% raw %}$b_{i,x} = q(\text{inc}&#95;i(x))/q(x)${% endraw %} and death rates {% raw %}$d_{i,x} = 1${% endraw %}, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio {% raw %}$q(\text{inc}&#95;i(x))/q(x)${% endraw %}, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same {% raw %}$\{\text{inc}_i, \text{dec}_i\}$ {% endraw %}neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
 
 For discrete spaces where $m$ is large, we can define a sparse neighborhood $\mathcal{N}_x$ (for instance $\mathcal{N}_x = \{\text{inc}_i(x), \text{dec}_i(x) : i \in [d]\}$, or a small subset of candidate moves per coordinate) and weight transitions using the bounded Barker balancing function $\kappa(t) = \frac{t}{1+t}$ evaluated at $t = q(y)/q(x)$:
 
-$$(\mathcal{A}_{\text{Barker}} h)(x) = \sum_{y \in \mathcal{N}_x,\, y \neq x} \frac{q(y)}{q(x) + q(y)} \Big(h(y) - h(x)\Big).$$
+$$
+(\mathcal{A}_{\text{Barker}} h)(x) = \sum_{y \in \mathcal{N}_x,\, y \neq x} \frac{q(y)}{q(x) + q(y)} \Big(h(y) - h(x)\Big).
+$$
 
 **Why it shines:** Unlike the difference and minimum-probability-flow (MPF) operators, which use the unbounded ratio $q(y)/q(x)$ and can explode numerically when $q(x)$ is tiny, the Barker weight $\frac{q(y)}{q(x)+q(y)}$ always stays cleanly inside $(0, 1)$, ensuring rock-solid numerical stability during neural network training. For binary variables with a one-bit-flip neighborhood it behaves almost identically to the Gibbs operator.
 
@@ -126,9 +142,14 @@ A classic multi-sample baseline is **REINFORCE Leave-One-Out (RLOO)**, which use
 
 Putting both together, the RODEO estimator reads
 
-$$\begin{aligned} \hat{g} = \frac{1}{K}\sum_{k=1}^K \Bigg[ & \Big( f(x^{(k)}) - \frac{1}{K-1}\sum_{j \neq k}\big( f(x^{(j)}) + (\mathcal{A}h_j)(x^{(j)}) \big) \Big)\,\nabla_\eta \log q_\eta(x^{(k)}) \\ & + (\mathcal{A}\tilde{h}^\star_k)(x^{(k)}) \Bigg], \end{aligned}$$
+$$
+\begin{aligned}
+\hat{g} = \frac{1}{K}\sum_{k=1}^K \Bigg[ & \Big( f(x^{(k)}) - \frac{1}{K-1}\sum_{j \neq k}\big( f(x^{(j)}) + (\mathcal{A}h_j)(x^{(j)}) \big) \Big)\,\nabla_\eta \log q_\eta(x^{(k)}) \\
+& + (\mathcal{A}\tilde{h}^\star_k)(x^{(k)}) \Bigg],
+\end{aligned}
+$$
 
-where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for {% raw %}$\nabla_\eta \mathbb{E}_{q_\eta}[f(x)]${% endraw %}.
+where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for {% raw %}$\nabla_\eta \mathbb{E}&#95;{q_\eta}[f(x)]${% endraw %}.
 
 ### Two Smart Tricks That Make RODEO Fast and Accurate
 
@@ -136,11 +157,13 @@ To ensure the surrogate functions track $f(x)$ closely without extra evaluations
 
 - **Surrogates Built From the Other Samples' Values and Gradients:** In models like discrete VAEs, $f(x) = \log p_\theta(y, x) - \log q_\eta(x \mid y)$ is evaluated at discrete $x$, but its formula is differentiable in $x$. Since PyTorch/JAX already computes $\nabla_x f(x^{(j)})$ during the backward pass used to train $\theta$, this gradient comes "for free". For sample $k$, RODEO defines the surrogates through a small neural network $H$ (and $H^\star$ for the global term):
 
-$$h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),$$
+  $$
+  h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),
+  $$
 
-and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately *leaves out* the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees {% raw %}$\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0${% endraw %} and hence an unbiased estimator. Because $\nabla f$ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
+  and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately *leaves out* the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees {% raw %}$\mathbb{E}&#95;{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0${% endraw %} and hence an unbiased estimator. Because {% raw %}$\nabla f${% endraw %} enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
 
-- **Online Variance Minimization:** How do we train the surrogate parameters $\gamma$ of $H$ and $H^\star$? Notice that because $\mathbb{E}[\hat{g}] = \nabla_\eta \mathcal{L}(\eta)$ is independent of $\gamma$, minimizing the trace of the gradient covariance matrix $\text{Tr}(\text{Cov}(\hat{g}))$ is mathematically equivalent to minimizing $\mathbb{E}[\Vert{}\hat{g}\Vert{}_2^2]$! So $\gamma$ is updated after every step of $\eta$ simply by taking a gradient step on $\Vert{}\hat{g}\Vert{}_2^2$.
+- **Online Variance Minimization:** How do we train the surrogate parameters $\gamma$ of $H$ and $H^\star$? Notice that because $\mathbb{E}[\hat{g}] = \nabla_\eta \mathcal{L}(\eta)$ is independent of $\gamma$, minimizing the trace of the gradient covariance matrix $\text{Tr}(\text{Cov}(\hat{g}))$ is mathematically equivalent to minimizing $\mathbb{E}[\Vert \hat{g} \Vert_2^2]$! So $\gamma$ is updated after every step of $\eta$ simply by taking a gradient step on $\Vert \hat{g} \Vert_2^2$.
 
 ```python
 # 1. Sample K discrete latent vectors from q_eta (e.g., K=2 Bernoulli samples)
