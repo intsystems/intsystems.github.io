@@ -167,6 +167,7 @@ grad_eta = compute_rodeo_gradient(q_eta, samples, f_vals, cv_local, cv_global)
 
 # 5. Train surrogate H_gamma online by directly minimizing gradient norm ||g||^2
 surrogate_loss = (grad_eta ** 2).sum(dim=-1).mean()
+```
 
 ## Benchmarks: Does Lower Variance Actually Build Better Models?
 
