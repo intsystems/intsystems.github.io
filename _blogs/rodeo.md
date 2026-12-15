@@ -1,4 +1,4 @@
-
+---
 edit: true
 title: "Taming the Noise: How Discrete Stein Operators Make Training Discrete Neural Nets Smooth"
 lang: en
@@ -13,7 +13,8 @@ tags:
   - RODEO
   - variance reduction
   - discrete VAEs
-cover: /images/blog/taming-the-noise/stein-operator.png
+cover: /images/blog/rodeo/stein-operator.png
+---
 
 Modern deep learning thrives on a remarkably simple engine: compose millions of smooth, differentiable functions together, compute a scalar loss at the end, and let automatic differentiation propagate gradients backward through every single weight. As long as every operation on the path from input to loss is continuous, gradient descent works like magic.
 
@@ -38,7 +39,7 @@ A note on the setting used throughout this post (and in the RODEO paper): $f$ is
 
 *This post is an explanatory retelling of the paper "Gradient Estimation with Discrete Stein Operators" by Jiaxin Shi, Yuhao Zhou, Jessica Hwang, Michalis K. Titsias, and Lester Mackey (NeurIPS 2022). All methods and experimental results described here are due to the authors of the paper; see the reference at the end of the post.*
 
-![Overview of the discrete Stein operator idea]({{ site.baseurl_root }}/images/blog/taming-the-noise/stein-operator.png)
+![Overview of the discrete Stein operator idea]({{ site.baseurl_root }}/images/blog/rodeo/stein-operator.png)
 
 ## The Great Divide: Continuous Reparameterization vs. Discrete Sampling
 
@@ -190,6 +191,7 @@ grad_eta = compute_rodeo_gradient(q_eta, samples, f_vals, cv_local, cv_global)
 
 # 5. Train surrogate H_gamma online by directly minimizing gradient norm ||g||^2
 surrogate_loss = (grad_eta ** 2).sum(dim=-1).mean()
+```
 
 ## Benchmarks: Does Lower Variance Actually Build Better Models?
 
@@ -206,7 +208,7 @@ Shi et al. evaluated RODEO on **15 benchmark tasks**, including binary VAEs with
 
 The authors trained single-layer discrete VAEs with $200$ binary stochastic latent units on **MNIST**, **Fashion-MNIST**, and **Omniglot**, with dynamically binarized data and Bernoulli likelihoods, matching the number of target function evaluations across all competing methods. The figure below shows gradient variance and training ELBO on binarized MNIST for $K=2$ and $K=3$.
 
-![Training binary latent VAEs with 2 or 3 f evaluations per step on binarized MNIST]({{ site.baseurl_root }}/images/blog/taming-the-noise/fig1.png)
+![Training binary latent VAEs with 2 or 3 f evaluations per step on binarized MNIST]({{ site.baseurl_root }}/images/blog/rodeo/fig1.png)
 
 **What this experiment shows:**
 
@@ -217,7 +219,7 @@ The authors trained single-layer discrete VAEs with $200$ binary stochastic late
 
 Next, the same single-layer VAEs with $200$ binary latent units were trained on non-binarized data with continuous Gaussian likelihoods. Here gradient estimates suffer from even higher variance, because $f(x)$ can take a very large range of values.
 
-![Training binary latent VAEs with Gaussian likelihoods, K = 2, and non-binarized datasets]({{ site.baseurl_root }}/images/blog/taming-the-noise/fig2.png)
+![Training binary latent VAEs with Gaussian likelihoods, K = 2, and non-binarized datasets]({{ site.baseurl_root }}/images/blog/rodeo/fig2.png)
 
 **Interpreting the results:**
 
@@ -228,7 +230,7 @@ Next, the same single-layer VAEs with $200$ binary latent units were trained on 
 
 To investigate how RODEO scales to hierarchical discrete latent variable models, the authors followed DisARM and trained VAEs with 2, 3, and 4 stochastic layers, each consisting of $200$ Bernoulli variables, using $K=2$ on dynamically binarized MNIST, Fashion-MNIST, and Omniglot. Each stochastic layer gets its own control-variate network with the same architecture as in the single-layer experiments.
 
-![Training hierarchical binary latent VAEs with four stochastic layers on Fashion-MNIST]({{ site.baseurl_root }}/images/blog/taming-the-noise/fig3.png)
+![Training hierarchical binary latent VAEs with four stochastic layers on Fashion-MNIST]({{ site.baseurl_root }}/images/blog/rodeo/fig3.png)
 
 **What this experiment shows:** RODEO generally achieves the best training ELBOs compared with DisARM and Double CV. The variance curves are more nuanced: Double CV starts with lower variance than DisARM, but the gap diminishes after around 100K steps, and DisARM performs better later in training. RODEO has the lowest variance in both phases on all datasets except Omniglot, where DisARM overtakes it in the long run.
 
@@ -236,7 +238,7 @@ To investigate how RODEO scales to hierarchical discrete latent variable models,
 
 Finally, an ablation study with binary latent VAEs and $K=2$ isolates the contribution of each RODEO component.
 
-![Ablation study of impact of RODEO components]({{ site.baseurl_root }}/images/blog/taming-the-noise/fig4.png)
+![Ablation study of impact of RODEO components]({{ site.baseurl_root }}/images/blog/rodeo/fig4.png)
 
 - **Choice of Stein operator (a):** The less stable difference and MPF operators lead to significantly higher gradient variance and worse training ELBOs on non-binarized MNIST, and even to divergent training on binarized MNIST. The Barker operator with a neighborhood of one differing coordinate gives results very similar to the Gibbs operator.
 - **LOO baseline and global/local CVs (b):** Keeping only the LOO baseline is equivalent to standard RLOO. The global and local Stein control variates both reduce variance and have complementary effects, and, remarkably, the global Stein CV alone already outperforms RLOO.
