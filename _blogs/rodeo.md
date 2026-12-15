@@ -16,6 +16,8 @@ tags:
 cover: /images/blog/rodeo/Mem.jpeg
 ---
 
+![Overview of the discrete Stein operator idea]({{ site.baseurl_root }}/images/blog/rodeo/Mem.jpeg)
+
 Modern deep learning thrives on a remarkably simple engine: compose millions of smooth, differentiable functions together, compute a scalar loss at the end, and let automatic differentiation propagate gradients backward through every single weight. As long as every operation on the path from input to loss is continuous, gradient descent works like magic.
 
 The moment your neural network has to make a **discrete choice**, that smooth highway hits a brick wall.
@@ -39,7 +41,6 @@ A note on the setting used throughout this post (and in the RODEO paper): $f$ is
 
 *This post is an explanatory retelling of the paper "Gradient Estimation with Discrete Stein Operators" by Jiaxin Shi, Yuhao Zhou, Jessica Hwang, Michalis K. Titsias, and Lester Mackey (NeurIPS 2022). All methods and experimental results described here are due to the authors of the paper; see the reference at the end of the post.*
 
-![Overview of the discrete Stein operator idea]({{ site.baseurl_root }}/images/blog/rodeo/stein-operator.png)
 
 ## The Great Divide: Continuous Reparameterization vs. Discrete Sampling
 
