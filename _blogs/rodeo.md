@@ -119,7 +119,7 @@ $$
 (\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],
 $$
 
-with birth rates $b_{i,x} = q(\text{inc}_i(x))/q(x)$ and death rates $d_{i,x} = 1$, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio $q(\text{inc}_i(x))/q(x)$, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $\{\text{inc}_i, \text{dec}_i\}$ neighborhood.
+with birth rates $ b_{i,x} = q(\text{inc}_i(x))/q(x) $ and death rates $ d_{i,x} = 1 $, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio $ q(\text{inc}_i(x))/q(x) $, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $ \{\text{inc}_i, \text{dec}_i\} $ neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
 
