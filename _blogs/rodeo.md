@@ -131,7 +131,12 @@ $$
 q(\text{inc}_i(x))/q(x),
 $$
 
-which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $ \{\text{inc}_i, \text{dec}_i\} $ neighborhood.
+which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same 
+
+$$
+\{\text{inc}_i, \text{dec}_i\}
+$$
+neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
 
