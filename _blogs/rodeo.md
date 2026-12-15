@@ -60,8 +60,9 @@ The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ p
 The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero 
 
 $$
-(\mathbb{E}_{q_\eta}[c(x)] = 0),
+\mathbb{E}_{q_\eta}[c(x)] = 0,
 $$
+
 so subtracting it leaves the expected gradient untouched:
 
 $$
@@ -136,7 +137,7 @@ $$
 q(\text{inc}_i(x))/q(x),
 $$
 
-which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $ \{\text{inc}_i, \text{dec}_i\} $
+which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $\{\text{inc}_i, \text{dec}_i\}$
 neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
