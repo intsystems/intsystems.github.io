@@ -57,7 +57,7 @@ The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ p
 
 ## Why Control Variates Matter — And Where Existing Ones Fall Short
 
-The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero (\[(\mathbb{E}&#95;{q_\eta}[c(x)] = 0\]), so subtracting it leaves the expected gradient untouched:
+The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero ($(\mathbb{E}_{q_\eta}[c(x)] = 0$), so subtracting it leaves the expected gradient untouched:
 
 $$
 \hat{g}(x) = f(x)\,\nabla_\eta \log q_\eta(x) - c(x), \qquad \mathbb{E}_{q_\eta}[\hat{g}(x)] = \nabla_\eta \mathbb{E}_{q_\eta}[f(x)].
