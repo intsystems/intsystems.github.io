@@ -49,15 +49,15 @@ When $x$ is discrete, sampling involves step functions or $\arg\max$ operations 
 1. **Biased Continuous Relaxations (Gumbel-Softmax / Concrete):** You replace discrete samples with continuous approximations controlled by a temperature parameter $\tau$. While gradients flow smoothly, you pay two heavy prices: first, the gradient is *biased*, which can degrade final test performance or cause discretization gaps at inference time; second, many real-world objectives $f(x)$ (such as executing code, querying a simulator, or indexing a lookup table) are only defined on strict discrete inputs and cannot be evaluated on soft probability vectors.
 2. **Unbiased Score-Function Estimators (REINFORCE):** By applying the log-derivative trick, we obtain an estimator that requires zero differentiability of $f(x)$ and stays strictly unbiased:
 
-   $$
+   \[
    \nabla_\eta \mathbb{E}_{q_\eta}\big[f(x)\big] = \mathbb{E}_{q_\eta}\Big[f(x)\,\nabla_\eta \log q_\eta(x)\Big].
-   $$
+   \]
 
 The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ purely as a scalar reward without knowing how $f$ behaves on neighboring states, individual gradient estimates bounce around wildly. Training becomes agonizingly slow, requires tiny learning rates or huge batch sizes, and frequently stalls in poor local optima.
 
 ## Why Control Variates Matter — And Where Existing Ones Fall Short
 
-The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero (\(\mathbb{E}&#95;{q_\eta}[c(x)] = 0\), so subtracting it leaves the expected gradient untouched:
+The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero (\[(\mathbb{E}&#95;{q_\eta}[c(x)] = 0\]), so subtracting it leaves the expected gradient untouched:
 
 $$
 \hat{g}(x) = f(x)\,\nabla_\eta \log q_\eta(x) - c(x), \qquad \mathbb{E}_{q_\eta}[\hat{g}(x)] = \nabla_\eta \mathbb{E}_{q_\eta}[f(x)].
@@ -119,7 +119,7 @@ $$
 (\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],
 $$
 
-with birth rates {% raw %}$b_{i,x} = q(\text{inc}&#95;i(x))/q(x)${% endraw %} and death rates {% raw %}$d_{i,x} = 1${% endraw %}, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio {% raw %}$q(\text{inc}&#95;i(x))/q(x)${% endraw %}, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same {% raw %}$\{\text{inc}_i, \text{dec}_i\}$ {% endraw %}neighborhood.
+with birth rates $b_{i,x} = q(\text{inc}_i(x))/q(x)$ and death rates $d_{i,x} = 1$, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio $q(\text{inc}_i(x))/q(x)$, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $\{\text{inc}_i, \text{dec}_i\}$ neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
 
@@ -149,7 +149,7 @@ $$
 \end{aligned}
 $$
 
-where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for {% raw %}$\nabla_\eta \mathbb{E}&#95;{q_\eta}[f(x)]${% endraw %}.
+where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for $\nabla_\eta \mathbb{E}_{q_\eta}[f(x)]$.
 
 ### Two Smart Tricks That Make RODEO Fast and Accurate
 
@@ -157,11 +157,11 @@ To ensure the surrogate functions track $f(x)$ closely without extra evaluations
 
 - **Surrogates Built From the Other Samples' Values and Gradients:** In models like discrete VAEs, $f(x) = \log p_\theta(y, x) - \log q_\eta(x \mid y)$ is evaluated at discrete $x$, but its formula is differentiable in $x$. Since PyTorch/JAX already computes $\nabla_x f(x^{(j)})$ during the backward pass used to train $\theta$, this gradient comes "for free". For sample $k$, RODEO defines the surrogates through a small neural network $H$ (and $H^\star$ for the global term):
 
-  $$
+  \[
   h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),
-  $$
+  \]
 
-  and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately *leaves out* the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees {% raw %}$\mathbb{E}&#95;{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0${% endraw %} and hence an unbiased estimator. Because {% raw %}$\nabla f${% endraw %} enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
+  and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately \emph{leaves out} the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees $\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0$ and hence an unbiased estimator. Because $\nabla f$ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
 
 - **Online Variance Minimization:** How do we train the surrogate parameters $\gamma$ of $H$ and $H^\star$? Notice that because $\mathbb{E}[\hat{g}] = \nabla_\eta \mathcal{L}(\eta)$ is independent of $\gamma$, minimizing the trace of the gradient covariance matrix $\text{Tr}(\text{Cov}(\hat{g}))$ is mathematically equivalent to minimizing $\mathbb{E}[\Vert \hat{g} \Vert_2^2]$! So $\gamma$ is updated after every step of $\eta$ simply by taking a gradient step on $\Vert \hat{g} \Vert_2^2$.
 
