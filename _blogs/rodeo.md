@@ -6,7 +6,7 @@ date: 2026-12-15
 read_time: 8
 authors:
   - Lina Gorbunova
-summary: "Backpropagating through discrete random variables usually feels like steering a car in a hurricane. Here is how RODEO uses Markov chains and Stein operators to calm the storm — without extra evaluations of the target function or biased approximations."
+summary: "Backpropagating through discrete random variables usually feels like steering a car in a hurricane. Here is how RODEO uses Markov chains and Stein operators to calm the storm - without extra evaluations of the target function or biased approximations."
 tags:
   - discrete Stein operators
   - gradient estimation
