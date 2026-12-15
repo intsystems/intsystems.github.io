@@ -27,7 +27,7 @@ Think about how pervasive discrete latent variables and discrete actions actuall
 - **Reinforcement Learning & Structured Prediction:** Generating text tokens sequentially, selecting discrete actions in control environments, or routing inputs dynamically across expert sub-networks (Mixture-of-Experts) all involve sampling from categorical or Bernoulli distributions.
 - **Scientific Simulation & Drug Discovery:** Designing discrete molecular graphs, DNA sequences, or Ising spin configurations means optimizing objectives that are defined over discrete spaces.
 
-In all of these settings, the core mathematical problem looks deceptively clean. We have a parametric discrete distribution $q_\eta(x)$ — for example, a neural network encoder outputting logits $\eta$ for $d$ binary or categorical variables $x$ — and we want to minimize (or maximize) an expected objective:
+In all of these settings, the core mathematical problem looks deceptively clean. We have a parametric discrete distribution $q_\eta(x)$ - for example, a neural network encoder outputting logits $\eta$ for $d$ binary or categorical variables $x$ — and we want to minimize (or maximize) an expected objective:
 
 $$
 \mathcal{L}(\eta) = \mathbb{E}_{x \sim q_\eta}\big[f(x)\big].
@@ -57,7 +57,7 @@ The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ p
 
 ## Why Control Variates Matter — And Where Existing Ones Fall Short
 
-The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero ($\mathbb{E}_{q_\eta}[c(x)] = 0$), so subtracting it leaves the expected gradient untouched:
+The standard way to rescue REINFORCE without introducing bias is to subtract a **control variate**: a random variable $c(x)$ whose expectation under $q_\eta(x)$ is known analytically to be zero (\(\mathbb{E}_{q_\eta}[c(x)] = 0\), so subtracting it leaves the expected gradient untouched:
 
 $$
 \hat{g}(x) = f(x)\,\nabla_\eta \log q_\eta(x) - c(x), \qquad \mathbb{E}_{q_\eta}[\hat{g}(x)] = \nabla_\eta \mathbb{E}_{q_\eta}[f(x)].
@@ -75,7 +75,7 @@ How can you plug a flexible neural network $h(x)$ into a control variate for a d
 
 Let us build the intuition visually, without heavy measure theory.
 
-Imagine the entire discrete state space $\mathcal{X}^d$ (for example, all $2^d$ binary bitstrings of length $d$) as a giant network of rooms connected by doorways. Suppose you release a random walker into this building whose movement rules — transition rates $A_{xy}$ from room $x$ to neighboring room $y$ — are carefully calibrated so that, over time, the fraction of time the walker spends in room $x$ equals our exact probability $q(x)$. In probability theory, $q(x)$ is the **stationary distribution** of this continuous-time Markov chain.
+Imagine the entire discrete state space $\mathcal{X}^d$ (for example, all $2^d$ binary bitstrings of length $d$) as a giant network of rooms connected by doorways. Suppose you release a random walker into this building whose movement rules - transition rates $A_{xy}$ from room $x$ to neighboring room $y$ - are carefully calibrated so that, over time, the fraction of time the walker spends in room $x$ equals our exact probability $q(x)$. In probability theory, $q(x)$ is the **stationary distribution** of this continuous-time Markov chain.
 
 When a Markov chain sits in stationary equilibrium, a fundamental balance law holds: on average, the total flow of probability mass leaving every room equals the total flow entering it.
 
@@ -99,7 +99,7 @@ This linear operator $\mathcal{A}$ is called a **Discrete Stein Operator**. Thin
 
 ## Three Flavors of Discrete Stein Operators
 
-Depending on the structure of your discrete variables — binary switches, ordered integers, or large unordered categories — you want a Markov chain whose neighborhood is both informative and fast to evaluate. Shi et al. give a general recipe for building discrete Stein operators from Markov chains, generalizing a long line of prior work (including operators from Zanella, and from the literature on birth-death processes). Three of them are the most practical, and each is defined by a single clean formula over a $d$-dimensional state $x = (x_1, \dots, x_d)$:
+Depending on the structure of your discrete variables - binary switches, ordered integers, or large unordered categories — you want a Markov chain whose neighborhood is both informative and fast to evaluate. Shi et al. give a general recipe for building discrete Stein operators from Markov chains, generalizing a long line of prior work (including operators from Zanella, and from the literature on birth-death processes). Three of them are the most practical, and each is defined by a single clean formula over a $d$-dimensional state $x = (x_1, \dots, x_d)$:
 
 ### 1. Gibbs Stein Operator (Binary & Small Categorical Spaces)
 
@@ -119,7 +119,7 @@ $$
 (\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],
 $$
 
-with birth rates $b_{i,x} = q(\text{inc}_i(x))/q(x)$ and death rates $d_{i,x} = 1$, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio $q(\text{inc}_i(x))/q(x)$, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same $\{\text{inc}_i, \text{dec}_i\}$ neighborhood.
+with birth rates {% raw %}$b_{i,x} = q(\text{inc}_i(x))/q(x)${% endraw %} and death rates {% raw %}$d_{i,x} = 1${% endraw %}, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio {% raw %}$q(\text{inc}_i(x))/q(x)${% endraw %}, which is unbounded; for large $m$ the authors actually recommend the numerically safer Barker operator below, run on the same {% raw %}$\{\text{inc}_i, \text{dec}_i\}$ {% endraw %}neighborhood.
 
 ### 3. Barker Stein Operator (General High-Cardinality Spaces)
 
@@ -149,7 +149,7 @@ $$
 \end{aligned}
 $$
 
-where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for $\nabla_\eta \mathbb{E}_{q_\eta}[f(x)]$.
+where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for {% raw %}$\nabla_\eta \mathbb{E}_{q_\eta}[f(x)]${% endraw %}.
 
 ### Two Smart Tricks That Make RODEO Fast and Accurate
 
@@ -161,7 +161,7 @@ $$
 h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),
 $$
 
-and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately *leaves out* the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees $\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0$ and hence an unbiased estimator. Because $\nabla f$ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
+and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately *leaves out* the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees {% raw %}$\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0${% endraw %} and hence an unbiased estimator. Because {% raw %}$\nabla f${% endraw %} enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
 
 - **Online Variance Minimization:** How do we train the surrogate parameters $\gamma$ of $H$ and $H^\star$? Notice that because $\mathbb{E}[\hat{g}] = \nabla_\eta \mathcal{L}(\eta)$ is independent of $\gamma$, minimizing the trace of the gradient covariance matrix $\text{Tr}(\text{Cov}(\hat{g}))$ is mathematically equivalent to minimizing $\mathbb{E}[\|\hat{g}\|_2^2]$! So $\gamma$ is updated after every step of $\eta$ simply by taking a gradient step on $\|\hat{g}\|_2^2$.
 
