@@ -49,9 +49,9 @@ When $x$ is discrete, sampling involves step functions or $\arg\max$ operations 
 1. **Biased Continuous Relaxations (Gumbel-Softmax / Concrete):** You replace discrete samples with continuous approximations controlled by a temperature parameter $\tau$. While gradients flow smoothly, you pay two heavy prices: first, the gradient is *biased*, which can degrade final test performance or cause discretization gaps at inference time; second, many real-world objectives $f(x)$ (such as executing code, querying a simulator, or indexing a lookup table) are only defined on strict discrete inputs and cannot be evaluated on soft probability vectors.
 2. **Unbiased Score-Function Estimators (REINFORCE):** By applying the log-derivative trick, we obtain an estimator that requires zero differentiability of $f(x)$ and stays strictly unbiased:
 
-   \[
+   $$
    \nabla_\eta \mathbb{E}_{q_\eta}\big[f(x)\big] = \mathbb{E}_{q_\eta}\Big[f(x)\,\nabla_\eta \log q_\eta(x)\Big].
-   \]
+    $$
 
 The catch? **Catastrophic gradient variance.** Because REINFORCE treats $f(x)$ purely as a scalar reward without knowing how $f$ behaves on neighboring states, individual gradient estimates bounce around wildly. Training becomes agonizingly slow, requires tiny learning rates or huge batch sizes, and frequently stalls in poor local optima.
 
@@ -99,7 +99,7 @@ This linear operator $\mathcal{A}$ is called a **Discrete Stein Operator**. Thin
 
 ## Three Flavors of Discrete Stein Operators
 
-Depending on the structure of your discrete variables - binary switches, ordered integers, or large unordered categories — you want a Markov chain whose neighborhood is both informative and fast to evaluate. Shi et al. give a general recipe for building discrete Stein operators from Markov chains, generalizing a long line of prior work (including operators from Zanella, and from the literature on birth-death processes). Three of them are the most practical, and each is defined by a single clean formula over a $d$-dimensional state $x = (x_1, \dots, x_d)$:
+Depending on the structure of your discrete variables - binary switches, ordered integers, or large unordered categories - you want a Markov chain whose neighborhood is both informative and fast to evaluate. Shi et al. give a general recipe for building discrete Stein operators from Markov chains, generalizing a long line of prior work (including operators from Zanella, and from the literature on birth-death processes). Three of them are the most practical, and each is defined by a single clean formula over a $d$-dimensional state $x = (x_1, \dots, x_d)$:
 
 ### 1. Gibbs Stein Operator (Binary & Small Categorical Spaces)
 
@@ -149,7 +149,7 @@ $$
 \end{aligned}
 $$
 
-where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for $\nabla_\eta \mathbb{E}_{q_\eta}[f(x)]$.
+where $\tilde{h}^\star_k(y) = h^\star_k(y)\,\nabla_\eta \log q_\eta(y)$. The functions $h_k$ and $h^\star_k$ are scalar-valued cheap surrogates for $f$, described next. The estimator is unbiased for $ \nabla_\eta \mathbb{E}_{q_\eta}[f(x)] $.
 
 ### Two Smart Tricks That Make RODEO Fast and Accurate
 
@@ -157,9 +157,9 @@ To ensure the surrogate functions track $f(x)$ closely without extra evaluations
 
 - **Surrogates Built From the Other Samples' Values and Gradients:** In models like discrete VAEs, $f(x) = \log p_\theta(y, x) - \log q_\eta(x \mid y)$ is evaluated at discrete $x$, but its formula is differentiable in $x$. Since PyTorch/JAX already computes $\nabla_x f(x^{(j)})$ during the backward pass used to train $\theta$, this gradient comes "for free". For sample $k$, RODEO defines the surrogates through a small neural network $H$ (and $H^\star$ for the global term):
 
-  \[
+  $$
   h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),
-  \]
+  $$
 
   and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately \emph{leaves out} the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees $\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0$ and hence an unbiased estimator. Because $\nabla f$ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
 
