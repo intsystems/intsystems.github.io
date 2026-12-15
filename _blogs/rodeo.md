@@ -119,7 +119,13 @@ $$
 (\mathcal{A}_{\text{BD}} h)(x) = \frac{1}{d} \sum_{i=1}^d \Big[ b_{i,x}\big(h(\text{inc}_i(x)) - h(x)\big) + d_{i,x}\big(h(\text{dec}_i(x)) - h(x)\big) \Big],
 $$
 
-with birth rates $$ b_{i,x} = q(\text{inc}_i(x))/q(x) $$ and death rates $ d_{i,x} = 1 $, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio 
+with birth rates 
+
+$$
+b_{i,x} = q(\text{inc}_i(x))/q(x)
+$$
+
+and death rates $ d_{i,x} = 1 $, which make $q$ a stationary distribution of the resulting product birth-death process. This reduces the number of neighbor queries per dimension from $m$ down to $2$, regardless of how fine the discretization grid is. Note that it uses the ratio 
 
 $$
 q(\text{inc}_i(x))/q(x),
@@ -171,7 +177,13 @@ $$
 h_k(y) = \frac{1}{K-1}\sum_{j \neq k} H\Big(f(x^{(j)}),\; \nabla f(x^{(j)})^\top (y - x^{(j)})\Big),
 $$
 
-and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately \emph{leaves out} the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees $$ \mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0 $$ and hence an unbiased estimator. Because $ \nabla f $ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
+and analogously $h^\star_k$ with $H^\star$. Here $y$ ranges over $x^{(k)}$ and its neighbors in the Markov chain. The inputs to $H$ are the already-computed value $f(x^{(j)})$ and the first-order Taylor term $\nabla f(x^{(j)})^\top (y - x^{(j)})$, so the network learns how to combine them nonlinearly. In the paper's experiments, $H$ and $H^\star$ share one small MLP with two outputs (a single hidden layer of 100 units and a two-dimensional input). The sum deliberately \emph{leaves out} the sample $x^{(k)}$ itself: this keeps $h_k$ independent of $x^{(k)}$, which is exactly what guarantees 
+
+$$ 
+\mathbb{E}_{q_\eta}\big[\tfrac{1}{K}\sum_k (\mathcal{A}\tilde{h}_k)(x^{(k)})\big] = 0
+$$
+
+and hence an unbiased estimator. Because $ \nabla f $ enters the surrogate, this construction requires $f$ to be differentiable; designing surrogates that do not use derivative information is left by the authors for future work.
 
 - **Online Variance Minimization:** How do we train the surrogate parameters $\gamma$ of $H$ and $H^\star$? Notice that because $\mathbb{E}[\hat{g}] = \nabla_\eta \mathcal{L}(\eta)$ is independent of $\gamma$, minimizing the trace of the gradient covariance matrix $\text{Tr}(\text{Cov}(\hat{g}))$ is mathematically equivalent to minimizing $\mathbb{E}[\Vert \hat{g} \Vert_2^2]$! So $\gamma$ is updated after every step of $\eta$ simply by taking a gradient step on $\Vert \hat{g} \Vert_2^2$.
 
