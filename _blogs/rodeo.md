@@ -13,7 +13,7 @@ tags:
   - RODEO
   - variance reduction
   - discrete VAEs
-cover: /images/blog/rodeo/stein-operator.png
+cover: /images/blog/rodeo/Mem.jpeg
 ---
 
 Modern deep learning thrives on a remarkably simple engine: compose millions of smooth, differentiable functions together, compute a scalar loss at the end, and let automatic differentiation propagate gradients backward through every single weight. As long as every operation on the path from input to loss is continuous, gradient descent works like magic.
