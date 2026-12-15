@@ -1,4 +1,4 @@
-
+---
 edit: true
 title: "Taming the Noise: How Discrete Stein Operators Make Training Discrete Neural Nets Smooth"
 lang: en
@@ -14,6 +14,7 @@ tags:
   - variance reduction
   - discrete VAEs
 cover: /images/blog/rodeo/stein-operator.png
+---
 
 Modern deep learning thrives on a remarkably simple engine: compose millions of smooth, differentiable functions together, compute a scalar loss at the end, and let automatic differentiation propagate gradients backward through every single weight. As long as every operation on the path from input to loss is continuous, gradient descent works like magic.
 
