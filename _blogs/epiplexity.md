@@ -2,7 +2,7 @@
 edit: true
 title: "From Entropy to Epiplexity: What Can a Computationally Bounded Learner Extract from Data?"
 lang: en
-date: 2026-09-29
+date: 2026-12-17
 read_time: 16
 authors:
   - Alexey Kravatskiy
