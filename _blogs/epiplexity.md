@@ -76,7 +76,13 @@ The minimisation is over the sum. In the 110-bit example, the model costs 10 bit
 
 Uniform random bits can be handled by a short program, but the code still needs about one bit per observation bit. An alternating string with a random starting bit can also be handled by a short program. Once the receiver knows the rule and the length, a single bit specifies the whole string. The model descriptions are short in both cases. The difference is in the bits that still have to be sent.
 
-Sometimes the receiver already has an input $$X$$ and needs only an output $$Y$$. The conditional two-part code minimises $$|\mathsf P|+\mathbb E[-\log_2 p_{\mathsf P}(Y\mid X)]$$ over programs that receive $$X$$ in both modes. Its costs are $$S_T(Y\mid X)$$ and $$H_T(Y\mid X)$$. For predicting the state of a simulation, the receiver already has the initial state. The code need only describe a predictor and use it to encode the final state.
+Sometimes the receiver already has an input $$X$$ and needs only an output $$Y$$. The conditional two-part code minimises
+
+$$
+\lvert\mathsf P\rvert + \mathbb E\!\left[-\log_2 p_{\mathsf P}(Y\mid X)\right]
+$$
+
+over programs that receive $X$ in both modes. Its costs are $$S_T(Y\mid X)$$ and $$H_T(Y\mid X)$$. For predicting the state of a simulation, the receiver already has the initial state. The code need only describe a predictor and use it to encode the final state.
 
 The experiments compare trained transformers within a budget measured in floating-point operations (FLOPs). Finzi et al. estimate model lengths from training losses or student codes and data lengths from held-out losses. The formal minimisation includes every program that meets the time bound. Applying the split to deterministic data makes the difference visible: the output may be completely determined by the input even when the trained predictor assigns it low probability.
 
