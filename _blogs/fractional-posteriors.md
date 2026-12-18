@@ -1,18 +1,18 @@
 ---
 edit: true
-title: "Variational Learning of Fractional Posteriors: Evidence Bounds and Interval Calibration"
+title: "What Happens When You Turn Down the Likelihood?"
 lang: en
 date: 2026-12-18
 read_time: 10
 authors:
-  - Sergey Dementiev
+  - Sergei Dementev
 summary: "A 95% credible interval need not cover the truth 95% of the time. A Gaussian mixture and a variational autoencoder show what changes when we raise the likelihood to a fractional power."
 tags:
   - bmm
   - Bayesian inference
   - Variational inference
   - Calibration
-cover: /images/blog/fractional-posteriors/01-coverage.png
+cover: /images/blog/fractional-posteriors/cover-likelihood.png
 ---
 
 ## Posterior mass and interval coverage
@@ -185,4 +185,3 @@ The power $$\gamma$$ determines which density makes (5) exact. Neither the sampl
 ## References
 
 - K. M. A. Chai and E. V. Bonilla. [Variational Learning of Fractional Posteriors](https://proceedings.mlr.press/v267/chai25a.html). *Proceedings of ICML*, PMLR 267, pp. 7058–7088, 2025.
-- S. Dementiev. [Bayesian Multimodeling seminar slides on fractional posteriors](https://github.com/intsystems/BMM/blob/main-26-27/student_talks/sem_1/BMM_26_Dementiev_Fractional_Posteriors.pdf), 2026 (in Russian).
