@@ -13,6 +13,13 @@ What is required at the credit is described on the [research work credit page]({
 | [Aleksandr Zabarianskii](https://github.com/BobrZol) | Minimax-Optimal Estimation of Low-Rank Probability Matrices in Polynomial Time | [Ivan Oseledets, DSc](https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate) | [Paper](https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/paper/main.pdf), [Slides](https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/slides/main.pdf) |
 | [Kseniia Ibragimova](https://github.com/ibragimovakr) | Training Dynamics and Component Specialization in Mixtures of Experts | [Oleg Bakhteev, PhD](https://scholar.google.com/citations?user=7eWNuFkAAAAJ) | [Paper](https://github.com/intsystems/Ibragimova-BS-Thesis/blob/main/paper/main.pdf), [Code](https://github.com/intsystems/Ibragimova-BS-Thesis/tree/main/code), [Slides](https://github.com/intsystems/Ibragimova-BS-Thesis/blob/main/slides/main.pdf) |
 | [Daniil Ignatiev](https://github.com/80e80da) | О применимости апостериорной дисперсии параметров к задаче выбора структуры модели по интервенционным данным | [Vadim Strijov, DSc](https://intsystems.github.io/ru/people/strijov_vv/index.html) | [Slides](https://github.com/intsystems/Ignatiev-BS-Thesis/tree/main/slides/main.pdf) |
+
+#### Master's Students (2nd year)
+
+| Student | Title | Advisor | Links |
+| :------ | :---- | :------ | :---- |
+| [Muhammadsharif Nabiev](https://github.com/mikhmed-nabiev) | Symmetry Transfer from Generative Models | [Oleg Bakhteev, PhD](https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ) | [Paper](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/paper/main.pdf), [Code](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/notebooks/mnist_nonlinear_augmentation_recovery.ipynb), [Slides](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/slides/main.pdf) |
+
 ### Spring 2026
 
 #### PhD Students
