@@ -5,6 +5,13 @@ What is required at the credit is described on the [research work credit page]({
 
 ### Fall 2026
 
+#### PhD Students
+
+| PhD Student | Year | Title | Advisor | Links |
+| :---------- | :--: | :---- | :------ | :---- |
+| [Daniil Dorin]() | 1 | Пространственно-временные методы декодирования сигналов высокой размерности в условиях ограниченного объема выборки | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ) | [Paper](https://github.com/DorinDaniil/PhD-Thesis), [Slides](https://github.com/DorinDaniil/PhD-Thesis) |
+| [Nikita Kiselev]() | 1 | Ландшафтный метод оценки масштабируемости параметрических моделей машинного обучения | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ) | [Paper](https://github.com/kisnikser/PhD-Thesis/blob/main/dissertation/main.pdf), [Slides](https://github.com/kisnikser/PhD-Thesis/blob/main/slides/main.pdf) |
+
 #### Bachelor's Students (4th year)
 
 | Student | Title | Advisor | Links |
