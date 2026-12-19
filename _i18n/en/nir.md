@@ -19,6 +19,7 @@ What is required at the credit is described on the [research work credit page]({
 | Student | Title | Advisor | Links |
 | :------ | :---- | :------ | :---- |
 | [Muhammadsharif Nabiev](https://github.com/mikhmed-nabiev) | Symmetry Transfer from Generative Models | [Oleg Bakhteev, PhD](https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ) | [Paper](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/paper/main.pdf), [Code](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/notebooks/mnist_nonlinear_augmentation_recovery.ipynb), [Slides](https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/slides/main.pdf) |
+| [Dmitrii Vasilenko](https://github.com/Dimundel) | Sink vs. Diagonal Attention: Sharpened Cost Bounds and Comparison Regimes | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ) | [Paper (AXIOM)](https://openreview.net/forum?id=PcyRPozsBF), [Extended paper](https://github.com/intsystems/Vasilenko-Research-Work/blob/main/attention-sinks/paper/preprint.pdf), [Code](https://github.com/intsystems/Vasilenko-Research-Work/tree/main/attention-sinks/code), [Slides](https://github.com/intsystems/Vasilenko-Research-Work/blob/main/attention-sinks/slides/main.pdf) |
 
 ### Spring 2026
 
