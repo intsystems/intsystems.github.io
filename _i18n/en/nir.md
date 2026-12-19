@@ -46,7 +46,7 @@ What is required at the credit is described on the [research work credit page]({
 | :------ | :---- | :------ | :---- |
 | [Alexander Udeneev](https://github.com/Demoren1) | Learning Transferable Neural Network Structure | [Oleg Bakhteev, PhD](https://scholar.google.com/citations?user=7eWNuFkAAAAJ) | [Paper](https://github.com/Demoren1/InductionBiasResearch/blob/master/paper/main.pdf), [Code](https://github.com/Demoren1/InductionBiasResearch/tree/master/experiments), [Slides](https://github.com/Demoren1/InductionBiasResearch/blob/master/slides/slides.pdf) |
 | [Alexey Kravatskiy](https://scholar.google.com/citations?user=aLnWEyUAAAAJ&hl=en) | Sign compression for Muon: SignMuon, MuonSign, and the Limits of Error Feedback | [Ivan Oseledets, DSc](https://scholar.google.com/citations?user=5kMqBQEAAAAJ&hl=en) | [Paper 1](https://opt-ml.org/papers/2026/paper120.pdf), [Paper 2](https://openreview.net/forum?id=EuMRd7RMdy), [Paper 3](https://opt-ml.org/papers/2026/paper179.pdf), [Code for SignMuon](https://github.com/intsystems/SignMuon), [Slides for SignMuon](https://github.com/intsystems/2026-Project-203/blob/main/slides/kravatskiydec2026talk/signmuon-dec-talk.pdf) |
-
+| [Mark Ikonnikov](https://github.com/makemebright) |Can Epiplexity Guide Synthetic Data Selection for Time Series Forecasting | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ)|  [Paper](https://github.com/intsystems/episynth/blob/main/publications/cpal2027/main.pdf), [Code](https://github.com/intsystems/episynth/tree/main), [Slides](https://github.com/intsystems/episynth/blob/main/publications/article/Epiplexity_theory.pdf) |
 
 ### Spring 2026
 
