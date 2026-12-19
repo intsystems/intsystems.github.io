@@ -9,8 +9,7 @@ What is required at the credit is described on the [research work credit page]({
 
 | Student | Title | Advisor | Links |
 | :------ | :---- | :------ | :---- |
-| [Alexey Kravatskiy](https://scholar.google.com/citations?user=aLnWEyUAAAAJ&hl=en) | ImprovEvolve: Ask AlphaEvolve to Improve the Input Solution and Then Improvise | [Ivan Oseledets, DSc](https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate) | [Paper](https://arxiv.org/pdf/2602.10233), [Code](https://github.com/FusionBrainLab/gigaevo-core/commit/6d6fec46d3d360d51adeafdaa31aaff9939de6e0), [Slides](https://drive.google.com/file/d/1ueEtDGYfGE84IBISvxQJZXrTefXuQFEq/view) |
-
+| [Oleg Lomachenko](https://github.com/DR-LLL) | On the Application of Dikin Cones in Conic Optimization | [Roland Hildebrand, DSc](https://www.mathnet.ru/eng/person27453) | [Slides](https://github.com/intsystems/Lomachenko-BS-Thesis/blob/main/slides/main.pdf) |
 
 ### Spring 2026
 
