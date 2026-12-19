@@ -28,7 +28,6 @@ What is required at the credit is described on the [research work credit page]({
 Variational Channel Pruning with Accuracy-Guided Prior Adaptation | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ) | [Paper](https://github.com/historyproblem/sample_complexity_of_feature_selection_in_deep_tabular_models/blob/develop/paper/229_Variational_Channel_Prunin.pdf), [Code]([https://github.com/KasiukVadim/master_thesis](https://github.com/historyproblem/sample_complexity_of_feature_selection_in_deep_tabular_models/blob/develop), [Slides]([https://github.com/KasiukVadim/master_thesis/blob/main/slides.pdf](https://drive.google.com/file/d/1aAr18eaKgksdx7oR93HgzaYga7X-8fbc/view?usp=sharing)) |
 
 
-https://drive.google.com/file/d/1aAr18eaKgksdx7oR93HgzaYga7X-8fbc/view?usp=sharing
 ### Spring 2026
 
 #### PhD Students
