@@ -10,6 +10,7 @@ What is required at the credit is described on the [research work credit page]({
 | Student | Title | Advisor | Links |
 | :------ | :---- | :------ | :---- |
 | [Oleg Lomachenko](https://github.com/DR-LLL) | On the Application of Dikin Cones in Conic Optimization | [Roland Hildebrand, DSc](https://www.mathnet.ru/eng/person27453) | [Slides](https://github.com/intsystems/Lomachenko-BS-Thesis/blob/main/slides/main.pdf) |
+| [Aleksandr Zabarianskii](https://github.com/BobrZol) | Minimax-Optimal Estimation of Low-Rank Probability Matrices in Polynomial Time | [Ivan Oseledets, DSc](https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate) | [Paper](https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/paper/main.pdf), [Slides](https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/slides/main.pdf) |
 
 ### Spring 2026
 
