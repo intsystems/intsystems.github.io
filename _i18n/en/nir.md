@@ -34,6 +34,9 @@ What is required at the credit is described on the [research work credit page]({
 | [Mikhail Baronov](https://github.com/baronovM) | Порождение интерпретируемых суперпозиций в задачах математического моделирования | [Vadim Strijov, DSc](https://intsystems.github.io/ru/people/strijov_vv/index.html) | [Slides](https://github.com/intsystems/Baronov-BS-Thesis/blob/main/slides/slides.pdf), [Paper](https://github.com/intsystems/Baronov-BS-Thesis/blob/main/paper/main.pdf), [Code](https://github.com/intsystems/Baronov-BS-Thesis/tree/main/code) |
 | [Denis Gudkov](https://github.com/den1shh) | Римановы ансамблевые методы декодирования временных рядов | [Andrey Grabovoy, PhD](https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru) | [Paper](https://github.com/intsystems/Gudkov-BS-Thesis/blob/master/paper/main.pdf), [Slides](https://github.com/intsystems/Gudkov-BS-Thesis/blob/master/slides/main.pdf) |
 | [Vladimir Chaikin](https://github.com/LasJens) | Идентификация структурных свойств в нейронных сетях | [Oleg Bahteev, PhD](https://scholar.google.com/citations?user=7eWNuFkAAAAJ) | [Paper](https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/paper/IB_Identification-4.pdf), [Slides](https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/slides/Идентификация_индуктивных_смещений_нейронных_сетей.pdf), [Code](https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/code/IBI_Exp3.ipynb) |
+| [Fedor Kolotilin](https://github.com/fedorkolotilin3) | Метод максимизации - минимизации в задаче дискретного моста Шрёдингера | [Alexander Korotin, PhD](https://scholar.google.ru/citations?user=1rIIvjAAAAAJ&hl=en) | [Paper](https://github.com/intsystems/2026-Project-206/tree/main/paper), [Slides](https://github.com/intsystems/2026-Project-206/blob/main/slides/one_slide_talk.pdf), [Code](https://github.com/fedorkolotilin3/catsbench_mm) |
+
+
 
 #### Master's Students (2nd year)
 
