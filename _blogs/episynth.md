@@ -1,6 +1,6 @@
 ---
 edit: true
-title: "Can a Learning Curve Pick a Time-Series Generator?"
+title: "episynth: A Python Library for Epiplexity Estimation and Synthetic Time Series Generation"
 lang: en
 date: 2026-12-21
 read_time: 12
