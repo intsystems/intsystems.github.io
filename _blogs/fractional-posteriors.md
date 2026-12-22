@@ -38,7 +38,7 @@ $$
 
 *Figure 1.* Left: the shaded area is the mass of a single fitted interval. Right: the shaded region contains the pairs $$(m,s)$$ satisfying (2). Coverage is the sampling probability of this region.
 
-In Figure 1, increasing $$s$$ can move a fit into the shaded region without changing $$m$$. A gain in coverage can therefore occur even if the bias of the estimated mean persists. Fractional inference provides a way to adjust this scale through the power of the likelihood.
+In Figure 1, increasing $$s$$ can move a fit into the shaded region without changing $$m$$. Coverage can therefore improve even if the bias persists. In the mixture experiment below, we ask whether giving the likelihood less weight brings coverage closer to 95% and how much wider the intervals become.
 
 ## A variational bound for the original evidence
 
@@ -92,20 +92,22 @@ $$
 
 ## Uncertainty in a Gaussian mixture
 
-Let $$c_i$$ index the component generating observation $$x_i$$. For a mixture with equal mixing weights, known observation variance $$\sigma^2$$ and independent Gaussian priors on the means, write
+Chai and Bonilla drew 5,000 data sets of 400 observations each from a mixture of two Gaussians centred at $$-2$$ and $$2$$. The Gaussian in Figure 1 is not one of these components. It approximates the posterior for a component mean, say $$\mu_2$$. Across the 5,000 data sets, how often does the 95% credible interval for $$\mu_2$$ contain $$2$$?
+
+We do not observe which component $$c_i$$ generated each observation $$x_i$$. With equal mixing weights, known observation variance $$\sigma^2$$ and independent Gaussian priors on the means, the model is
 
 $$
 x_i\mid c_i=k,\mu_k \sim \mathcal N(\mu_k,\sigma^2),\qquad \mu_k\sim\mathcal N(0,\tau^2).
 $$
 
-For any given assignment vector $$c$$, the conditional posterior $$p(\mu_k\mid c,D)$$ may be sharply concentrated. Its centre, however, can vary across plausible assignments. The law of total variance separates these contributions:
+An observation near zero could plausibly belong to either component. Assigning it to the second can pull the estimate of $$\mu_2$$ towards zero. Assigning it to the first leaves it out of that estimate. Even if $$p(\mu_k\mid c,D)$$ is narrow for each assignment vector $$c$$, its centre can vary across assignments. The law of total variance separates these contributions:
 
 $$
 \begin{aligned} \operatorname{Var}(\mu_k\mid D)&= \mathbb E_{c\mid D}\!\left[\operatorname{Var}(\mu_k\mid c,D)\right] \\
 &\quad +\operatorname{Var}_{c\mid D}\!\left(\mathbb E[\mu_k\mid c,D]\right). \end{aligned} \tag{6}
 $$
 
-A mean-field approximation $$q(c,\mu)=\prod_i q(c_i)\prod_k q(\mu_k)$$ makes $$\mathbb E_q[\mu_k\mid c]$$ independent of $$c$$. The second term in (6) then vanishes under $$q$$. This can lead to undercoverage, but the first term also changes, so the direction of the variance error is not guaranteed.
+A mean-field approximation $$q(c,\mu)=\prod_i q(c_i)\prod_k q(\mu_k)$$ makes $$\mathbb E_q[\mu_k\mid c]$$ independent of $$c$$. The second term in (6) then vanishes under $$q$$. This can leave the interval in (2) too narrow for the errors in its centre. The first term also changes, however, so factorisation alone does not imply undercoverage.
 
 ### The conditional update
 
@@ -125,18 +127,24 @@ $$
 
 *Figure 2.* Gaussian update at fixed responsibilities. Left: densities centred at their respective means, for unit power and for $$\gamma_0<1$$. Right: the variance in (7) as a function of the likelihood power.
 
-For $$S_k>0$$, reducing $$\gamma$$ decreases the precision supplied by the sample and leaves the prior precision unchanged. The interval widens while its centre moves towards the prior mean. In a full refit the responsibilities change as well, so Figure 2 alone cannot predict the resulting coverage.
+The observation noise $$\sigma$$ measures the spread within component $$k$$. The fitted standard deviation $$s_{\gamma,k}$$ measures uncertainty about its mean and sets the interval width in (2).
+
+For fixed responsibilities with $$S_k>0$$, reducing $$\gamma$$ decreases the precision supplied by the sample and leaves the prior precision unchanged. The interval widens while its centre moves towards the prior mean. In a full refit the responsibilities change as well, so Figure 2 alone cannot predict the resulting coverage.
 
 ## Selecting the power by calibration
 
-Let $$I_{\gamma,k}^{(r)}$$ be the interval for mean $$\mu_k^\star$$ fitted to the $$r$$-th sample from the same mixture. Comparing a component across fits requires consistent labels. For $$R$$ replications, the empirical coverage and mean length are
+Fix $$\gamma$$. For each data set, plot the pair $$(m_{\gamma,2},s_{\gamma,2})$$ from (7) in the right panel of Figure 1. By (2), the interval contains $$2$$ exactly when $$\lvert m_{\gamma,2}-2\rvert\leq c_{0.05}s_{\gamma,2}$$, where $$c_{0.05}\approx 1.96$$. The fraction of the 5,000 points in the shaded region gives the height of the marker at $$\gamma$$ in Figure 3 (left).
+
+Let $$I_{\gamma,k}^{(r)}$$ denote the central 95% interval for component mean $$\mu_k$$ in data set $$r$$, with component labels matched across fits. Over $$R$$ data sets, the empirical coverage and mean length are
 
 $$
 \begin{gathered} \widehat\kappa_k(\gamma)=\frac{1}{R}\sum_{r=1}^R \mathbf{1}\{\mu_k^\star\in I_{\gamma,k}^{(r)}\}, \\
 \overline\ell_k(\gamma)=\frac{1}{R}\sum_{r=1}^R \big|I_{\gamma,k}^{(r)}\big|. \end{gathered} \tag{8}
 $$
 
-To separate the effects of location and scale, the authors kept the centres from ordinary variational inference and substituted the variances from fractional fits. The resulting intervals had nearly the same coverage as the full fractional fits. Thus the change in width accounts for most of the observed gain in this experiment.
+At $$\gamma=1$$, only 4,591 of the 5,000 intervals for the second mean contained $$2$$ (91.82%). Did lowering $$\gamma$$ improve coverage because the centres moved closer to $$2$$ or because the intervals widened?
+
+To find out, the authors kept the centres from ordinary variational inference and substituted the variances from fractional fits. The resulting intervals had nearly the same coverage as the full fractional fits. Thus the change in width accounts for most of the observed gain in this experiment.
 
 The authors fitted a separate regression line for each component, with observed coverage $$\widehat\kappa_k(\gamma)$$ as the predictor and trial power $$\gamma$$ as the response. They evaluated the lines at $$1-\alpha$$ and refitted the mixture at the average of the predicted powers.
 
@@ -144,11 +152,13 @@ The authors fitted a separate regression line for each component, with observed 
 
 *Figure 3.* Coverage and mean length for the second component ([Table 1](https://proceedings.mlr.press/v267/chai25a.html)). Circles mark fixed powers, diamonds the fitted power, and the dashed line the nominal coverage.
 
-The fitted power brings coverage closer to the target at the cost of longer intervals (Figure 3). This procedure needs the true means. The authors chose and assessed $$\gamma$$ on the same simulations, so the evaluation is not independent.
+At the fitted power $$\gamma=0.798$$, 4,729 intervals contained $$2$$ (94.58%), close to the target of 4,750. Mean length rose from 0.285 to 0.319. The mass of each interval under its fitted Gaussian stayed at 95% throughout.
+
+This procedure needs the true means. The authors chose and assessed $$\gamma$$ on the same simulations, so the evaluation is not independent.
 
 ### Why tightness does not imply calibration
 
-The smallest power in Figure 3 yields the tightest reported bound despite overcoverage. For the general bound (5), every power attains $$\log p(D)$$ if the family contains all $$p_\gamma$$. Even a family containing only the prior can make the gap arbitrarily small, since
+At $$\gamma=0.1$$, all 5,000 intervals contained $$2$$. This power gave the tightest reported bound, yet its coverage was further from 95% than at $$\gamma=1$$. For the general bound (5), every power attains $$\log p(D)$$ if the family contains all $$p_\gamma$$. Even a family containing only the prior can make the gap arbitrarily small, since
 
 $$
 \mathcal L_\gamma(p) =\frac{\log\mathbb E_p[L^{1-\gamma}]}{1-\gamma} \longrightarrow \log p(D) \qquad (\gamma\downarrow 0). \tag{9}
