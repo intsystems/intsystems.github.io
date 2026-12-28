@@ -41,10 +41,12 @@ const href = l => (l === "ru" ? "/ru" : "") + path;
       <div class="navbar-container">
         <div class="navbar-header page-scroll">
           <a class:list={["navbar-brand", {"snowcap": winter.holidays}]} href={base + "/"}>
-            <img src={config.navbar_logo} height="50" alt={t.name} class:list={["navbar-logo", {"navbar-logo-ru": lang === "ru"}]}/>
+            <img src={config.navbar_logo} height="50" alt={t.name} class="navbar-logo"/>
           </a>
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-            <span class="sr-only">Toggle navigation</span>
+          <div class="navbar-languages">
+            {languages.map(l => <a href={href(l)} lang={l} hreflang={l} class:list={{active:l === lang}}>{l.toUpperCase()}</a>)}
+          </div>
+          <button type="button" class="navbar-toggle" aria-controls="navbar" aria-expanded="false" aria-label={t.seo.main_navigation}>
             <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
           </button>
         </div>
@@ -59,18 +61,7 @@ const href = l => (l === "ru" ? "/ru" : "") + path;
               </li> :
               <li><a class="name" href={base+item.href}>{t.nav.names[item.id]}</a></li>}</>)}
           </ul>
-          <div class="navbar-social-mobile">
-            <div class="navbar-social-mobile-item">
-              <span class="navbar-social-mobile-label">Language:</span>
-              <div class="navbar-social-mobile-links">
-                {languages.map(l => <a href={href(l)} class:list={{active:l === lang}}>{l.toUpperCase()}</a>)}
-              </div>
-            </div>
-            <div class="navbar-social-mobile-item">
-              <span class="navbar-social-mobile-label">Connect:</span>
-              <div class="navbar-social-mobile-icons"><Social/></div>
-            </div>
-          </div>
+          <div class="navbar-social-mobile"><Social/></div>
         </div>
         <div class="navbar-social-block">
           <div class="nav-item dropdown">

@@ -20,7 +20,7 @@
   pointer-events: none;
 
   @media (max-width: $md-width) {
-    top: 41px;
+    top: $mobile-nav-height - 1px;
     transform: scaleY(.8);
     transform-origin: top;
   }

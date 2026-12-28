@@ -82,6 +82,35 @@
     text-decoration: none;
 }
 
+@media (max-width: $lt-width) {
+    .hero {
+        min-height: 55svh;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero__content {
+        width: 100%;
+        padding: 2rem 1.25rem 1.25rem;
+    }
+
+    .hero__title {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: $lt-width) and (max-height: 680px) {
+    .hero__content {
+        padding: 1.5rem 1rem .75rem;
+
+        p { line-height: 1.45; }
+    }
+
+    .hero__title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        margin-bottom: .75rem;
+    }
+}
+
 // --- Generic home page section spacing ---
 
 .section-block {

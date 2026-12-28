@@ -28,6 +28,38 @@ try {
     return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404,body:"Missing"});
   });
 
+  for (const lang of ["","ru/"]) {
+    await page.setViewportSize({width:320,height:568});
+    await page.goto("http://localhost/"+lang);
+    await page.evaluate(() => document.fonts.ready);
+    const about = page.locator("main section").first();
+    assert(await about.evaluate(el => getComputedStyle(el).opacity === "1"
+      && el.querySelector("h2").getBoundingClientRect().bottom <= innerHeight && scrollY === 0));
+
+    const toggle = page.locator(".navbar-toggle");
+    const menu = page.locator("#navbar");
+    await toggle.click();
+    assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+    await menu.locator(".dropdown-toggle").first().click();
+    assert(await menu.locator(".dropdown-menu").first().isVisible());
+    assert(await menu.evaluate(el => el.scrollHeight > el.clientHeight
+      && el.getBoundingClientRect().bottom <= innerHeight));
+    await page.keyboard.press("Escape");
+    assert(await menu.isVisible());
+    await page.keyboard.press("Escape");
+    assert(await menu.isHidden());
+    assert(await toggle.evaluate(el => el === document.activeElement));
+    await toggle.click();
+    await page.mouse.click(4,200);
+    assert(await menu.isHidden());
+    await toggle.click();
+    await page.setViewportSize({width:1153,height:840});
+    await page.waitForSelector('.navbar-toggle[aria-expanded="false"]', {state:"attached"});
+    assert(await page.locator(".navbar-logo").isVisible());
+    assert(await menu.isVisible());
+  }
+  await page.setViewportSize({width:390,height:840});
+
   async function create(route,path,template,values) {
     await page.goto("http://localhost/"+route+"/");
     await page.click(".edit-floating-btn");

@@ -178,7 +178,8 @@ To track a new conference add an entry with `ccfddl: <dir>/<file>` from https://
   Unfinished content is marked `<span class="todo">TODO: ...</span>` (bold red, `_sass/_main.scss`); `grep -rn 'class="todo"' _i18n` lists what is still open.
   Home page sections use dedicated classes in `_sass/_home.scss` (`.hero*`, `.stats*`, `.research-*`, `.tag-list`, `.fullwidth-figure`); person cards and social links are includes, never copy-pasted markup.
 - The top menu (`nav.pages` in `_config.yml`) is grouped by audience: For Students ▾, Research ▾, People ▾; menu items are not tied to URLs — every page keeps its `/materials/...` permalink, so regrouping needs no redirects.
-  The menu collapses into the hamburger up to `$md-width` (1152px), the same width where the logo and the language/social block hide (`_sass/_navbar.scss`, `_sass/_bootstrap_shim.scss`); the expanded menu needs about 700px (EN) / 725px (RU) plus the logo and that block, so check 1153px after adding a top-level item.
+  At widths up to `$md-width` (1152px), the header keeps the logo and language links visible and moves the social links into the menu.
+  Check both languages at 1153px after adding a top-level item.
 - Responsive container widths come from the `$container-widths` map in `_sass/_variables.scss` — change breakpoint behavior there, not in per-file media queries.
 - EN and RU `index.md` must keep identical markup (only text differs, plus the `hero__title--sm` modifier on RU for the longer title).
 

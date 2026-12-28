@@ -153,8 +153,6 @@
   line-height: 20px;
 }
 
-// Collapsed (hamburger) menu up to $md-width, where the logo and the
-// language/social block are hidden too (_navbar.scss).
 // Mobile: dropdown opens inline inside the collapsed menu
 @media (max-width: $md-width) {
   .navbar-nav .open .dropdown-menu {

@@ -1,49 +1,65 @@
-// Navbar behavior: mobile menu collapse + dropdowns.
-// Replaces Bootstrap 3 collapse.js / dropdown.js (and the jQuery dependency).
-(function () {
-  'use strict';
+(() => {
+  const nav = document.querySelector(".navbar");
+  const button = nav.querySelector(".navbar-toggle");
+  const panel = nav.querySelector(".navbar-collapse");
+  const toggles = nav.querySelectorAll(".dropdown-toggle");
 
-  function closeAllDropdowns() {
-    document.querySelectorAll('.dropdown.open, .nav-item.open').forEach(function (el) {
-      el.classList.remove('open');
-      var toggle = el.querySelector('[data-toggle="dropdown"]');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    });
+  function closeDropdowns() {
+    for (const toggle of nav.querySelectorAll(".open > .dropdown-toggle")) {
+      toggle.parentElement.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
   }
 
-  function init() {
-    // Mobile menu toggle (button with data-toggle="collapse")
-    document.querySelectorAll('[data-toggle="collapse"]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = document.querySelector(btn.getAttribute('data-target'));
-        if (target) target.classList.toggle('in');
-      });
-    });
+  function setMenu(open) {
+    closeDropdowns();
+    if (panel.classList.contains("in") === open) return;
+    panel.classList.toggle("in", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (open) panel.scrollTop = 0;
+  }
 
-    // Dropdowns (click toggles, click elsewhere / Escape closes)
-    document.querySelectorAll('[data-toggle="dropdown"]').forEach(function (toggle) {
-      toggle.addEventListener('click', function (event) {
+  const path = location.pathname.replace(/\/$/, "");
+  for (const link of panel.querySelectorAll(".navbar-center a.name")) {
+    if (link.pathname.replace(/\/$/, "") === path) link.setAttribute("aria-current", "page");
+  }
+
+  button.addEventListener("click", () => setMenu(!panel.classList.contains("in")));
+  for (const toggle of toggles) {
+    toggle.addEventListener("click", event => {
+      event.preventDefault();
+      const open = toggle.parentElement.classList.contains("open");
+      closeDropdowns();
+      if (!open) {
+        toggle.parentElement.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    });
+    toggle.addEventListener("keydown", event => {
+      if (event.key === " ") {
         event.preventDefault();
-        event.stopPropagation();
-        var parent = toggle.parentElement;
-        var wasOpen = parent.classList.contains('open');
-        closeAllDropdowns();
-        if (!wasOpen) {
-          parent.classList.add('open');
-          toggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    document.addEventListener('click', closeAllDropdowns);
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeAllDropdowns();
+        toggle.click();
+      }
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  document.addEventListener("click", event => {
+    if (!nav.contains(event.target) || event.target.closest("a.name")) setMenu(false);
+    else if (!event.target.closest(".dropdown")) closeDropdowns();
+  });
+  document.addEventListener("focusin", event => {
+    if (!nav.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const active = nav.querySelector(".open > .dropdown-toggle");
+    if (active) {
+      closeDropdowns();
+      active.focus();
+    } else if (panel.classList.contains("in")) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  window.matchMedia("(max-width: 1152px)").addEventListener("change", () => setMenu(false));
 })();

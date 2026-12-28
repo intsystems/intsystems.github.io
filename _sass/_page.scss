@@ -17,14 +17,18 @@
   margin: 2rem auto 3rem !important;
   min-height: 100vh;
 
+  @media (max-width: $lt-width) {
+    overflow-wrap: anywhere;
+  }
+
+  iframe[src^="https://www.youtube.com/embed/"] {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
   &.content--home {
     margin-top: 0 !important;
-  }
-}
-
-@media (max-width: $lt-width) {
-  .content {
-    margin-top: 1rem !important;
   }
 }
 
