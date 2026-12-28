@@ -27,5 +27,19 @@ const body = await articleBody(post.body);
     }};
   </script>
   <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script is:inline type="module" src="/javascript/mermaid_init.js"></script>
+  {body.includes('class="language-mermaid"') && <script is:inline type="module" src="/javascript/mermaid_init.js"></script>}
+  <script>
+    window.addEventListener("load", async () => {
+      await (window as any).MathJax?.startup?.promise;
+      const observer = new ResizeObserver(items => {
+        for (const {target} of items) {
+          const wide = target.scrollWidth > target.clientWidth + 1;
+          target.classList.toggle("wide-formula",wide);
+          if (wide) target.setAttribute("tabindex","0");
+          else target.removeAttribute("tabindex");
+        }
+      });
+      document.querySelectorAll("mjx-container[display=true]").forEach(el => observer.observe(el));
+    });
+  </script>
 </Layout>

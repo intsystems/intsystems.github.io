@@ -24,7 +24,8 @@ export function archiveSections(entries: Work[], people: Map<string,Person>) {
     const {student,student_name,supervisors} = entry.data;
     if (entry.collection === "reports") termIndex(period);
     else if (!/^\d{4}$/.test(period)) throw Error(entry.filePath + ": invalid thesis year");
-    if (student && (student !== slug || !people.has(student))) throw sourceError(entry,"student:", "Use the same ID for the filename, student field and profile in content/people/.");
+    const imported = entry.data.order !== undefined && student_name;
+    if (student && ((!imported && student !== slug) || !people.has(student))) throw sourceError(entry,"student:", "Use the same ID for the filename, student field and profile in content/people/.");
     if (!student && !student_name) throw Error(entry.filePath + ": missing student");
     for (const advisor of supervisors) {
       if (typeof advisor === "string" && !people.has(advisor)) throw sourceError(entry,advisor,"Unknown supervisor "+advisor+". Use a profile ID from content/people/.");

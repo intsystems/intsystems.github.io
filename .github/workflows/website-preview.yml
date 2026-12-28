@@ -35,8 +35,12 @@ jobs:
           python-version: "3.12"
       - name: Fetch linked course materials
         run: |
-          python -m pip install pyyaml nbconvert
+          python -m pip install pyyaml nbconvert numpy
           python scripts/fetch_course_files.py
+      - name: Review map coverage and legacy data
+        run: |
+          python scripts/build_research_map.py --check
+          node tools/review-data.mjs >> "$GITHUB_STEP_SUMMARY"
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

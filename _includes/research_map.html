@@ -71,7 +71,6 @@
 {%- for topic in rm.topics %}{% if topic.open_problems %}
 <div class="research-map__open" data-open-topic="{{ topic.id }}" hidden><h3>{% t research_map.open_problems %}</h3>{{ topic.open_problems[lang] | default: topic.open_problems.en | markdownify }}</div>
 {%- endif %}{% endfor %}
-<p class="research-map__hint" data-panel-hint hidden>{% t research_map.hint %}</p>
 <ol class="research-map__works">
 {%- for work in rm.works %}
 <li class="research-map__work" data-id="{{ work.id }}" data-topics="{{ work.topics | join: ' ' }}" data-advisors="{{ work.advisors | join: ' ' }}">
@@ -100,7 +99,7 @@
 <tbody>
 {%- for row in rm.matrix %}
 {%- assign hub = rm.advisors | where: "id", row.advisor | first %}
-<tr><th scope="row">{% if hub.profile %}<a href="{{ site.baseurl }}/people/{{ hub.profile }}/">{% t people.{{ hub.profile }} %}</a>{% else %}{{ hub.name }}{% endif %} <span class="research-map__count">{{ hub.count }}</span></th>{% for cell in row.cells %}<td class="research-map__cell research-map__cell--{{ cell.level }}">{% if cell.n > 0 %}{{ cell.n }}{% endif %}</td>{% endfor %}</tr>
+<tr data-advisor="{{ hub.id }}"><th scope="row">{% if hub.profile %}<a href="{{ site.baseurl }}/people/{{ hub.profile }}/">{% t people.{{ hub.profile }} %}</a>{% else %}{{ hub.name }}{% endif %} <span class="research-map__count">{{ hub.count }}</span></th>{% for cell in row.cells %}<td class="research-map__cell research-map__cell--{{ cell.level }}">{% if cell.n > 0 %}{{ cell.n }}{% endif %}</td>{% endfor %}</tr>
 {%- endfor %}
 </tbody>
 </table>

@@ -101,6 +101,15 @@ End the previous semester the day before this one starts.
 Use `draft: true` while the schedule is preliminary.
 Set `featured: true` to show the term first without changing anyone’s current year of study.
 
+The schedule publishes key dates as calendar subscriptions in both languages.
+Keep each event’s `id` stable when changing its date or title and increase `revision` from its default of zero.
+Use `time: "13:00"` for Moscow time or omit it for an all-day event.
+For an all-day range, `date_end` includes the last day.
+Use `groups: ["4", "6"]` to target study years or `groups: ["phd"]` for doctoral students.
+Omit `groups` to include everyone.
+To cancel an event, keep the entry, set `cancelled: true`, and increase `revision`.
+A draft semester marks events as tentative.
+
 ## Research reports and theses
 
 1. Find your profile in [people] and copy its ID.
@@ -117,6 +126,11 @@ For example, a student with ID `testov_ip` submits a report in `research/reports
 Only PhD reports require a manual `year`.
 The build calculates the other years from the student’s profile.
 If you see “No matching enrollment”, check the selected period and level against the program dates in your profile.
+
+Run `node tools/review-data.mjs --queue` at the repository root to list historical records without a profile ID.
+Check the full name, project links, period, and supervisor before adding `student`.
+Keep the imported filename, `order`, original name, and links.
+Leave ambiguous matches for the department to verify.
 
 ## Blog and materials
 

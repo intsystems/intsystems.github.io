@@ -3,47 +3,76 @@ end: 2027-08-31
 draft: true
 featured: true
 key_dates:
-- date: 2027-02-09
+- id: classes
+  date: 2027-02-09
   en: Start of classes at the department
   ru: Начало занятий на кафедре
-- date: 2027-02-15
+- id: scholarship
+  date: 2027-02-15
   en: Deadline for [scholarship]({baseurl}/materials/scholarship) applications
   ru: Крайний срок подачи заявок на [стипендию]({baseurl}/materials/scholarship)
-- date: 2027-03-03
+- id: presentation
+  groups: ["2"]
+  date: 2027-03-03
   tag: admission
   en: Department presentation for second-year students
   ru: Презентация кафедры для студентов второго курса
-- date: 2027-03-10
+- id: submissions
+  date: 2027-03-10
   en: Deadline for submissions to the student conference
   ru: Cрок подачи заявок на студенческую конференцию
-- date: 2027-04-04
-  en: 13:00 conference and discussion of theses for 4th and 6th year students
-  ru: 13:00 конференция и обсуждение тезисов для студентов 4-го и 6-го курсов
-- date: 2027-05-18
+- id: conference
+  groups: ["4", "6"]
+  time: "13:00"
+  date: 2027-04-04
+  en: conference and discussion of theses for 4th and 6th year students
+  ru: конференция и обсуждение тезисов для студентов 4-го и 6-го курсов
+- id: exams
+  groups: ["3", "4", "5", "6"]
+  date: 2027-05-18
   date_end: 2027-05-24
   en: Exam week for 3rd to 6th year students
   ru: Зачетная неделя для студентов 3-го-6-го курсов
-- date: 2027-05-23
-  en: 13:00 (Sunday) Research credit for students in years 3–6 and PhD students, [details]({baseurl}/materials/nir-credit)
-  ru: 13:00 (воскресенье) Зачёт по НИР для студентов 3–6-го курсов и аспирантов, [подробнее]({baseurl}/materials/nir-credit)
-- date: 2027-06-06
-  en: 10:00 predefense for 6th year students
-  ru: 10:00 предзащита для студентов 6-го курса
-- date: 2027-06-13
-  en: 10:00 predefense for 4th year students
-  ru: 10:00 предзащита для студентов 4-го курса
-- date: 2027-06-16
-  en: 13:00 (Wednesday) defense for 6th year students, offline Vavilova 42, 355
-  ru: 13:00 (среда) защита для студентов 6-го курса, оффлайн Вавилова 42, 355
-- date: 2027-06-17
+- id: research
+  groups: ["3", "4", "5", "6", "phd"]
+  time: "13:00"
+  date: 2027-05-23
+  en: (Sunday) Research credit for students in years 3–6 and PhD students, [details]({baseurl}/materials/nir-credit)
+  ru: (воскресенье) Зачёт по НИР для студентов 3–6-го курсов и аспирантов, [подробнее]({baseurl}/materials/nir-credit)
+- id: predefense-6
+  groups: ["6"]
+  time: "10:00"
+  date: 2027-06-06
+  en: predefense for 6th year students
+  ru: предзащита для студентов 6-го курса
+- id: predefense-4
+  groups: ["4"]
+  time: "10:00"
+  date: 2027-06-13
+  en: predefense for 4th year students
+  ru: предзащита для студентов 4-го курса
+- id: defense-6
+  groups: ["6"]
+  time: "13:00"
+  date: 2027-06-16
+  en: (Wednesday) defense for 6th year students, offline Vavilova 42, 355
+  ru: (среда) защита для студентов 6-го курса, оффлайн Вавилова 42, 355
+- id: attestation
+  groups: ["phd"]
+  date: 2027-06-17
   en: State final attestation for graduating postgraduate students
   ru: Государственная итоговая аттестация для выпускников аспирантуры
-- date: 2027-06-17
+- id: scientific-report
+  groups: ["phd"]
+  date: 2027-06-17
   en: Scientific report for graduating postgraduate students
   ru: Научный доклад для выпускников аспирантуры
-- date: 2027-06-23
-  en: 13:00 (Wednesday) defense for 4th year students, offline Vavilova 42, 355
-  ru: 13:00 (среда) защита для студентов 4-го курса, оффлайн Вавилова 42, 355
+- id: defense-4
+  groups: ["4"]
+  time: "13:00"
+  date: 2027-06-23
+  en: (Wednesday) defense for 4th year students, offline Vavilova 42, 355
+  ru: (среда) защита для студентов 4-го курса, оффлайн Вавилова 42, 355
 groups:
 - year_of_study: 3
   semester: 6

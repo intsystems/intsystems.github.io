@@ -490,3 +490,25 @@ a.social-link--text {
   color: #e00000;
   font-weight: 700;
 }
+
+.calendar-links {
+  margin: 1rem 0;
+  summary { cursor: pointer; font-weight: 600; }
+  a { display: inline-block; padding: .6rem .75rem; text-decoration: underline; }
+}
+.original-language, .map-coverage {
+  color: #666;
+  font-size: $font-size-small;
+  text-align: left;
+}
+:where(a, button, summary, select, [tabindex]):focus-visible {
+  outline: 2px solid $href-color;
+  outline-offset: 2px;
+}
+:is(.blog-card__link, .conference-card, .course-website-link, .list-item-course):is(:hover,:focus-visible) {
+  border-left-color: $href-color;
+}
+mjx-container[display=true].wide-formula {
+  border-right: 3px solid $href-color;
+  &::before { content: "↔"; position: sticky; left: 0; display: block; width: 1.5rem; color: $href-color; }
+}

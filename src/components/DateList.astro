@@ -6,6 +6,8 @@ const base = lang === "ru" ? "/ru" : "";
 ---
   <ul>{items.map(item => <li>
     <strong>{dateLabel(t,lang,item.date,item.date_end)}:</strong>{" "}
+    {item.cancelled && <strong>{lang === "ru" ? "Отменено " : "Cancelled "}</strong>}
+    {item.time && item.time+" "}
     {item[lang].split(/(\[[^\]]+\]\(\{baseurl\}\/[^)]+\))/).map(part => {
       const match = /^\[([^\]]+)\]\(\{baseurl\}(\/[^)]+)\)$/.exec(part);
       return match ? <a href={base+match[2]}>{match[1]}</a> : part;

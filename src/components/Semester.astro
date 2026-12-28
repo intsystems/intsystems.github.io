@@ -9,7 +9,7 @@ const base = lang === "ru" ? "/ru" : "";
 const [season,year] = entry.id.split("_");
 ---
 <h3 id={entry.id.replace("_","-")}>{t.schedule.seasons[season]} {year}</h3>
-{s.draft && <p>{t.schedule.draft}</p>}
+{s.draft ? <p>{t.schedule.draft}</p> : <p class="semester-status">{lang === "ru" ? "Расписание утверждено" : "Confirmed schedule"}</p>}
 {s.key_dates.length > 0 && <>
   <h4>{t.schedule.key_dates}</h4>
   <DateList {lang} items={s.key_dates}/>

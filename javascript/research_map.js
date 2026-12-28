@@ -1,9 +1,4 @@
-// Research map (/materials/research-map/, markup in _includes/research_map.html).
-// One selection at a time: a direction, a topic chip, an advisor hub or a single work (a point).
-// The selection highlights matching points, shows the hub edges of those works
-// and filters the list of works below the map; clicking it again or Escape resets.
-// Without a selection the list is replaced by a hint (without JS it stays fully visible);
-// a single selected work also shows its abstract.
+// The map and the list share the filter stored in the URL.
 
 const mapRoot = document.querySelector('[data-research-map]');
 
@@ -19,17 +14,49 @@ if (mapRoot) {
   const abstracts = [...mapRoot.querySelectorAll('[data-abstract]')];
   const panelTitle = mapRoot.querySelector('[data-panel-title]');
   const panelCount = mapRoot.querySelector('[data-panel-count]');
-  const panelHint = mapRoot.querySelector('[data-panel-hint]');
   const defaultTitle = panelTitle.textContent;
-  let selection = null; // { kind: 'direction' | 'topic' | 'advisor' | 'work', id, title, topics? }
+  const ru = document.documentElement.lang === 'ru';
+  const compact = matchMedia('(max-width: 768px)');
+  const figure = mapRoot.querySelector('figure');
+  const controls = document.createElement('div');
+  controls.className = 'research-map__controls';
+  const picker = document.createElement('select');
+  picker.setAttribute('aria-label', ru ? 'Темы и руководители' : 'Topics and advisors');
+  const showMap = document.createElement('button');
+  showMap.textContent = ru ? 'Карта' : 'Map';
+  function toggleMap(open) {
+    figure.hidden = !open;
+    showMap.setAttribute('aria-expanded', String(open));
+  }
+  showMap.addEventListener('click', () => toggleMap(figure.hidden));
+  compact.addEventListener('change', () => toggleMap(!compact.matches));
+  toggleMap(!compact.matches);
+  const count = document.createElement('output');
+  controls.append(picker,showMap,count);
+  figure.before(controls);
+  const options = new Map();
+  picker.add(new Option(chips.find(c => 'reset' in c.dataset).textContent.trim(), ''));
+  function add(kind,id,title,topics) {
+    const key = kind + ':' + id;
+    options.set(key, {key,kind,id,title,topics});
+    if (kind !== 'work') picker.add(new Option(title,key));
+  }
+  directionButtons.forEach(d => add('direction',d.dataset.direction,d.firstChild.textContent.trim(),d.dataset.directionTopics.split(' ')));
+  chips.filter(c => c.dataset.topic).forEach(c => add('topic',c.dataset.topic,c.firstChild.textContent.trim()));
+  hubs.forEach(h => add('advisor',h.dataset.advisor,h.dataset.name));
+  rows.forEach(r => add('work',r.dataset.id,r.querySelector('button').textContent.trim()));
 
-  const matches = (el) => {
+  let selection;
+  function matches(el) {
     if (!selection) return true;
-    if (selection.kind === 'work') return el.dataset.id === selection.id;
-    if (selection.kind === 'direction') return el.dataset.topics.split(' ').some((t) => selection.topics.includes(t));
-    const ids = selection.kind === 'topic' ? el.dataset.topics : el.dataset.advisors;
-    return ids.split(' ').includes(selection.id);
-  };
+    const {kind,id,topics,advisor} = selection;
+    if (kind === 'work') return el.dataset.id === id;
+    const authors = el.dataset.advisors.split(' ');
+    if (kind === 'advisor') return authors.includes(id);
+    const tags = el.dataset.topics.split(' ');
+    if (kind === 'direction') return tags.some(tag => topics.includes(tag));
+    return tags.includes(id) && (!advisor || authors.includes(advisor));
+  }
 
   const render = () => {
     mapRoot.classList.toggle('is-selected', Boolean(selection));
@@ -37,16 +64,16 @@ if (mapRoot) {
     nodes.forEach((n) => n.classList.toggle('is-active', active.has(n.dataset.id)));
 
     const activeHubs = new Set();
+    const advisor = selection?.advisor || (selection?.kind === 'advisor' && selection.id);
     edges.forEach((e) => {
-      const on = active.has(e.dataset.work)
-        && (selection.kind !== 'advisor' || e.dataset.advisor === selection.id);
+      const on = active.has(e.dataset.work) && (!advisor || e.dataset.advisor === advisor);
       e.classList.toggle('is-active', on);
       if (on) activeHubs.add(e.dataset.advisor);
     });
     hubs.forEach((h) => {
       const on = activeHubs.has(h.dataset.advisor);
       h.classList.toggle('is-active', on);
-      h.setAttribute('aria-pressed', String(selection?.kind === 'advisor' && h.dataset.advisor === selection.id));
+      h.setAttribute('aria-pressed', String(h.dataset.advisor === advisor));
     });
     const activeTopics = selection?.kind === 'topic' ? [selection.id] : selection?.topics || [];
     labels.forEach((l) => l.classList.toggle('is-active', activeTopics.includes(l.dataset.topic)));
@@ -59,63 +86,96 @@ if (mapRoot) {
 
     let shown = 0;
     rows.forEach((r) => {
-      r.hidden = !selection || !matches(r);
+      r.hidden = !matches(r);
       if (!r.hidden) shown += 1;
     });
-    panelHint.hidden = Boolean(selection);
-    abstracts.forEach((el) => { el.hidden = selection?.kind !== 'work'; });
+    abstracts.forEach(el => { el.hidden = selection?.kind !== 'work'; });
     panelTitle.textContent = selection?.title || defaultTitle;
-    panelCount.textContent = selection ? shown : rows.length;
-  };
-
-  const select = (kind, id, title, topics) => {
-    const same = selection && selection.kind === kind && selection.id === id;
-    selection = same ? null : { kind, id, title, topics };
-    render();
-  };
-
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    if ('reset' in chip.dataset) {
-      selection = null;
-      render();
-    } else {
-      select('topic', chip.dataset.topic, chip.firstChild.textContent.trim());
+    panelCount.textContent = shown;
+    count.textContent = defaultTitle + ' · ' + shown;
+    if (picker.lastElementChild.dataset.temporary) picker.lastElementChild.remove();
+    picker.value = selection?.key || '';
+    if (picker.selectedIndex < 0) {
+      picker.add(new Option(selection.title,selection.key));
+      picker.lastElementChild.dataset.temporary = 'true';
+      picker.value = selection.key;
     }
-  }));
+  };
 
-  directionButtons.forEach((button) => button.addEventListener('click', () => {
-    select('direction', button.dataset.direction, button.firstChild.textContent.trim(), button.dataset.directionTopics.split(' '));
-  }));
-
-  hubs.forEach((hub) => {
-    const choose = () => select('advisor', hub.dataset.advisor, hub.dataset.name);
-    hub.addEventListener('click', choose);
-    hub.addEventListener('keydown', (event) => {
+  function restore() {
+    selection = options.get(new URL(location.href).searchParams.get('filter'));
+    render();
+  }
+  function select(key, jump = false) {
+    const url = new URL(location.href);
+    if (!key || key === selection?.key) url.searchParams.delete('filter');
+    else url.searchParams.set('filter',key);
+    history.pushState(null,'',url);
+    restore();
+    if (jump) {
+      const title = panelTitle.parentElement;
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      title.scrollIntoView();
+    }
+  }
+  window.addEventListener('popstate',restore);
+  picker.addEventListener('change', () => select(picker.value));
+  chips.forEach(c => c.addEventListener('click', () => select(c.dataset.topic ? 'topic:'+c.dataset.topic : '')));
+  directionButtons.forEach(d => d.addEventListener('click', () => select('direction:'+d.dataset.direction)));
+  hubs.forEach(h => {
+    const choose = () => select('advisor:'+h.dataset.advisor);
+    h.addEventListener('click',choose);
+    h.addEventListener('keydown',event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         choose();
       }
     });
   });
-
-  // Titles in the list are buttons: the keyboard way to select one work and see its abstract.
-  rows.forEach((row) => row.querySelector('.research-map__work-title').addEventListener('click', (event) => {
-    select('work', row.dataset.id, event.currentTarget.textContent);
-  }));
-
-  nodes.forEach((node) => node.addEventListener('click', () => {
-    const row = rows.find((r) => r.dataset.id === node.dataset.id);
-    select('work', node.dataset.id, row?.querySelector('.research-map__work-title')?.textContent);
-  }));
-
-  render();
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && selection) {
-      selection = null;
-      render();
-    }
+  rows.forEach(row => row.querySelector('button').addEventListener('click', () => select('work:'+row.dataset.id,true)));
+  nodes.forEach(node => node.addEventListener('click', () => select('work:'+node.dataset.id,true)));
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && selection && !document.querySelector(':popover-open')) select('');
   });
+
+  const matrix = mapRoot.querySelector('.research-map__matrix');
+  const ranked = document.createElement('details');
+  const rankTitle = document.createElement('summary');
+  rankTitle.textContent = mapRoot.querySelector('.research-map__panel + h2').textContent;
+  ranked.append(rankTitle);
+  ranked.className = 'research-map__ranked';
+  controls.after(ranked);
+  mapRoot.classList.add('has-controls');
+  for (const row of matrix.tBodies[0].rows) {
+    const advisor = row.dataset.advisor;
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = row.cells[0].textContent.trim();
+    details.append(summary);
+    const links = [];
+    for (const cell of row.querySelectorAll('td')) {
+      const n = Number(cell.textContent);
+      if (!n) continue;
+      const topic = labels[cell.cellIndex-1];
+      const id = topic.dataset.topic;
+      const key = 'pair:'+advisor+':'+id;
+      const title = options.get('advisor:'+advisor).title+' · '+topic.textContent;
+      options.set(key,{kind:'topic',key,id,advisor,title});
+      const button = document.createElement('button');
+      button.textContent = n;
+      button.setAttribute('aria-label',title+' · '+n);
+      button.addEventListener('click', () => select(key,true));
+      cell.replaceChildren(button);
+      const link = document.createElement('button');
+      link.textContent = topic.textContent+' · '+n;
+      link.addEventListener('click', () => select(key,true));
+      links.push({link,n});
+    }
+    details.append(...links.sort((a,b) => b.n-a.n).map(item => item.link));
+    ranked.append(details);
+  }
+  restore();
 
   // Zoom and pan through the SVG viewBox. Labels, hubs and strokes keep their screen size and
   // points grow only with sqrt(zoom), so zooming in pulls crowded clusters apart.
@@ -130,7 +190,27 @@ if (mapRoot) {
 
   const zoomLevel = () => width / view.w;
 
+  const hubLabels = hubs.map(h => h.querySelector('text'));
+  function fitLabels() {
+    if (figure.hidden) return;
+    const frame = svg.getBoundingClientRect();
+    const seen = [];
+    const elements = [...labels,...hubLabels];
+    const boxes = elements.map(el => el.getBoundingClientRect());
+    elements.forEach((el,i) => {
+      const box = boxes[i];
+      const hide = box.left < frame.left || box.right > frame.right ||
+        box.top < frame.top || box.bottom > frame.bottom ||
+        (zoomLevel() < 1.5 && hubLabels.includes(el)) ||
+        seen.some(b => box.left < b.right+4 && box.right > b.left-4 && box.top < b.bottom+4 && box.bottom > b.top-4);
+      el.style.visibility = hide ? 'hidden' : '';
+      if (!hide) seen.push(box);
+    });
+  }
+  let frame;
   const applyView = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fitLabels);
     const k = zoomLevel();
     svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
     // Text and hubs are divided by zoom x on-screen scale of the SVG, so they stay ~13px on any
@@ -171,7 +251,8 @@ if (mapRoot) {
     }
   }));
 
-  window.addEventListener('resize', applyView);
+  new ResizeObserver(applyView).observe(svg);
+  document.fonts.ready.then(fitLabels);
   applyView();
 
   let hintTimer = null;

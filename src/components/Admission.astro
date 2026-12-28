@@ -9,7 +9,7 @@ const [before,after] = page.rendered!.html.split("<!-- admission dates -->");
 if (!after) throw Error(page.filePath+": mark the dates with <!-- admission dates -->");
 const edits = [[t.titles.admission,page.filePath]];
 const items = semesters.flatMap(s => {
-  const dates = s.data.key_dates.filter(d => d.tag === "admission" && d.date >= today);
+  const dates = s.data.key_dates.filter(d => !d.cancelled && d.tag === "admission" && d.date >= today);
   const [season,year] = s.id.split("_");
   if (dates.length) edits.push([t.schedule.admission_dates+" · "+t.schedule.seasons[season]+" "+year,s.filePath]);
   return dates;

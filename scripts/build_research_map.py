@@ -34,6 +34,8 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -468,6 +470,25 @@ def main() -> None:
     works, spellings = collect_works()
 
     untagged = [w for w in works if w["id"] not in tags]
+    if "--check" in sys.argv:
+        snapshot = yaml.safe_load(OUT_FILE.read_text())["works"]
+        mapped = {item["id"]: item for item in snapshot}
+        for key in sorted(mapped.keys() - {work["id"] for work in works}):
+            print(f"::warning file=_data/research_map.yml::Check removed work {key}")
+        for work in works:
+            key = work["id"]
+            if not tags.get(key):
+                print(f"::warning file=_data/research_topics.yml::Classify {key}")
+            else:
+                fields = ("student", "year", "year_from", "links", "advisors", "level")
+                current = {field: work[field] for field in fields}
+                current.update(topics=tags[key], title=work["titles"][-1])
+                if any(mapped.get(key, {}).get(k) != v for k, v in current.items()):
+                    print(f"::warning file=_data/research_map.yml::Regenerate the map for {key}")
+        missing = [item["id"] for item in snapshot if not item.get("abstract")]
+        print(f"{len(snapshot)} mapped, {len(works)} in archive, {len(missing)} missing abstracts")
+        print(", ".join(missing))
+        return
     if untagged:
         print(
             f"{len(untagged)} works have no tags; add them under `tags:` in {TOPICS_FILE.relative_to(ROOT)}:"
@@ -585,6 +606,7 @@ def main() -> None:
         matrix.append({"advisor": h["id"], "cells": cells})
 
     data = {
+        "updated": datetime.now(ZoneInfo("Europe/Moscow")).date().isoformat(),
         "width": WIDTH,
         "height": round(height),
         "years": f"{min(w['year_from'] for w in works)}–{max(w['year'] for w in works)}",

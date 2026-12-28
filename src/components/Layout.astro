@@ -76,7 +76,9 @@ const href = l => (l === "ru" ? "/ru" : "") + path;
     </nav>
   </div>
   {winter.holidays && <Garland/>}
-  <main id="main" class="container"><div class:list={["content",{"content--home":path === "/"}]} data-toc-content><slot/></div></main>
+  <main id="main" class="container"><div class:list={["content",{"content--home":path === "/"}]} data-toc-content>
+    {original && lang !== original && <div class="original-language">{lang === "ru" ? "Материал на английском языке" : "Original in Russian"}</div>}
+    <slot/></div></main>
   <footer><hr/><div class="footer-body">
     <Social css="social"/><br/>
     {t.index.department}, {t.index.address}<br/>
