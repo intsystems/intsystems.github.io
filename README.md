@@ -26,6 +26,14 @@ Open a pull request against `main`.
 Check the [preview workflow] results and review the affected pages in both languages.
 For a large change, ask [@kisnikser] for review.
 
+### Winter theme
+
+Set `winter_theme: false` in [site settings] to remove all decorations on the next deployment.
+Set it back to `true` to follow the annual schedule.
+The daily build uses Moscow time.
+The lights and logo snowcap appear from December 1 through January 14.
+Snow falls on the homepage from December 1 through the last day of February.
+
 ## Local development
 
 Follow the [setup guide] for dependencies, checks, and cohort imports.
@@ -45,6 +53,7 @@ Maintainers can rehearse the [Pages release and rollback] against the last deplo
 [department website]: https://intsystems.github.io/
 [Jekyll sources]: docs/jekyll.md
 [media scripts]: docs/release.md#downstream-readers
+[site settings]: _config.yml
 [editing guide]: content/README.md
 [templates]: content/templates/
 [Reports]: content/research/reports/

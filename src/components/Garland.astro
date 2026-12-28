@@ -1,0 +1,22 @@
+---
+const bulbs = [
+  [24, 6, "#ff7767"], [72, 10, "#ffd269"], [120, 6, "#65c7ff"],
+  [168, 6, "#ffc65e"], [216, 10, "#56d9aa"], [264, 6, "#ff8379"],
+];
+---
+<svg class="garland" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="winter-lights" width="288" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 0 Q72 16 144 0 Q216 16 288 0" fill="none" stroke="#69808d" stroke-width="1.2"/>
+      {bulbs.map(([x, y, color]) =>
+        <g transform={`translate(${x} ${y})`} fill={color}>
+          <circle r="7" opacity=".16"/>
+          <path d="M-1.6 -3h3.2v3h-3.2z" fill="#546870"/>
+          <ellipse cy="2" rx="3" ry="3.6"/>
+          <circle cx="-1" cy="1" r="1" fill="white" opacity=".8"/>
+        </g>
+      )}
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#winter-lights)"/>
+</svg>

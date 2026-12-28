@@ -1,5 +1,6 @@
 ---
-import { config, languages, translations } from "../lib/site";
+import Garland from "./Garland.astro";
+import { config, languages, translations, winter } from "../lib/site";
 import Seo from "./Seo.astro";
 import Edit from "./Edit.astro";
 import Social from "./Social.astro";
@@ -39,7 +40,7 @@ const href = l => (l === "ru" ? "/ru" : "") + path;
     <nav class="navbar navbar-default navbar-fixed-top" aria-label={t.seo.main_navigation}>
       <div class="navbar-container">
         <div class="navbar-header page-scroll">
-          <a class="navbar-brand" href={base + "/"}>
+          <a class:list={["navbar-brand", {"snowcap": winter.holidays}]} href={base + "/"}>
             <img src={config.navbar_logo} height="50" alt={t.name} class:list={["navbar-logo", {"navbar-logo-ru": lang === "ru"}]}/>
           </a>
           <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
@@ -83,6 +84,7 @@ const href = l => (l === "ru" ? "/ru" : "") + path;
       </div>
     </nav>
   </div>
+  {winter.holidays && <Garland/>}
   <main id="main" class="container"><div class:list={["content",{"content--home":path === "/"}]} data-toc-content><slot/></div></main>
   <footer><hr/><div class="footer-body">
     <Social css="social"/><br/>
