@@ -1,6 +1,6 @@
 ---
 name: department-publishing
-description: Edit or translate department pages and publish English blog content in the Astro preview. Use for page copy, article metadata, images, and Markdown.
+description: Edit or translate department pages and publish English blog content in the Astro site. Use for page copy, article metadata, images, and Markdown.
 ---
 
 # Edit a page or article

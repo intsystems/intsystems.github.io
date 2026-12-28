@@ -2,14 +2,12 @@
 
 ## Choose the target
 
-On `refactor/website`, use the [editing guide] for Astro content and the [setup guide] for local checks.
-The deployed site on `main` still uses Jekyll.
-For production edits, read and follow the [Jekyll reference] before changing the legacy sources.
-Keep both sets of sources through the migration.
-For deployment changes, follow the [release guide].
-Keep the checked-in Jekyll selection until the separate activation review.
+Astro deploys from `main`.
+Use the [editing guide] for content and the [setup guide] for local checks.
+Keep the legacy sources for rollback and downstream readers listed in the [release guide].
+Use the [Jekyll reference] when maintaining those legacy inputs.
 
-## Edit the preview
+## Edit the site
 
 Use the same Markdown and YAML files as contributors.
 Choose the relevant repository skill for the task.
@@ -35,6 +33,7 @@ Routine edits go directly in `content/`.
 
 ## Verify
 
+Run `export SITE_TARGET=production` with `LOCAL_EDITOR` unset to verify the production edit links.
 Run `npm run build && npm test` from the repository root.
 Check affected pages and edit destinations in English and Russian.
 Run `npm run test:flow` after changing templates, editing controls, or registry behavior.

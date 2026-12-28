@@ -1,6 +1,6 @@
 ---
 name: department-research
-description: Add or correct NIR reports, theses, and historical research entries in the department’s Astro preview. Use for student, supervisor, semester, and project link changes in the archives.
+description: Add or correct NIR reports, theses, and historical research entries in the department’s Astro site. Use for student, supervisor, semester, and project link changes in the archives.
 ---
 
 # Update a research record

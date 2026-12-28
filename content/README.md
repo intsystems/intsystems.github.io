@@ -1,4 +1,4 @@
-# Editing the website preview
+# Editing the department website
 
 Click the pencil on a page to open its source.
 If the page has several sources, choose the section, person, or semester.
@@ -6,7 +6,7 @@ Search long lists by name, ID, or year.
 Use **＋** to start a new file from a [template].
 In the local VS Code preview, use **Save As** to save a copy under the path in the template comment.
 For GitHub, replace the placeholders in the proposed filename and edit the prefilled text.
-Submit your change as a pull request to `refactor/website`.
+Submit your change as a pull request to `main`.
 If a check fails, open its log and look for the file path and line number.
 
 The table uses paths relative to `content/`.
@@ -143,8 +143,9 @@ The research map uses [research topics] and the [map generator].
   Preserve the original supervisors and titles when editing historical records.
 - **Quote YAML text containing a colon followed by a space.**
   For example, write `title: "Forecasting: a survey"`.
-- **The production website still uses Jekyll.**
-  See the [preview guide] for local builds, checks and cohort imports.
+- **Astro publishes the files in `content/`.**
+  Check the [downstream readers] if a change also affects the department’s media tools.
+  See the [preview guide] for local builds, checks, and cohort imports.
 
 [template]: templates/
 [pages/home/]: pages/home/
@@ -174,3 +175,4 @@ The research map uses [research topics] and the [map generator].
 [research topics]: ../_data/research_topics.yml
 [map generator]: ../scripts/build_research_map.py
 [preview guide]: ../docs/refactor.md
+[downstream readers]: ../docs/release.md#downstream-readers
