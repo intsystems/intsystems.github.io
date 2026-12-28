@@ -23,7 +23,7 @@ const rows = people.flatMap(({id,data}) => (data.education ?? []).flatMap(track 
   const Wrapper = alumni ? "details" : Fragment;
   return subset.length > 0 && <Wrapper class={alumni ? "data-table" : undefined}>
     {alumni ? <summary><h2>{t.students.groups[group]}</h2></summary> : <h2 id={group}>{t.students.groups[group]}</h2>}
-    <table>
+    <table class="roster">
       <thead><tr>
         <th>{t.students.name}</th>
         {group === "phd" && <th>{t.students.year}</th>}

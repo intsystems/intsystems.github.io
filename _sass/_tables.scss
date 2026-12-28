@@ -1,0 +1,106 @@
+.table-scroll.has-more { box-shadow: inset -3px 0 $href-color; }
+.table-scroll.has-before { border-left-color: $href-color; }
+.table-scroll[tabindex]::before {
+  content: "↔";
+  position: sticky;
+  display: block;
+  left: .5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: $href-color;
+  font-weight: bold;
+}
+.table-scroll table a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-color: #bbb;
+  &:hover, &:focus-visible { text-decoration-color: $href-color; }
+}
+.table-scroll:not([tabindex]) {
+  overflow: visible;
+  > table { overflow: visible; }
+  thead th { position: sticky; top: 78px; z-index: 1; }
+}
+.directory input { min-height: 44px; margin-right: .5rem; max-width: 80%; font: inherit; }
+.archive-filter:not([hidden]) {
+  display: grid;
+  gap: .35rem;
+  margin: 1.25rem 0;
+  font-size: $font-size-small;
+  input {
+    width: 100%;
+    max-width: 34rem;
+    min-height: 44px;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: .65rem;
+    padding: .5rem .75rem;
+  }
+}
+.archive-period {
+  border-top: 1px solid #eee;
+  > summary:focus-visible { outline: 2px solid $href-color; }
+}
+.row-toggle { display: none; }
+
+@media (max-width: $lt-width) {
+  .table-scroll.stacked {
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    > table, tbody, tr:not([hidden]), td {
+      display: block;
+      width: 100%;
+      max-width: none;
+      border: none;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    thead th { position: static; }
+    tr:not([hidden]) {
+      display: flow-root;
+      margin-bottom: .85rem;
+      padding: .6rem .8rem;
+      border-radius: .5rem;
+      border: 1px solid #e5e5e5;
+      border-left: 4px solid #e5e5e5;
+      background: $bg-default;
+    }
+    td { padding: .25rem 0; white-space: normal; }
+    td:empty { display: none; }
+    td:first-child { font-weight: 600; }
+    td[data-label]:not(:first-child)::before {
+      content: attr(data-label) " ";
+      color: #666;
+      font-size: .85em;
+      display: block;
+    }
+    .timetable td:nth-child(2)::before { display: none; }
+    .row-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      float: right;
+      width: 44px;
+      height: 44px;
+      background: #f5f5f5;
+      color: $href-color;
+      font: inherit;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      &::after { content: "+"; font-size: 1.3rem; }
+      &[aria-expanded=true]::after { content: "−"; }
+    }
+    tr:has(.row-toggle[aria-expanded=false]) td[data-label]:not(:first-child):not([data-label="Title"]) {
+      display: none;
+    }
+    td[data-label="Title"]::before { display: none; }
+  }
+}

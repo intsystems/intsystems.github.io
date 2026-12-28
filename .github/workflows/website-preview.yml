@@ -47,7 +47,9 @@ jobs:
         run: bundle exec jekyll build
       - name: Check the registry, local links and edit destinations
         run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Check mobile navigation and research archives
+        run: node tests/mobile.mjs && node tests/mobile.mjs webkit
       - name: Test source edits and templates offline
         run: npm run test:flow
       - name: Save the pull request preview

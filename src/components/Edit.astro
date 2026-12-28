@@ -89,13 +89,29 @@ const Trigger = many ? "button" : "a";
       if (!link.hidden) count++;
     }
     menu!.querySelector<HTMLElement>("[role=status]")!.hidden = count > 0;
-    menu!.querySelector(".edit-list")!.scrollTop = 0;
+    if (document.activeElement === search) search!.scrollIntoView({block:"nearest"});
   }
   search?.addEventListener("input", filterFiles);
+  menu?.addEventListener("focusin", event => {
+    const target = event.target as HTMLElement;
+    if (target.matches("input, a")) target.scrollIntoView({block:"nearest"});
+  });
+  function openEditor() {
+    if (location.hash === "#edit-options") menu?.showPopover?.();
+  }
+  openEditor();
+  window.addEventListener("hashchange",openEditor);
   menu?.addEventListener("toggle", () => {
-    if (search && !menu.matches(":popover-open")) {
-      search.value = "";
-      filterFiles();
+    if (!menu.matches(":popover-open")) {
+      menu.scrollTop = 0;
+      if (location.hash === "#edit-options") history.replaceState(null,"",location.pathname + location.search);
+      if (document.activeElement === document.body || menu.contains(document.activeElement)) {
+        editor?.querySelector<HTMLElement>(".edit-floating-btn")?.focus({preventScroll:true});
+      }
+      if (search) {
+        search.value = "";
+        filterFiles();
+      }
     }
   });
 </script>

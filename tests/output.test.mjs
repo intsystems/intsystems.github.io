@@ -73,12 +73,13 @@ test("Both blog indexes lead to the same canonical posts and only originals ente
 });
 
 test("Legacy directory links redirect to the appropriate language", () => {
+  for (const base of ["","ru/"]) assert(html(base+"nir").includes("0;URL=/"+base+"materials/nir/"));
   for (const base of ["","ru/"]) assert(html(base+"people").includes("0;URL=/"+base+"instructors/"));
 });
 
 test("Every migrated route renders, with local assets and real pencil destinations", () => {
   const migrated = pages("dist").filter(file => !file.startsWith("files/") &&
-    !/^(ru\/)?(people|materials\/blog\/blogpost)\/index.html$/.test(file));
+    !/^(ru\/)?(people|nir|materials\/blog\/blogpost)\/index.html$/.test(file));
   assert(migrated.length >= 296);
   for (const file of migrated) {
     const output = readFileSync("dist/" + file,"utf8");

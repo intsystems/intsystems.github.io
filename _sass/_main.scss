@@ -287,29 +287,10 @@ table {
   position: relative;
   margin: 1.5em 0;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   border-radius: 0.25rem;
   border: 1px solid #e5e5e5;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   background-color: #fff;
-}
-
-.table-scroll::after {
-  content: "";
-  position: sticky;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 1.5rem;
-  pointer-events: none;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.table-scroll:hover::after,
-.table-scroll:focus-within::after {
-  opacity: 1;
 }
 
 .table-scroll > table {

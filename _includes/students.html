@@ -102,7 +102,7 @@
   {%- if rows.size > 0 -%}
   {%- assign rows = rows | sort %}
 {% if group == "alumni" %}<details class="data-table"><summary><h2>{% t students.groups.alumni %}</h2></summary>{% else %}<h2 id="{{ group }}">{% t students.groups.{{ group }} %}</h2>{% endif %}
-<table>
+<table class="roster">
   <thead>
     <tr>
       <th>{% t students.name %}</th>

@@ -16,7 +16,7 @@ const [season,year] = entry.id.split("_");
 </>}
 {s.groups.map(g => <>
   <h4>{t.schedule.group.replace("[year]",t.ordinals["n"+g.year_of_study]).replace("[semester]",t.ordinals["n"+g.semester]).replace("[day]",t.days[g.day])}</h4>
-  <table>
+  <table class="timetable">
     <thead><tr><th>{t.schedule.time}</th><th>{t.schedule.course}</th><th>{t.schedule.instructors}</th></tr></thead>
     <tbody>{g.courses.map(item => {
       const id = item.course_id;
