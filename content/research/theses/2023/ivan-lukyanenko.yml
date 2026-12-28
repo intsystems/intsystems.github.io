@@ -1,0 +1,15 @@
+student_name: Ivan Lukyanenko
+level: bachelor
+title: Manipulation detection in news
+supervisors:
+- label: Vorontsov. K.V.
+project:
+  label: Project
+  url: https://github.com/intsystems/Lukyanenko-BS-Thesis
+paper:
+  label: Paper
+  url: https://github.com/intsystems/Lukyanenko-BS-Thesis/blob/master/Lukyanenko-Thesis-Final.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Lukyanenko-BS-Thesis/blob/master/slides/Bachelor_Thesis_Slides%20(4).pdf
+order: 12

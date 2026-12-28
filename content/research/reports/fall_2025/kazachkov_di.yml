@@ -1,0 +1,16 @@
+student: kazachkov_di
+student_url: https://www.linkedin.com/in/daniil-kazachkov/
+level: bachelor
+year: 4
+title: Pairs Reconstruction
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://akorotin.netlify.app/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Kazachkov-BSc-Thesis/blob/main/docs/pairs_reconstruction.pdf
+- label: Code
+  url: https://github.com/intsystems/Kazachkov-BSc-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/Kazachkov-BSc-Thesis/blob/main/docs/pairs_reconstruction_pres.pdf
+order: 36

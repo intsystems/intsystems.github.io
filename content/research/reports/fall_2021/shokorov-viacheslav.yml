@@ -1,0 +1,13 @@
+student_name: Shokorov Viacheslav
+level: master
+year: 1
+title: Bootstrapping of neural network ensembles
+supervisors:
+- label: Vetrov D.P.
+links:
+- label: Report
+  url: https://github.com/vshokorov/power_laws_deep_ensembles/blob/main/reports/VKR_maga_v1.pdf
+- label: Code
+  url: https://github.com/vshokorov/power_laws_deep_ensembles
+  before: " "
+order: 25

@@ -1,0 +1,13 @@
+---
+import { byPerson } from "../lib/site";
+import { localized } from "../lib/registry";
+const {id,lang} = Astro.props;
+const person = byPerson.get(id)!;
+const href = (lang === "ru" ? "/ru" : "") + "/people/" + id + "/";
+const name = localized(person.name, lang);
+---
+<div class="list-item-people">
+  <p class="list-post-title">
+    <a href={href}><img loading="lazy" class="profile-thumbnail" src={"/images/people/" + (person.avatar ?? "default.jpg")} alt={name}/></a><a class="name" href={href}>{name}</a>
+  </p>
+</div>

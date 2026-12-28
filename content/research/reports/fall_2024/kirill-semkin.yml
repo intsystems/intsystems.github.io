@@ -1,0 +1,18 @@
+student_name: Kirill Semkin
+level: master
+year: 1
+title: Time series classification in parameters space using NeuralODE
+supervisors:
+- label: Strijov V.V.
+links:
+- label: Paper
+  url: https://github.com/intsystems/n_ode/blob/hypothesis_exp/docs/node_classification_Semkin.pdf
+- label: Code
+  url: https://github.com/intsystems/n_ode/tree/hypothesis_exp/experiments
+  before: ","
+- label: Slides
+  url: https://github.com/intsystems/n_ode/blob/hypothesis_exp/slides/neural_ode_Semkin_slides.pdf
+  before: ","
+- label: ","
+  before: ''
+order: 15

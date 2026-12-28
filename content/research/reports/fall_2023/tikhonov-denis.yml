@@ -1,0 +1,15 @@
+student_name: Tikhonov Denis
+level: phd
+year: 2
+title: Dimensionality reduction of tensor phase spaces in nonlinear dynamical system reconstruction
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Slides
+  url: https://github.com/Denis-Tihonov/TensorDynamic/blob/main/slides/Tikhonov2024Tensors.pdf
+  before: "("
+- label: Code
+  url: https://github.com/Denis-Tihonov/TensorDynamic/tree/main/code
+  before: "), "
+order: 6

@@ -1,0 +1,15 @@
+student_name: Semkin Kirill
+level: bachelor
+year: 4
+title: Tensor decomposition and forecast for multidimensional time series
+supervisors:
+- label: Strijov V.V.
+  url: https://scholar.google.ru/citations?user=3TpENmIAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/intsystems/tssa_method/blob/master/doc/Tensor_SSA_Semkin.pdf
+- label: Code
+  url: https://github.com/intsystems/tssa_method/tree/master/src
+- label: Slides
+  url: https://github.com/intsystems/tssa_method/blob/master/doc/slides/Slides.pdf
+order: 29

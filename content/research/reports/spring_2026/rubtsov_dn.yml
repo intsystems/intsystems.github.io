@@ -1,0 +1,16 @@
+student: rubtsov_dn
+student_url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis
+level: master
+year: 1
+title: Generative Models from Physical Processes
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://scholar.google.com/citations?user=1rIIvjAAAAAJ&hl=ru&oi=ao
+links:
+- label: Paper
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/blob/master/slides/Yukawa_slides.pdf
+order: 20

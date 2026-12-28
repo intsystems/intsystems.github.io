@@ -1,0 +1,15 @@
+student: khusainov_m
+level: master
+year: 1
+title: Adaptive sampling methods using diffusion models
+supervisors:
+- label: Samsonov S.V.
+links:
+- label: Paper
+  url: https://github.com/maratkhusainov/NIR2024-main/blob/master/paper/paper.pdf
+- label: Slides
+  url: https://github.com/maratkhusainov/NIR2024-main/blob/master/slides/slides.pdf
+- label: Code
+  url: https://github.com/maratkhusainov/NIR2024-main/tree/master/code
+  before: " , "
+order: 17

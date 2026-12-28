@@ -1,0 +1,15 @@
+student_name: Dorin Daniil
+level: master
+year: 1
+title: Enhancing fMRI Data Decoding with Spatiotemporal Characteristics in Limited Dataset
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://drive.google.com/file/d/1lwVA3lI0CHYr8JWr9bBvvv9ZkaZdbNvf/view?usp=drive_link
+- label: Slides
+  url: https://drive.google.com/file/d/1aTMGkRvo1RFinYyP8Fcs1TkQYPMiRe6u/view?usp=sharing
+- label: Code
+  url: https://github.com/intsystems/Spatial-and-Temporal-Characteristics
+order: 12

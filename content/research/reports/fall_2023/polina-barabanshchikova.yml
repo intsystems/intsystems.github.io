@@ -1,0 +1,13 @@
+student_name: Polina Barabanshchikova
+level: master
+year: 2
+title: Tverberg type theorems
+supervisors:
+- label: Polyanskii A.A.
+  url: http://polyanskii.com/
+links:
+- label: Paper
+  url: https://www.sciencedirect.com/science/article/pii/S0012365X23003801?via%3Dihub
+- label: Slides
+  url: https://github.com/pollinab/MasterThesis/blob/main/Slides_Tverberg.pdf
+order: 12

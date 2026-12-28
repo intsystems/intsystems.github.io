@@ -1,0 +1,16 @@
+student_name: Tikhonov Denis
+level: master
+title: Forecasting models selection for quasi-periodic time series
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/Denis-Tihonov/Tikhonov-Ms-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/Denis-Tihonov/Tikhonov-Ms-Thesis/blob/main/Thesis/Tikhonov_MS_Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/Denis-Tihonov/Tikhonov-Ms-Thesis/blob/main/Slides/Tikhonov_2022_MS_Presentation.pdf
+order: 8

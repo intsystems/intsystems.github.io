@@ -1,0 +1,15 @@
+student_name: Klypa Roman
+level: master
+year: 2
+title: Generative modeling for protein structure and interactions
+supervisors:
+- label: Grudinin S.V.
+  url: https://team.inria.fr/nano-d/team-members/sergei-grudinin/
+links:
+- label: Paper
+  url: https://github.com/romanklypa/intsystems_thesis/blob/main/icml2024.pdf
+- label: Slides
+  url: https://github.com/romanklypa/intsystems_thesis/blob/main/slides_nir2024spring.pdf
+- label: Code
+  url: https://github.com/ljk-rk/MolBindDif
+order: 8

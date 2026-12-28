@@ -1,0 +1,15 @@
+student: stepanov_id
+level: master
+year: 1
+title: Jacobian Analysis of a Recurrent Transformer Block
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/blob/master/paper/final_paper.pdf
+- label: Code
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/blob/master/code/experiment.ipynb
+- label: ","
+  before: ''
+order: 33

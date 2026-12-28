@@ -1,0 +1,15 @@
+student_name: Alexander Molozhavenko
+level: bachelor
+title: Riemannian optimization on the manifold of fixed rank tensor trains with the orthogonality condition
+supervisors:
+- label: Gasnikov A.V.
+project:
+  label: Project
+  url: https://github.com/intsystems/Molozhavenko-BS-Thesis/tree/master
+paper:
+  label: Paper
+  url: https://github.com/intsystems/Molozhavenko-BS-Thesis/blob/master/paper/Diploma_pdf/Bachelor_Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Molozhavenko-BS-Thesis/blob/master/slides/Diploma_slides/Diploma_Presentation.pdf
+order: 11

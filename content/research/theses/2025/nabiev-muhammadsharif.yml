@@ -1,0 +1,16 @@
+student_name: Nabiev Muhammadsharif
+level: bachelor
+title: Predictive multitask model selection using symbolic regression methods
+supervisors:
+- label: Bakhteev O.Y.
+  url: https://bahleg.site/publications
+project:
+  label: Project
+  url: https://github.com/intsystems/Nabiev-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Nabiev-BS-Thesis/blob/master/paper/Nabiev2025IB.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Nabiev-BS-Thesis/blob/master/paper/Nabiev2025IBSlides.pdf
+order: 17

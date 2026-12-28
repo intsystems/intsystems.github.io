@@ -1,0 +1,16 @@
+student_name: Andrey Veprikov
+level: bachelor
+title: Mathematical model of the hidden feedback loop effect in machine learning systems
+supervisors:
+- label: Khritankov A.S.
+  url: https://www.hse.ru/org/persons/501143261
+project:
+  label: Project
+  url: https://github.com/intsystems/Veprikov-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Veprikov-BS-Thesis/blob/master/paper/Диплом_Веприков.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Veprikov-BS-Thesis/blob/master/slides/Презентация_Диплом_Веприков.pdf
+order: 10

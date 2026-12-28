@@ -1,0 +1,14 @@
+student_name: Zadvornov Egor
+level: bachelor
+year: 4
+title: Forecasting social trends with high volatility
+supervisors:
+- label: Malkov A. S.
+links:
+- label: Paper
+  url: https://github.com/LoveMyWork/Zadvornov_Egor_paper/blob/master/paper/Zadvornov2024VolatilityTimeSeries.pdf
+- label: Code
+  url: https://github.com/LoveMyWork/Zadvornov_Egor_paper/tree/master/src
+- label: Slides
+  url: https://github.com/LoveMyWork/Zadvornov_Egor_paper/blob/master/slides/Slides_for_paper.pdf
+order: 32

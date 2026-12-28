@@ -1,0 +1,19 @@
+student_name: Novitskii Vasilii
+level: phd
+year: 3
+title: New Bounds for One-point Oracle in Stochastic Gradient-free Optimization
+supervisors:
+- label: Gasnikov A.V.
+  url: https://www.mathnet.ru/php/person.phtml?option_lang=rus&personid=27590
+links:
+- label: Paper 1
+  url: https://arxiv.org/abs/2101.03821
+- label: Paper 2
+  url: https://arxiv.org/abs/2103.00321
+- label: Paper 3
+  url: https://proceedings.mlr.press/v162/gasnikov22a.html
+- label: Slides
+  url: https://drive.google.com/file/d/1XLs65z9Yir-h4kgtQK-7ccqIYKL4g4U9/view?usp=sharing
+- label: Code
+  url: https://drive.google.com/file/d/1RUPsCpTCSvPb9WYWTK8ybV89Z1RKzudj/view?usp=sharing
+order: 4

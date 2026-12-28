@@ -1,0 +1,17 @@
+student_name: Ilgam Latypov
+level: master
+year: 1
+title: 'γ-Competitiveness: An Approach to Multi-Objective Optimization with High Computation Costs in Lipschitz Functions'
+supervisors:
+- label: Dorn Y.V.
+  url: https://labmmo.ru/team/dorn.html
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2410.03023
+- label: Publication
+  url: https://rdcu.be/elTnX
+- label: Code
+  url: https://github.com/xxamxam/paper1
+- label: Slides
+  url: https://www.overleaf.com/read/kxtsrvbmqcxx#bd0852
+order: 17

@@ -1,0 +1,14 @@
+# Save as content/research/reports/SEMESTER/lastname_ii.yml.
+# Use the same ID as your profile in content/people/.
+student: lastname_ii
+level: bachelor  # bachelor, master or phd
+# year: 1  # required only for PhD students
+title: ""
+supervisors: [supervisor_id]
+links:
+  - label: Paper
+    url: ""
+  # - label: Slides
+  #   url: ""
+  # - label: Code
+  #   url: ""

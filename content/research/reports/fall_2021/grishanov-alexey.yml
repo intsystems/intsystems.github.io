@@ -1,0 +1,13 @@
+student_name: Grishanov Alexey
+level: master
+year: 2
+title: Application of Reinforcement Learning for recommendation system personalization
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Slides
+  url: https://drive.google.com/file/d/1AKAz5hTMEd0ig9ob_WvJwluz0O5Zk0A2/view?usp=sharing
+- label: Сode
+  url: https://github.com/shashist/recsys-rl
+order: 17

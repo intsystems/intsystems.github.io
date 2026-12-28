@@ -1,0 +1,3 @@
+interface:
+  display_name: "Department Teaching"
+  short_description: "Edit courses, teaching teams, and semester schedules"

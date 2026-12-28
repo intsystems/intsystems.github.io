@@ -512,3 +512,32 @@
         }
     }
 }
+
+.conference-references a:not(:hover):not(:focus) {
+    color: inherit;
+    text-decoration: none;
+}
+.conference-calendar {
+    margin: 1rem 0;
+    > p { margin-top: 1rem; }
+}
+.conference-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(unquote("min(360px, 100%)"), 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.conference-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin: 0;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 1rem;
+}
+.deadline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &--abstract { margin-bottom: .5rem; }
+}

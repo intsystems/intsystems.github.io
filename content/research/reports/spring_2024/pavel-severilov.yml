@@ -1,0 +1,21 @@
+student_name: Pavel Severilov
+level: phd
+year: 2
+title: Decoding of multimodal signals of brain activity
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper1
+  url: https://github.com/severilov/phd-thesis/blob/main/slides/NabievSeverilov2024SignalToAudio.pdf
+- label: Paper2
+  url: https://github.com/severilov/phd-thesis/blob/main/slides/noether_lnn_severilov_eng.pdf
+  before: " "
+- label: Thesis
+  url: https://github.com/severilov/phd-thesis/blob/main/report/phd_thesis.pdf
+  before: " "
+- label: Code
+  url: https://github.com/severilov/phd-thesis
+- label: Slides Paper1
+  url: https://github.com/severilov/phd-thesis/blob/main/slides/NabievSeverilov_EEG_audio2024.pdf
+order: 5

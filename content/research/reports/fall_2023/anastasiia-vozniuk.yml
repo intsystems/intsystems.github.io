@@ -1,0 +1,15 @@
+student_name: Anastasiia Vozniuk
+level: bachelor
+year: 4
+title: Detection of Machine-Generated Fragments in Text
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/2023-Project-126/blob/master/paper/DetectionOfFragments2023_14_12.pdf
+- label: Code
+  url: https://github.com/intsystems/2023-Project-126/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/2023-Project-126/blob/master/slides/2023_12_16_SlidesReport.pdf
+order: 31

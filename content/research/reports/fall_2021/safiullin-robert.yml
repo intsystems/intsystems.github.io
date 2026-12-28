@@ -1,0 +1,13 @@
+student_name: Safiullin Robert
+level: master
+year: 1
+title: Substance properties analysis based on its SERS spectra
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Report
+  url: https://github.com/roberts2510/SafiullinMSThesis/blob/main/Safiullin_report.pdf
+- label: Slides
+  url: https://github.com/roberts2510/SafiullinMSThesis/blob/main/Slides/SafiullinMS_slides_1.pdf
+order: 21

@@ -1,0 +1,16 @@
+student: smirnova_m
+student_url: https://github.com/maria-smrnv
+level: bachelor
+year: 4
+title: Совместное снижение размерности сигналов в задачах анализа динамических систем
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://github.com/intsystems/Smirnova-BS-Thesis/blob/main/paper/main_ru.pdf
+- label: Code
+  url: https://github.com/intsystems/Smirnova-BS-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/Smirnova-BS-Thesis/blob/main/slides/Smirnova_NIR.pdf
+order: 12

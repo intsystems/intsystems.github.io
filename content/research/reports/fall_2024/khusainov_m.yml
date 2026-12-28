@@ -1,0 +1,14 @@
+student: khusainov_m
+level: master
+year: 2
+title: Understanding the plasticity of neural networks employed in GFlowNets
+supervisors:
+- label: Samsonov S.V.
+links:
+- label: Paper
+  url: https://github.com/maratkhusainov/NIR-main/blob/master/paper/main.pdf
+- label: Slides
+  url: https://github.com/maratkhusainov/NIR-main/blob/master/slides/slides.pdf
+- label: Code
+  url: https://github.com/maratkhusainov/NIR-main/tree/master/code
+order: 8

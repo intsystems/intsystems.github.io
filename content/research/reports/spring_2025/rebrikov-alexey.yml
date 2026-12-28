@@ -1,0 +1,15 @@
+student_name: Rebrikov Alexey
+level: bachelor
+year: 4
+title: Investigation of Neural Network Sparsification Mechanisms Based on Weight Importance
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Rebrikov-BS-Thesis/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/NoblFriend/bachelor-thesis/tree/IDA
+- label: Slides
+  url: https://github.com/intsystems/Rebrikov-BS-Thesis/blob/master/slides/main.pdf
+order: 38

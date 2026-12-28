@@ -1,0 +1,13 @@
+student_name: Pavel Severilov
+level: phd
+year: 1
+title: Decoding of multimodal signals of brain activity
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code
+  url: https://github.com/severilov/phd-thesis
+- label: Slides
+  url: https://github.com/severilov/phd-thesis/tree/main/slides
+order: 1

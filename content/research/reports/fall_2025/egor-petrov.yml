@@ -1,0 +1,20 @@
+student_name: Egor Petrov
+student_url: https://github.com/modernTalker
+level: bachelor
+year: 4
+title: 'Closing the Curvature Gap: Full Transformer Hessians and Their Implications for Scaling Laws'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=en
+links:
+- label: GitHub
+  url: https://github.com/modernTalker/Closing-the-Curvature-Gap
+- label: Paper
+  url: https://github.com/modernTalker/Closing-the-Curvature-Gap/blob/main/paper/paper.pdf
+- label: Code
+  url: https://github.com/modernTalker/transformer_hessian#
+- label: Arxiv
+  url: https://arxiv.org/abs/2510.16927
+- label: Slides
+  url: https://github.com/modernTalker/Closing-the-Curvature-Gap/blob/main/slides/slides.pdf
+order: 44

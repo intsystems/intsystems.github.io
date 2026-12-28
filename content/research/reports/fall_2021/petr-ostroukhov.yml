@@ -1,0 +1,11 @@
+student_name: Petr Ostroukhov
+level: phd
+year: 3
+title: Tensor methods for optimization of convex functions
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.ru/citations?hl=ru&authuser=1&user=AmeE8qkAAAAJ
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2012.15595
+order: 7

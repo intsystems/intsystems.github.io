@@ -1,0 +1,16 @@
+student: kravatskiy_ay
+student_url: https://scholar.google.com/citations?user=aLnWEyUAAAAJ&hl=en
+level: bachelor
+year: 4
+title: 'ImprovEvolve: Ask AlphaEvolve to Improve the Input Solution and Then Improvise'
+supervisors:
+- label: Ivan Oseledets, DSc
+  url: https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate
+links:
+- label: Paper
+  url: https://arxiv.org/pdf/2602.10233
+- label: Code
+  url: https://github.com/FusionBrainLab/gigaevo-core/commit/6d6fec46d3d360d51adeafdaa31aaff9939de6e0
+- label: Slides
+  url: https://drive.google.com/file/d/1ueEtDGYfGE84IBISvxQJZXrTefXuQFEq/view
+order: 30

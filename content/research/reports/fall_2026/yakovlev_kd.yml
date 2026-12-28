@@ -1,0 +1,12 @@
+student: yakovlev_kd
+student_url: https://scholar.google.com.pk/citations?user=S3P0l0MAAAAJ&hl=en
+level: phd
+year: 3
+title: Тензорные методы в федеративном обучении
+supervisors:
+- label: Alexander Gasnikov, D.Sc.
+  url: https://scholar.google.com.pk/citations?user=AmeE8qkAAAAJ&hl=ru&oi=ao
+links:
+- label: Publication
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0885064X26000555
+order: 4

@@ -1,0 +1,15 @@
+student_name: Ignashin Igor
+level: master
+year: 1
+title: Stochastic Correspondences Frank-Wolfe
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/2024_Stochastic_Correspondence-2.pdf
+- label: Code
+  url: https://github.com/ThunderstormXX/mmo_tm
+- label: Slides
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/slides/_NIR__Stochastic_Correspondences_Frank_Wolfe.pdf
+order: 18

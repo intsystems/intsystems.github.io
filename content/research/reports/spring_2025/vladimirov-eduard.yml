@@ -1,0 +1,14 @@
+student_name: Vladimirov Eduard
+level: master
+year: 2
+title: Generative causal inference for Brain-Computer Interfaces
+supervisors:
+- label: Strijov V. V.
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/paper/Vladimirov2024GenerativeCIPaper.pdf
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/slides/Vladimirov2024GenerativeCISlides.pdf
+- label: Code
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/tree/master/code
+order: 5

@@ -1,0 +1,17 @@
+student: kravatskiy_ay
+student_url: https://scholar.google.com/citations?user=aLnWEyUAAAAJ&hl=en
+level: bachelor
+title: Optimization algorithms based on non-spectral matrix norms for neural network training
+supervisors:
+- label: Ivan Oseledets, DSc
+  url: https://scholar.google.com/citations?user=5kMqBQEAAAAJ&hl=en&oi=ao
+project:
+  label: Project
+  url: https://github.com/intsystems/Kravatskiy-BSc-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kravatskiy-BSc-Thesis/blob/main/paper/ky_fan_thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kravatskiy-BSc-Thesis/blob/main/slides/ky_fan_slides.pdf
+order: 17

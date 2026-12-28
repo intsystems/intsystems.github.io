@@ -1,0 +1,13 @@
+student_name: Polina Potapova
+level: phd
+year: 2
+title: Topic modeling for multilingual topic search
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper
+  url: https://www.overleaf.com/9773112327qphbychmbmjp
+- label: Code
+  url: https://github.com/machine-intelligence-laboratory/text_categorization
+order: 4

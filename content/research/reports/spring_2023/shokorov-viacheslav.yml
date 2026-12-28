@@ -1,0 +1,15 @@
+student_name: Shokorov Viacheslav
+level: master
+year: 2
+title: Bootstrapping of neural network ensembles
+supervisors:
+- label: Vetrov D.P.
+links:
+- label: Text (draft)
+  url: https://docs.google.com/document/d/1RcN3YLLUrVhFr6rNHz43iKaO3CtJeRv-D9KY7nvhWv4/edit?usp=sharing
+- label: Slides
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting/blob/main/reports/Slides_spring2023.pdf
+  before: " "
+- label: Code
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting
+order: 13

@@ -1,0 +1,17 @@
+student_name: Roman Shevchuk
+student_url: https://github.com/RomanS123
+level: bachelor
+title: Анализ взаимосвязи между ЭЭГ и фМРТ с помощью CCA и CCM
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?hl=en&user=ZtI9pgsAAAAJ&view_op
+project:
+  label: Project
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/blob/main/paper/paper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/blob/main/paper/slides.pdf
+order: 26

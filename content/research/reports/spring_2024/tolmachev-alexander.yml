@@ -1,0 +1,15 @@
+student_name: Tolmachev Alexander
+level: master
+year: 2
+title: Information Bottleneck Analysis of Deep Neural Networks
+supervisors:
+- label: Alexey Frolov
+  url: https://faculty.skoltech.ru/people/alexeyfrolov
+links:
+- label: Paper
+  url: https://openreview.net/forum?id=huGECz8dPp
+- label: Paper2
+  url: https://arxiv.org/pdf/2403.02187
+- label: Slides
+  url: https://github.com/Alexandr-Tolmachev/Master-Thesis-public/blob/main/Report.pdf
+order: 12

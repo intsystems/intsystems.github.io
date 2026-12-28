@@ -1,0 +1,15 @@
+student_name: Altay Eynullayev
+level: master
+year: 1
+title: DAG-GFlowNets and MCMC methods for Bayesian Structure Learning
+supervisors:
+- label: Sergey Samsonov, PhD
+  url: https://scholar.google.com/citations?user=8BwDmyMAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/paper/DAG_GenFlowNets.pdf
+- label: Code
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/code/mad_dag.py
+- label: Slides
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/slides/NIR_slides.pdf
+order: 34

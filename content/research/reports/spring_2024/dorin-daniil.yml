@@ -1,0 +1,19 @@
+student_name: Dorin Daniil
+level: bachelor
+year: 4
+title: Spatial-temporal characteristics in the time series decoding
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Paper 1
+  url: https://github.com/DorinDaniil/Forecasting-fMRI-Images/blob/main/paper/main.pdf
+- label: Code 1
+  url: https://github.com/DorinDaniil/Forecasting-fMRI-Images/blob/main/code/main.ipynb
+- label: Paper 2
+  url: https://github.com/intsystems/Dorin-BS-Thesis/blob/master/paper/main.pdf
+- label: Code 2
+  url: https://github.com/intsystems/Dorin-BS-Thesis/blob/master/code/main.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Dorin-BS-Thesis/blob/master/slides/slides.pdf
+order: 28

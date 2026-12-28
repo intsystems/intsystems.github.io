@@ -1,0 +1,15 @@
+student_name: Petr Mokrov
+level: master
+year: 2
+title: 'Wasserstein gradient flows: modeling and applications'
+supervisors:
+- label: Burnaev E.V.
+  url: https://scholar.google.ru/citations?user=pCRdcOwAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Mokrov_Ms_Thesis/blob/master/paper/Mokrov2022_master_thesis.pdf
+- label: Code
+  url: https://github.com/PetrMokrov/Large-Scale-Wasserstein-Gradient-Flows
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Mokrov_Ms_Thesis/blob/master/slides/Mokrov2022_ms_defense_presentation.pdf
+order: 11

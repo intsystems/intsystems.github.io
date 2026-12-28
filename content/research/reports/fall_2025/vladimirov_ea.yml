@@ -1,0 +1,15 @@
+student: vladimirov_ea
+level: phd
+year: 1
+title: Оценка направленных взаимодействий в ЭЭГ через локальные якобианы в римановом пространстве ковариаций
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/paper/Vladimirov2025CIRiemannianPaper.pdf
+- label: Code
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/slides/Vladimirov2025CIRiemannianSlides.pdf
+order: 7

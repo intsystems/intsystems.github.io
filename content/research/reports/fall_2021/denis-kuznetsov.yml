@@ -1,0 +1,11 @@
+student_name: Denis Kuznetsov
+level: phd
+year: 3
+title: Neural network models of dialogue on general topics
+supervisors:
+- label: Burtsev M.S.
+  url: https://scholar.google.ru/citations?hl=ru&user=t_PLQakAAAAJ
+links:
+- label: Paper
+  url: https://aclanthology.org/2021.codi-main.4/
+order: 8

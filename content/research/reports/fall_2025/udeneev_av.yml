@@ -1,0 +1,18 @@
+student: udeneev_av
+student_url: https://github.com/Demoren1
+level: bachelor
+year: 4
+title: Surrogate assisted diversity estimation in NES
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+links:
+- label: GitHub
+  url: https://github.com/intsystems/predicator-function-for-neural-networks
+- label: LinkReview
+  url: https://github.com/intsystems/predicator-function-for-neural-networks/blob/master/linkreview.md
+- label: Paper
+  url: https://github.com/intsystems/predicator-function-for-neural-networks/blob/master/paper/Udeneev2025Surrogate.pdf
+- label: Slides
+  url: https://github.com/intsystems/predicator-function-for-neural-networks/tree/master/slides
+order: 38

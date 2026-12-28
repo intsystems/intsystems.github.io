@@ -1,0 +1,13 @@
+student_name: Arina Chumachenko
+level: master
+year: 1
+title: Machine learning methods for functional brain mapping
+supervisors:
+- label: Maxim Sharaev
+  url: https://msc.skoltech.ru/maxim-sharaev
+links:
+- label: Slides
+  url: https://github.com/intsystems/Chumachenko_2023_NIR/blob/master/slides/Chumachenko_NIR2023.pdf
+- label: Code
+  url: https://github.com/intsystems/Chumachenko_2023_NIR/tree/master/code/main.ipynb
+order: 21

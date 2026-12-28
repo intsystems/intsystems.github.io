@@ -1,0 +1,15 @@
+student_name: Ilgam Latypov
+level: bachelor
+year: 4
+title: 'Balancing Efficiency and Interpretability: A New Approach to Multi-Objective Optimization with High Computation Costs in Lipschitz Functions'
+supervisors:
+- label: Dorn Y.V.
+  url: https://scholar.google.ru/citations?user=ByIc-l8AAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/NIR_LatypovIM/blob/main/docs/Diploma_paper.pdf
+- label: Code
+  url: https://github.com/intsystems/NIR_LatypovIM/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/NIR_LatypovIM/blob/main/docs/Diploma_presentation.pdf
+order: 25

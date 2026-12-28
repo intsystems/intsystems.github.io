@@ -1,0 +1,17 @@
+student_name: Rustem Islamov
+level: master
+year: 1
+title: Second Order Methods for Federated Learning
+supervisors:
+- label: Richtarik P
+  url: https://richtarik.org/
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2106.02969
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Islamov-Rustem/tree/main/Master%20Thesis/Code
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Islamov-Rustem/blob/main/Master%20Thesis/Presentation/Islamov2021Presentation.pdf
+order: 19

@@ -1,0 +1,15 @@
+student_name: Arina Chumachenko
+level: master
+year: 2
+title: 'Preventing Overfitting in Subject-Driven Text-to-Image Diffusion: Regularization of Embedding and Attention Maps'
+supervisors:
+- label: Oseledets I.V.
+  url: https://faculty.skoltech.ru/people/ivanoseledets
+links:
+- label: Paper
+  url: https://github.com/arina-chumachenko/Chumachenko-MS-Thesis/blob/main/paper/MSc_Thesis_Chumachenko.pdf
+- label: Slides
+  url: https://github.com/arina-chumachenko/Chumachenko-MS-Thesis/blob/main/slides/MSc_Defense_Chumachenko.pdf
+- label: Code
+  url: https://github.com/arina-chumachenko/Chumachenko-MS-Thesis
+order: 7

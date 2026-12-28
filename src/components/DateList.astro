@@ -1,0 +1,13 @@
+---
+import {dateLabel, translations} from "../lib/site";
+const {items,lang} = Astro.props;
+const t = translations[lang];
+const base = lang === "ru" ? "/ru" : "";
+---
+  <ul>{items.map(item => <li>
+    <strong>{dateLabel(t,lang,item.date,item.date_end)}:</strong>{" "}
+    {item[lang].split(/(\[[^\]]+\]\(\{baseurl\}\/[^)]+\))/).map(part => {
+      const match = /^\[([^\]]+)\]\(\{baseurl\}(\/[^)]+)\)$/.exec(part);
+      return match ? <a href={base+match[2]}>{match[1]}</a> : part;
+    })}
+  </li>)}</ul>

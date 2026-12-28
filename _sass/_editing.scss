@@ -1,0 +1,135 @@
+.edit-floating-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  z-index: 9999;
+  min-height: 44px;
+  padding: .5rem 1rem .5rem .75rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: $font-size-small;
+  color: #333;
+  background: $bg-default;
+  border: none;
+  border-left: 5px solid #f0f0f0;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14);
+  cursor: pointer;
+  text-decoration: none;
+
+  svg, &:hover, &:focus-visible { color: $href-color; }
+}
+
+#edit-options {
+  position: fixed;
+  inset: auto 24px 80px auto;
+  width: unquote("min(23rem, 100vw - 32px)");
+  max-height: calc(100dvh - 144px);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-left: 8px solid #eaeaea;
+  border-radius: 1rem;
+  color: #333;
+  background: $bg-default;
+  box-shadow: 0 4px 24px rgba(0,0,0,.16);
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  header, .edit-create, .edit-prompt { padding: .75rem 1rem; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding-block: .4rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .edit-create {
+    display: grid;
+    gap: .35rem;
+    padding-bottom: 0;
+    a { margin: 0; }
+  }
+  .edit-destination {
+    display: block;
+    font-size: $font-size-small;
+    color: #666;
+  }
+  input { margin-top: .6rem; }
+  .edit-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid #eee;
+    padding: .35rem 0;
+    font-size: $font-size-small;
+    a:not([hidden]) {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      min-height: 42px;
+      padding: .5rem 1rem;
+      &:hover, &:focus-visible { background: #f5f5f5; }
+      span:last-child { color: $href-color; }
+    }
+    p { margin: .5rem 1rem; }
+  }
+}
+
+#edit-options {
+  button {
+    background: $bg-default;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    &:hover, &:focus-visible { color: $href-color; }
+    &:disabled { cursor: default; opacity: .6; }
+  }
+
+  .edit-close {
+    font-size: 1.4rem;
+    padding: 0;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    &:hover { background: #f5f5f5; }
+  }
+
+  .course-website-link {
+    border-left: 10px solid #f5f5f5;
+    font-weight: 600;
+    b { color: $href-color; }
+    &:hover, &:focus-visible { color: $href-color; background: #f5f5f5; }
+  }
+
+  input {
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    font-size: $font-size-body;
+    font-weight: 400;
+    color: #333;
+    background: $bg-default;
+    padding: .55rem .75rem;
+    min-height: 44px;
+    border-radius: .75rem;
+    border: 1px solid #ddd;
+    &:focus { outline: 2px solid $href-color; outline-offset: 1px; }
+  }
+}
+
+
+@media (max-width: $lt-width) {
+  .edit-floating-btn { right: 16px; bottom: 16px; }
+  #edit-options { right: 16px; bottom: 72px; }
+}

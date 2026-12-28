@@ -1,0 +1,101 @@
+---
+import { readFileSync } from "node:fs";
+import { config } from "../lib/site";
+const { lang, edits, actions = [], students, research, title } = Astro.props;
+const ru = lang === "ru";
+const many = edits.length > 1 || actions.length > 0;
+const production = process.env.SITE_TARGET === "production";
+if (production && process.env.LOCAL_EDITOR === "1") {
+  throw Error("Unset LOCAL_EDITOR before building for production.");
+}
+const github = production ? config.edit : config.edit.replace(/main\/$/, "refactor/website/");
+const additions = actions.map(({title,template,path}) => {
+  const file = "content/templates/"+template;
+  const query = new URLSearchParams({filename:path,value:readFileSync(file,"utf8")});
+  return {title,file,path,href:github.replace("/edit/","/new/")+"?"+query};
+});
+const localRoot = process.env.LOCAL_EDITOR === "1" ? process.cwd() : undefined;
+const label = research ? (ru ? "Добавить или изменить" : "Add or edit") : (ru ? "Изменить" : "Edit");
+const heading = research ? (ru ? "Изменить запись" : "Edit an entry")
+  : students ? (ru ? "Изменить данные студента" : "Edit existing student") : (ru ? "Изменить файл" : "Edit a file");
+const searchLabel = research ? (ru ? "Имя студента или год" : "Student name or year")
+  : students ? (ru ? "Имя студента" : "Student name") : (ru ? "Поиск" : "Search");
+const destination = ru ? "Открыть файл в GitHub" : "Open file on GitHub";
+const first = github + edits[0]?.[1];
+const Trigger = many ? "button" : "a";
+---
+<div class="page-editor" data-local-root={localRoot} data-local-label={ru ? "Открыть файл в VS Code" : "Open file in VS Code"}>
+  <Trigger class="edit-floating-btn" type={many ? "button" : undefined}
+    popovertarget={many ? "edit-options" : undefined}
+    href={many ? undefined : first} data-file={many ? undefined : edits[0][1]}
+    title={many ? label : destination} target={many ? undefined : "_blank"} rel={many ? undefined : "noopener"}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+    </svg>
+    {label}
+  </Trigger>
+  {many && <section id="edit-options" popover="auto" aria-labelledby="edit-title">
+    <header>
+      <strong id="edit-title">{title}</strong>
+      <button type="button" class="edit-close" popovertarget="edit-options" popovertargetaction="hide" aria-label={ru ? "Закрыть" : "Close"}>×</button>
+    </header>
+    {actions.length > 0 && <div class="edit-create">
+      {additions.map(action => <a class="edit-action course-website-link" href={action.href}
+          data-template={action.file} title={action.path} target="_blank" rel="noopener">
+        <b aria-hidden="true">＋</b> {action.title}
+      </a>)}
+      <small hidden>{ru ? "Откройте шаблон и сохраните копию по пути из комментария." : "Open the template and save a copy using the path in the comment."}</small>
+    </div>}
+    <div class="edit-prompt">
+      {actions.length > 0 && <strong>{heading}</strong>}
+      <span class="edit-destination">{destination}</span>
+      {edits.length > 10 && <input type="search" aria-label={searchLabel} placeholder={searchLabel}/>}
+    </div>
+    <div class="edit-list">
+      {edits.map(([name,file,aliases]) =>
+        <a href={github + file} data-file={file} data-aliases={aliases} title={file} target="_blank" rel="noopener">
+          <span>{name}</span><span aria-hidden="true">↗</span>
+        </a>)}
+      <p role="status" hidden>{ru ? "Ничего не найдено" : "No results"}</p>
+    </div>
+  </section>}
+</div>
+<script>
+  const editor = document.querySelector<HTMLElement>(".page-editor");
+  const menu = editor?.querySelector<HTMLElement>("#edit-options");
+  const search = menu?.querySelector("input");
+  const files = editor?.querySelectorAll<HTMLAnchorElement>("a[data-file]") ?? [];
+  if (editor?.dataset.localRoot && ["localhost","127.0.0.1","[::1]"].includes(location.hostname)) {
+    const hint = editor.querySelector(".edit-destination");
+    if (hint) hint.textContent = editor.dataset.localLabel!;
+    const instructions = editor.querySelector<HTMLElement>(".edit-create small");
+    if (instructions) instructions.hidden = false;
+    for (const link of editor.querySelectorAll<HTMLAnchorElement>("a[data-template]")) {
+      link.href = "vscode://file" + encodeURI(editor.dataset.localRoot + "/" + link.dataset.template);
+      link.removeAttribute("target");
+    }
+    for (const link of files) {
+      link.href = "vscode://file" + encodeURI(editor.dataset.localRoot + "/" + link.dataset.file);
+      link.removeAttribute("target");
+      if (!menu) link.title = editor.dataset.localLabel!;
+    }
+  }
+  function filterFiles() {
+    const words = search!.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const link of files) {
+      const text = [link.textContent, link.dataset.aliases, link.dataset.file].join(" ").toLowerCase();
+      link.hidden = !words.every(word => text.includes(word));
+      if (!link.hidden) count++;
+    }
+    menu!.querySelector<HTMLElement>("[role=status]")!.hidden = count > 0;
+    menu!.querySelector(".edit-list")!.scrollTop = 0;
+  }
+  search?.addEventListener("input", filterFiles);
+  menu?.addEventListener("toggle", () => {
+    if (search && !menu.matches(":popover-open")) {
+      search.value = "";
+      filterFiles();
+    }
+  });
+</script>

@@ -1,0 +1,15 @@
+student_name: Sapronov Yuri
+level: master
+year: 1
+title: Solving the Ranking Problem Using Continuous Optimization Methods
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.ru/citations?user=AmeE8qkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/LtR_intsys/blob/main/paper.pdf
+- label: Code
+  url: https://github.com/intsystems/LtR_intsys/tree/main/Transformer
+- label: Slides
+  url: https://github.com/intsystems/LtR_intsys/blob/main/report.pdf
+order: 26

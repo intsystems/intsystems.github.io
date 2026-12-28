@@ -1,0 +1,14 @@
+student_name: Antonina Kurdyukova
+level: bachelor
+year: 4
+title: Dimensionality reduction of the phase space in canonical correlation analisys
+supervisors:
+- label: Strijov V.V., Isachenko R.V.
+links:
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/blob/master/code/ccm_accelerometer.ipynb
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/blob/master/slides/BSThesis_Kurdyukova_Slides.pdf
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/blob/master/docs/BSThesis_Kurdyukova__Copy_-3.pdf
+order: 28

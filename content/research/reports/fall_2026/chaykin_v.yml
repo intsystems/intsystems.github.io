@@ -1,0 +1,17 @@
+student: chaykin_v
+student_name: Vladimir Chaikin
+student_url: https://github.com/LasJens
+level: bachelor
+year: 4
+title: Идентификация структурных свойств в нейронных сетях
+supervisors:
+- label: Oleg Bahteev, PhD
+  url: https://scholar.google.com/citations?user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/paper/IB_Identification-4.pdf
+- label: Slides
+  url: https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/slides/Идентификация_индуктивных_смещений_нейронных_сетей.pdf
+- label: Code
+  url: https://github.com/intsystems/Chaikin_BS_Thesis/blob/master/code/IBI_Exp3.ipynb
+order: 20

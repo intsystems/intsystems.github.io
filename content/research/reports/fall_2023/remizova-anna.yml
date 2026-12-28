@@ -1,0 +1,17 @@
+student_name: Remizova Anna
+level: bachelor
+year: 4
+title: Altering latent representation in the audio style transfer task
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/AnnaRemi/BachelorThesis/tree/master/paper/Thesis_paper.pdf
+- label: Code
+  url: https://github.com/AnnaRemi/BachelorThesis/blob/master/code/Baseline_Style_Transfer.ipynb
+- label: Slides
+  url: https://github.com/AnnaRemi/BachelorThesis/blob/master/slides/presentation_autumn_23.pdf
+- label: Paper handwritten draft
+  url: https://github.com/AnnaRemi/BachelorThesis/blob/master/literature/notes/thesis.pdf
+order: 35

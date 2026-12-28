@@ -1,0 +1,16 @@
+student: kasiuk_va
+student_url: https://github.com/KasiukVadim
+level: master
+year: 2
+title: Choosing a language agent configuration with a limited search budget
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/KasiukVadim/master_thesis/blob/main/paper.pdf
+- label: Code
+  url: https://github.com/KasiukVadim/master_thesis
+- label: Slides
+  url: https://github.com/KasiukVadim/master_thesis/blob/main/slides.pdf
+order: 26

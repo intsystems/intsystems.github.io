@@ -1,0 +1,15 @@
+student: chernousov_dv
+student_url: https://github.com/Chernousovdv
+level: master
+year: 1
+title: Фундаментальные модели временных рядов и предобучение на синтетике
+supervisors:
+- label: А. В. Голубев, д. ф.-м. н.
+links:
+- label: Paper
+  url: https://github.com/Chernousovdv/chernousov-MScThesis/tree/main/paper/main.pdf
+- label: Code
+  url: https://github.com/Chernousovdv/chernousov-MScThesis/tree/main/code
+- label: Slides
+  url: https://github.com/Chernousovdv/chernousov-MScThesis/blob/main/slides/main.pdf
+order: 40

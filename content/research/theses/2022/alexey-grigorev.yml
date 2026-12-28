@@ -1,0 +1,16 @@
+student_name: Alexey Grigorev
+level: master
+title: Regularization of neural layer via construction of frame in parameter space
+supervisors:
+- label: Gneushev A.N.
+  url: https://scholar.google.com/citations?hl=en&user=sjlY2q8AAAAJ
+project:
+  label: Project
+  url: https://github.com/Intelligent-Systems-Phystech/Grigorev-MS-Thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/Intelligent-Systems-Phystech/Grigorev-MS-Thesis/blob/master/Grigorev2022Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Grigorev-MS-Thesis/blob/master/Grigorev2022Slides.pdf
+order: 2

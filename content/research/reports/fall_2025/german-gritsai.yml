@@ -1,0 +1,14 @@
+student_name: German Gritsai
+student_url: https://scholar.google.com/citations?hl=ru&user=68A6gGYAAAAJ&view_op=list_works&sortby=pubdate
+level: phd
+year: 1
+title: Верификация искусственно сгенерированных текстовых фрагментов
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Gritsai-MS-Thesis/blob/master/paper/interpretation.pdf
+- label: Slides
+  url: https://github.com/intsystems/Gritsai-MS-Thesis/blob/master/slides/mipt_nir_update.pdf
+order: 6

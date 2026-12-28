@@ -1,0 +1,16 @@
+student_name: Egor Petrov
+student_url: https://github.com/modernTalker
+level: bachelor
+year: 4
+title: Loss Landscape Convergence for Transformers
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?hl=en&user=ZtI9pgsAAAAJ&view_op
+links:
+- label: Paper
+  url: https://github.com/modernTalker/Closing-the-Curvature-Gap/blob/main/paper/paper.pdf
+- label: Code
+  url: https://github.com/modernTalker/transformer_hessian
+- label: Slides
+  url: https://github.com/modernTalker/Closing-the-Curvature-Gap/blob/main/slides/slides.pdf
+order: 35

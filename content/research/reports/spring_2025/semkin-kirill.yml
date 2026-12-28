@@ -1,0 +1,14 @@
+student_name: Semkin Kirill
+level: master
+year: 1
+title: Time series classification approaches through NeuralODE
+supervisors:
+- label: Strijov V.V
+links:
+- label: Paper
+  url: https://github.com/intsystems/n_ode/blob/main/paper/node_classification_Semkin.pdf
+- label: Code
+  url: https://github.com/intsystems/n_ode/tree/main
+- label: Slides
+  url: https://github.com/intsystems/n_ode/blob/main/slides/neural_ode_Semkin_slides.pdf
+order: 15

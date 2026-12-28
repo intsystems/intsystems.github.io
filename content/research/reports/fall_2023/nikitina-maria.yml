@@ -1,0 +1,15 @@
+student_name: Nikitina Maria
+level: bachelor
+year: 4
+title: Analysis of distribution bias in contrastive learning
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+links:
+- label: Paper
+  url: https://github.com/NikitinaMaria/Contrastive_learning/blob/main/Paper/NikitinaPaper.pdf
+- label: Code
+  url: https://github.com/NikitinaMaria/Contrastive_learning/tree/main/Code
+- label: Slides
+  url: https://github.com/NikitinaMaria/Contrastive_learning/blob/main/Paper/Presentation/NikitinaSlides.pdf
+order: 37

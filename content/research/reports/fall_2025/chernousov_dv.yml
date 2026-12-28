@@ -1,0 +1,16 @@
+student: chernousov_dv
+student_url: https://github.com/Chernousovdv
+level: bachelor
+year: 4
+title: Estimating curvature of data manifold
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: GitHub
+  url: https://github.com/Chernousovdv/DataManifolds
+- label: Code
+  url: https://github.com/Chernousovdv/DataManifolds/tree/main/code
+- label: Slides
+  url: https://github.com/Chernousovdv/DataManifolds/blob/main/slides/Manifold_Curvature_slides.pdf
+order: 40

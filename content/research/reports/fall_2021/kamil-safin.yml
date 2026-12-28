@@ -1,0 +1,10 @@
+student_name: Kamil Safin
+level: phd
+year: 3
+title: Intrinsic methods for plagiarised texts detection
+supervisors:
+- label: Chehovich Y.V.
+links:
+- label: Paper
+  url: https://link.springer.com/chapter/10.1007/978-3-030-92711-0_7
+order: 9

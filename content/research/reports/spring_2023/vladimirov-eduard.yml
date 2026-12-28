@@ -1,0 +1,15 @@
+student_name: Vladimirov Eduard
+level: bachelor
+year: 4
+title: Choosing a state space model in a neural decoding problem
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code1
+  url: https://github.com/Edyarich/annotated-s4
+- label: Code2
+  url: https://github.com/Edyarich/ECGNet
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/blob/master/slides/VladimirovTSModels.pdf
+order: 29

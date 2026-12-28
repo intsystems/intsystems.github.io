@@ -1,0 +1,14 @@
+student_name: Denis
+level: phd
+year: 1
+title: Dimension reduction of tensor phase spaces in dynamical system simulation
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Denis-Tihonov/MsThesis/blob/main/Paper/2022Classification_rus.pdf
+- label: Slides
+  url: https://github.com/Denis-Tihonov/MsThesis/blob/main/Slides/Tikhonov2022ClassificationPresentation.pdf
+  before: ", Code, "
+order: 4

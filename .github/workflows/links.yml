@@ -41,6 +41,8 @@ jobs:
             --exclude 'scopus\.com'
             --exclude 'mathnet\.ru'
             --exclude 'linkedin\.com'
+            'content/pages/**/*.md' 'content/people/*.md' 'content/blog/*.md'
+            'content/courses/**/*.md' 'content/schedule/*.yml'
             '_i18n/**/*.md' '_blogs/*.md' '_people/*.md' '_course/*.md' '_data/**/*.yml' 'README.md'
           output: lychee/report.md
           fail: false

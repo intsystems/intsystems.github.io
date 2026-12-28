@@ -1,0 +1,16 @@
+student_name: Oleinik Mikhail
+level: bachelor
+title: Knowledge distillation in deep neural networks using model structure alignment methods
+supervisors:
+- label: Bakhteev O.Y.
+  url: https://scholar.google.ru/citations?user=7eWNuFkAAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/intsystems/Oleinik-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Oleinik-BS-Thesis/blob/master/paper/Oleinik_thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Oleinik-BS-Thesis/blob/master/slides/main.pdf
+order: 22

@@ -1,0 +1,15 @@
+student_name: Polina Barabanshchikova
+level: master
+year: 2
+title: Tverberg type theorems
+supervisors:
+- label: Polyanskii A.A.
+  url: http://polyanskii.com/
+links:
+- label: Draft
+  url: https://github.com/pollinab/MasterThesis/blob/main/Tverberg_graphs_on_hyperboloid.pdf
+- label: Slides
+  url: https://github.com/pollinab/MasterThesis/blob/main/Slides_Tverberg_SVM.pdf
+- label: Code
+  url: https://github.com/pollinab/MasterThesis/blob/main/TverbergSVM.ipynb
+order: 13

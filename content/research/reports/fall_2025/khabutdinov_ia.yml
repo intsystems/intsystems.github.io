@@ -1,0 +1,14 @@
+student: khabutdinov_ia
+student_url: https://scholar.google.com/citations?user=Dglut8AAAAAJ&hl=ru
+level: phd
+year: 1
+title: Интеллектуальные методы оценки достоверности и качества текстов
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Video
+  url: https://vkvideo.ru/video-214485707_456239057?ref_domain=isprasopen.ru
+- label: Slides
+  url: https://drive.google.com/file/d/1Yagm6Be9C7Ciu4oySLclckIgiRe3ENUb/view?usp=sharing
+order: 4

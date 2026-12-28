@@ -1,0 +1,17 @@
+student_name: Papay Ivan
+level: bachelor
+year: 4
+title: Ordinal Classification Using Partially Ordered Feature Sets
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code
+  url: https://github.com/intsystems/Papay-BS-Thesis/blob/master/code/mixtures.ipynb
+- label: Paper
+  url: https://github.com/intsystems/Papay-BS-Thesis/blob/master/paper/PartialOrders.pdf
+  before: " "
+- label: Slides
+  url: https://github.com/intsystems/Papay-BS-Thesis/blob/master/slides/PartialOrders_slides.pdf
+  before: " "
+order: 30

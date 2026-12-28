@@ -1,0 +1,15 @@
+student: karpeev_ga
+level: master
+year: 1
+title: Experimental Validation of Jacobian Bounds for Iterative Transformers
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/blob/master/paper/final_paper.pdf
+- label: Code
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/blob/master/code/experiments_jacobian_norm.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/blob/master/slides/slides_karpeev.pdf
+order: 31

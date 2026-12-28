@@ -1,0 +1,15 @@
+student_name: Линич Анастасия
+level: bachelor
+title: Оценка частичных доказательств в Lean 4 на основе анализа матриц внимания большой языковой модели
+supervisors:
+- label: Баранников С.А.
+project:
+  label: Project
+  url: https://github.com/khilling/diploma
+paper:
+  label: Thesis
+  url: https://github.com/khilling/diploma/blob/main/%D0%92%D0%9A%D0%A0.pdf
+slides:
+  label: Slides
+  url: https://github.com/khilling/diploma/blob/main/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F_%D0%92%D0%9A%D0%A0.pdf
+order: 22

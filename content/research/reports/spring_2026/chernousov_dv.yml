@@ -1,0 +1,16 @@
+student: chernousov_dv
+student_url: https://github.com/Chernousovdv
+level: bachelor
+year: 4
+title: Data Complexity via Data Geometry Using Generative Models
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/Chernousovdv/Geometric-Data-Complexity/tree/main/paper
+- label: Code
+  url: https://github.com/Chernousovdv/Geometric-Data-Complexity/tree/main/code
+- label: Slides
+  url: https://github.com/Chernousovdv/Geometric-Data-Complexity/blob/main/slides/russian.pdf
+order: 36

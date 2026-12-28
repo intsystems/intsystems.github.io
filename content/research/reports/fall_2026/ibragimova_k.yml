@@ -1,0 +1,17 @@
+student: ibragimova_k
+student_name: Kseniia Ibragimova
+student_url: https://github.com/ibragimovakr
+level: bachelor
+year: 4
+title: Training Dynamics and Component Specialization in Mixtures of Experts
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Ibragimova-BS-Thesis/blob/main/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Ibragimova-BS-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/Ibragimova-BS-Thesis/blob/main/slides/Ibragimova_NIR_2026.pdf
+order: 10

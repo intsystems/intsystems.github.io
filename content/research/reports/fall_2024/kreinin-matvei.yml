@@ -1,0 +1,15 @@
+student_name: Kreinin Matvei
+level: master
+year: 1
+title: Генерация обучающей выборки с помощью ограниченного набора данных
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/kreininmv/Pseudo-labeling/blob/master/src/article/article.pdf
+- label: Code
+  url: https://github.com/kreininmv/Pseudo-labeling/tree/master/experiments
+- label: Slides
+  url: https://github.com/kreininmv/Pseudo-labeling/blob/master/src/slides/slides.pdf
+order: 24

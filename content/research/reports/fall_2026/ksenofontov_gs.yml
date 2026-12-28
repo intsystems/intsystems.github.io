@@ -1,0 +1,16 @@
+student: ksenofontov_gs
+student_url: https://scholar.google.com/citations?user=e0mirzYAAAAJ&hl=ru
+level: phd
+year: 3
+title: Mathematical Models and Numerical Methods for Constructing Schrödinger Bridges on Finite Discrete Spaces
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://scholar.google.ru/citations?user=1rIIvjAAAAAJ&hl=ru
+links:
+- label: Publication 1
+  url: https://openreview.net/forum?id=XcPDT615Gd
+- label: Publication 2
+  url: https://openreview.net/forum?id=XcPDT615Gd
+- label: Slides
+  url: https://drive.google.com/file/d/1S9Wtc11fcamQHA--f7zadTMaQlqnH3qo/view?usp=sharing
+order: 3

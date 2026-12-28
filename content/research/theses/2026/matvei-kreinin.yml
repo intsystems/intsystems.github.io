@@ -1,0 +1,17 @@
+student_name: Matvei Kreinin
+student_url: https://github.com/kreininmv
+level: master
+title: Флоу матчинг в задачах трансляции КТ
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+project:
+  label: Code
+  url: https://github.com/intsystems/Kreinin-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/paper/diploma/main_diploma.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/slides_defense/slides.pdf
+order: 8

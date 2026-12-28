@@ -1,0 +1,73 @@
+---
+import {render} from "astro:content";
+import {byPerson, courses, hasProfile, team, translations} from "../lib/site";
+import {localized} from "../lib/registry";
+const {person, lang, bio} = Astro.props;
+const p = person.data;
+const name = localized(p.name,lang);
+const Content = bio && (await render(bio)).Content;
+const t = translations[lang];
+const links = [
+  ["site","fa fa-user",t.profile.website],["mail","fa fa-envelope-o",p.mail],
+  ["telegram","fa fa-telegram","@"+p.telegram],["scholar","ai ai-google-scholar","Google Scholar"],
+  ["orcid","ai ai-orcid","ORCID"],["scopus","ai ai-scopus","Scopus"],
+  ["elib","fa fa-bar-chart","eLibrary"],["mathnet","fa fa-bar-chart","Math-Net"],
+].filter(([key]) => p[key]);
+const history = p.education?.filter(track => track.outcome !== "left") ?? [];
+const showHistory = history.length > 1 || history.some(track => track.end);
+function semester(id: string) {
+  const [season,year] = id.split("_");
+  return t.schedule.seasons[season] + " " + year;
+}
+const taught = courses.filter(c => team(c.id).includes(person.id));
+---
+<div class="profile-header">
+  <div class="profile-avatar">
+    <img width="300" height="auto" src={"/images/people/" + (p.avatar ?? "default.jpg")} alt={name}/>
+  </div>
+  <div class="profile-info">
+    <div class="no_toc_section profile-name"><h1 id={name} class="title page-title">{name}</h1></div>
+    {links.length > 0 && <div class="profile-links">
+      {links.map(([key,icon,label]) => <div class="profile-link-item">
+        <i class={icon} aria-hidden="true"></i>{" "}
+        {key === "mail" ? <a href="#" data-email={p.mail}>{label}</a> :
+          <a href={key === "telegram" ? "https://t.me/" + p[key] : p[key]} target="_blank">{label}</a>}
+      </div>)}
+    </div>}
+  </div>
+</div>
+{p.affiliations?.filter(a => a.role === "faculty").map(a => <p>
+  {lang === "ru" ? "Преподаватель" : "Instructor"}
+  {a.start && !a.end ? (lang === "ru" ? " с " : " since ") + a.start :
+    a.end ? " · " + (a.start ? a.start + " – " : (lang === "ru" ? "до " : "until ")) + a.end : ""}
+</p>)}
+{(!bio || p.degrees?.some(d => d.year)) && p.degrees?.map(d => <p>
+  {d.degree === "phd" ? "PhD" : lang === "ru" ? "Доктор наук" : "Doctor of Science"}
+  {d.year && " · " + d.year}
+</p>)}
+{Content && <Content/>}
+{showHistory && <><hr/><h3>{lang === "ru" ? "Обучение" : "Education"}</h3></>}
+{(!bio || showHistory) && history.map(track => <>
+  <p>{t.students.levels[track.level]}
+    {showHistory && track.start && " · " + semester(track.start)}
+    {track.end && track.end !== track.start && (track.start ? " – " : " · ") + semester(track.end)}
+    {track.outcome === "graduated" && (lang === "ru" ? " · Выпуск" : " · Graduation")}
+    {track.outcome === "transferred" && (lang === "ru" ? " · Перевод" : " · Transfer")}
+    {track.topic && " — " + track.topic}
+  </p>
+  {track.supervisors?.length > 0 && <p>{t.students.supervisor}: {track.supervisors.map((id,i) => {
+    const name = localized(byPerson.get(id)!.name,lang);
+    return <>{i > 0 && ", "}{hasProfile(id) ? <a href={(lang === "ru" ? "/ru" : "")+"/people/"+id+"/"}>{name}</a> : name}</>;
+  })}</p>}
+</>)}
+{taught.length > 0 && <>
+  <hr/><h3>{t.profile.teaches}</h3>
+  <div class="profile-courses-list">
+    {taught.map(c => <a href={(lang === "ru" ? "/ru" : "") + "/course/" + c.id + "/"} class="profile-course-item">{localized(c.data.title,lang)}</a>)}
+  </div>
+</>}
+<script is:inline>
+  document.querySelectorAll("[data-email]").forEach(link => {
+    link.addEventListener("click", event => copyEmailToClipboard(event, link.dataset.email));
+  });
+</script>

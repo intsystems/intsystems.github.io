@@ -1,0 +1,20 @@
+student_name: Petrushina Kseniia
+level: master
+year: 2
+title: Detection of Multimodal Hallucinations Based on Internal Representations and Activations of Models
+supervisors:
+- label: Panchenko A. I.
+  url: https://msc.skoltech.ru/alexanderpanchenko
+links:
+- label: Publication 1
+  url: https://aclanthology.org/2025.naacl-srw.28/
+- label: Publication 2
+  url: https://arxiv.org/abs/2503.15948
+  before: " "
+- label: Slides
+  url: https://github.com/intsystems/Petrushina-MS-Thesis/blob/master/slides/Slides2025Petrushina.pdf
+- label: Paper
+  url: https://github.com/intsystems/Petrushina-MS-Thesis/blob/master/paper/NIR2025Petrushina.pdf
+- label: Code
+  url: https://github.com/intsystems/Petrushina-MS-Thesis/tree/master/code
+order: 11

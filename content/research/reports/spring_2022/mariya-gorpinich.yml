@@ -1,0 +1,14 @@
+student_name: Mariya Gorpinich
+level: bachelor
+year: 4
+title: Metaparameter optimization in knowledge distillation
+supervisors:
+- label: Bakhteev O.Yu.
+links:
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Gorpinich-BS-Thesis
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Gorpinich-BS-Thesis/raw/master/paper/slides/Gorpinich2021DistillingKnowledge_slides.pdf
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Gorpinich-BS-Thesis/raw/master/paper/Gorpinich2021DistillingKnowledge.pdf
+order: 26

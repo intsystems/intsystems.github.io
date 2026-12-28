@@ -1,0 +1,17 @@
+student: meshkov_vs
+student_name: Meshkov Vladislav
+student_url: https://github.com/VseMeshkov
+level: master
+year: 2
+title: Variational Channel Pruning with Accuracy-Guided Prior Adaptation
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/historyproblem/sample_complexity_of_feature_selection_in_deep_tabular_models/blob/develop/paper/229_Variational_Channel_Prunin.pdf
+- label: Code
+  url: https://github.com/historyproblem/sample_complexity_of_feature_selection_in_deep_tabular_models/blob/develop
+- label: Slides
+  url: https://drive.google.com/file/d/1aAr18eaKgksdx7oR93HgzaYga7X-8fbc/view?usp=sharing
+order: 27

@@ -1,0 +1,16 @@
+student_name: Petr Babkin
+level: master
+title: Поиск архитектуры смеси экспертов
+supervisors:
+- label: Bakhteev O.Y.
+  url: https://bahleg.site/publications
+project:
+  label: Project
+  url: https://github.com/intsystems/nas-for-moe/tree/master/code
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/nas-for-moe/blob/master/paper/new_diploma/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/nas-for-moe/blob/master/slides/slides.pdf
+order: 5

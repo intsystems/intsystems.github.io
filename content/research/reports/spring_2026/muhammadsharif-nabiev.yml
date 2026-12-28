@@ -1,0 +1,16 @@
+student_name: Muhammadsharif Nabiev
+student_url: https://github.com/mikhmed-nabiev
+level: master
+year: 1
+title: Heterogenous Knowledge Distillation
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/tree/master/baselines
+- label: Slides
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/master/slides/Nabiev2026SecondReport.pdf
+order: 22

@@ -1,0 +1,15 @@
+student: ivanov_mo
+level: master
+year: 1
+title: Перенос свойств симметрии между моделями глубокого обучения на основе скрытых представлений
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+links:
+- label: Paper
+  url: https://github.com/intsystems/Induction-bias-transfer/blob/main/paper/inductive_bias_transfer.pdf
+- label: Code
+  url: https://github.com/intsystems/Induction-bias-transfer/tree/main/experiments
+- label: Slides
+  url: https://github.com/intsystems/Induction-bias-transfer/blob/main/slides/ib_slides_control_winter_2026.pdf
+order: 37

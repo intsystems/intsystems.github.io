@@ -40,7 +40,7 @@ sass:
   style: compressed
   sourcemap: never
 
-exclude: ["LICENSE", "README.md", "AGENTS.md", "CLAUDE.md", "Gemfile", "Gemfile.lock", "vendor", "_sass"]
+exclude: ["scripts/__pycache__", "content", "node_modules", "dist", "src", "tests", "tools", "docs", "package.json", "package-lock.json", "astro.config.mjs", "LICENSE", "README.md", "AGENTS.md", "CLAUDE.md", "Gemfile", "Gemfile.lock", "vendor", "_sass"]
 
 # Highlighter
 highlighter: rouge

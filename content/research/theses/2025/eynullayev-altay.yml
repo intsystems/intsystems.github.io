@@ -1,0 +1,16 @@
+student_name: Eynullayev Altay
+level: bachelor
+title: Forecasting models in riemannian phase space
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/intsystems/Eynullayev-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Eynullayev-BS-Thesis/blob/master/paper/paper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Eynullayev-BS-Thesis/blob/master/slides/slides_diplom.pdf
+order: 18

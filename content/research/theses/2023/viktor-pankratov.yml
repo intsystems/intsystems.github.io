@@ -1,0 +1,16 @@
+student_name: Viktor Pankratov
+level: master
+title: Probabilistic Topic Modeling for Unbalanced Text Collections
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+project:
+  label: Project
+  url: https://github.com/intsystems/Pankratov-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Pankratov-MS-Thesis/blob/main/paper/Pankratov_MS_Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Pankratov-MS-Thesis/blob/main/slides/Pankratov_MS_Thesis.pdf
+order: 8

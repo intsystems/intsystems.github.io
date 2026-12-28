@@ -1,0 +1,16 @@
+student: kravatskiy_ay
+student_url: https://scholar.google.com/citations?hl=en&user=aLnWEyUAAAAJ
+level: bachelor
+year: 4
+title: 'The Ky Fan Norms and Beyond: Dual Norms and Combinations for Matrix Optimization'
+supervisors:
+- label: Ivan Oseledets, DSc
+  url: https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate
+links:
+- label: Paper
+  url: https://arxiv.org/pdf/2512.09678
+- label: Code
+  url: https://github.com/alexlegeartis/Neon
+- label: Slides
+  url: https://github.com/alexlegeartis/Neon/blob/main/solo_slides/ky_fan_slides.pdf
+order: 37

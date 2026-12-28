@@ -1,0 +1,14 @@
+student_name: Dmitry Protasov
+level: master
+year: 1
+title: Automatic Music Transcription
+supervisors:
+- label: Ivan Matveev
+links:
+- label: Paper
+  url: https://github.com/intsystems/2024-Project-165/blob/master/paper/paper_spring_2024.pdf
+- label: Slides
+  url: https://github.com/intsystems/2024-Project-165/blob/master/paper/final_talk_18_05.pdf
+- label: Code
+  url: https://github.com/intsystems/2024-Project-165/tree/master/code
+order: 21

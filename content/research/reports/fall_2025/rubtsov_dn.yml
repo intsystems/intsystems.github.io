@@ -1,0 +1,15 @@
+student: rubtsov_dn
+level: master
+year: 1
+title: Convergence of Accelerated Gradient Methods under Generalized Smoothness and Relative Inexactness
+supervisors:
+- label: Alexander Tyurin, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=Es8-xocAAAAJ
+links:
+- label: Paper
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/blob/master/paper/Convergence_of_accelerated_gradient_methods_under_generalized_smoothness_and_relative_inexactness.pdf
+- label: Code
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/RubtsovDN/Rubtsov-MSc-Thesis/blob/master/slides/Presentation_Generalized_smoothness_and_relative_inexactness.pdf
+order: 32

@@ -1,0 +1,15 @@
+student_name: Kreinin Matvei
+level: master
+year: 1
+title: Нормализирующие потоки для перевода КТ изображений
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/paper/paper_xFlow.pdf
+- label: Code
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/tree/main/src
+- label: Slides
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/slides/slides.pdf
+order: 24

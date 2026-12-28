@@ -1,0 +1,16 @@
+student_name: Terentyev Alexander
+level: bachelor
+title: Classification of trajectories of dynamic systems using physically-informed neural networks
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+project:
+  label: Project
+  url: https://github.com/intsystems/Terentev-BS-Thesis/tree/master/code
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Terentev-BS-Thesis/blob/master/paper/TerentyevBSThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Terentev-BS-Thesis/tree/master/slides/Slides.pdf
+order: 15

@@ -10,8 +10,8 @@
     {% for post in blogs %}
       {% assign summary_text = post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 200 %}
       {% assign has_cover = post.cover and post.cover != "" %}
-    <article class="blog-card{% if forloop.first %} blog-card--featured{% endif %}">
-        <a class="blog-card__link" href="{{ site.baseurl }}{{ post.url }}">
+    <article lang="en" class="blog-card{% if forloop.first %} blog-card--featured{% endif %}">
+        <a class="blog-card__link" href="{{ site.baseurl_root }}{{ post.url }}">
             <div class="blog-card__cover{% unless has_cover %} blog-card__cover--placeholder{% endunless %}">
                 {% if has_cover %}
                 <img src="{{ site.baseurl_root }}{{ post.cover }}" alt="{{ post.title }} cover" loading="lazy">

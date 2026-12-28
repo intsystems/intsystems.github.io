@@ -1,0 +1,16 @@
+student: kolotilin_f
+student_url: https://github.com/fedorkolotilin3
+level: bachelor
+year: 4
+title: Метод максимизации - минимизации в задаче дискретного моста Шрёдингера
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://scholar.google.ru/citations?user=1rIIvjAAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/intsystems/2026-Project-206/tree/main/paper
+- label: Slides
+  url: https://github.com/intsystems/2026-Project-206/blob/main/slides/one_slide_talk.pdf
+- label: Code
+  url: https://github.com/fedorkolotilin3/catsbench_mm
+order: 21

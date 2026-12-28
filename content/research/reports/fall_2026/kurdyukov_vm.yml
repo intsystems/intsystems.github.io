@@ -1,0 +1,16 @@
+student: kurdyukov_vm
+student_url: https://github.com/VKurdukov
+level: master
+year: 1
+title: Reconstruction of Local Magnetic Field Distributions from Powder NMR Spectra with a Physics-Informed Neural Network
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/VKurdukov/NMR_Diplom/blob/main/article/NMR_PINN_article.pdf
+- label: Code
+  url: https://github.com/VKurdukov/NMR_Diplom/tree/main/pinn
+- label: Slides
+  url: https://github.com/VKurdukov/NMR_Diplom/blob/main/presentation/nir_sem9/main.pdf
+order: 36

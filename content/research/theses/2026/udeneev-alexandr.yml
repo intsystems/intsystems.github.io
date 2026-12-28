@@ -1,0 +1,16 @@
+student_name: Udeneev Alexandr
+level: bachelor
+title: Surrogate assisted diversity estimation in neural ensemble search
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+project:
+  label: Project
+  url: https://github.com/intsystems/predicator-function-for-neural-networks
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/predicator-function-for-neural-networks/blob/master/paper/Udeneev2025Surrogate.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/predicator-function-for-neural-networks/blob/master/slides/Udeneev2025Surrogate_slides.pdf
+order: 19

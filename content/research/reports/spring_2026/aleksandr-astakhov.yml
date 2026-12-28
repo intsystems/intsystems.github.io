@@ -1,0 +1,15 @@
+student_name: Aleksandr Astakhov
+level: bachelor
+year: 4
+title: Dimensionality reduction in control problems
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://scholar.google.com/citations?user=3TpENmIAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/AleksandrAstakhov/dynamic-systems/blob/dev/docs/thesis.pdf
+- label: Code
+  url: https://github.com/AleksandrAstakhov/dynamic-systems/tree/dev
+- label: Slides
+  url: https://github.com/AleksandrAstakhov/dynamic-systems/blob/dev/docs/presentation.pdf
+order: 32

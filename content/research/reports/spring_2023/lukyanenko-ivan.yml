@@ -1,0 +1,15 @@
+student_name: Lukyanenko Ivan
+level: bachelor
+year: 4
+title: Detection of manipulations and its targets in news texts
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Code
+  url: https://github.com/intsystems/Lukyanenko-BS-Thesis
+- label: Text
+  url: https://www.overleaf.com/read/zbqndyzfydpy
+- label: Slides
+  url: https://www.overleaf.com/read/rkdykqwnvbzj
+order: 27

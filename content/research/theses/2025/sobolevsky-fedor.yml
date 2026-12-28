@@ -1,0 +1,16 @@
+student_name: Sobolevsky Fedor
+level: bachelor
+title: Application of large language models for hierarchical summarization of scientific texts
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+project:
+  label: Project
+  url: https://github.com/intsystems/Sobolevsky-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Sobolevsky-BS-Thesis/blob/main/paper/Sobolevsky2025BSThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Sobolevsky-BS-Thesis/blob/main/slides/2025_Sobolevsky_BS_Thesis_Slides.pdf
+order: 19

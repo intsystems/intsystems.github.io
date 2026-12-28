@@ -9,3 +9,8 @@ vendor/
 
 # Course materials copied at build time by scripts/fetch_course_files.py
 files/courses/
+
+node_modules/
+.astro/
+__pycache__/
+dist/

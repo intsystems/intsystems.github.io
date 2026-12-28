@@ -1,0 +1,114 @@
+---
+import {createSatteriMarkdownProcessor} from "@astrojs/markdown-satteri";
+import {byPerson,translations} from "../lib/site";
+import {localized} from "../lib/registry";
+const {map,lang} = Astro.props;
+const t = translations[lang].research_map;
+const base = lang === "ru" ? "/ru" : "";
+const advisors = map.advisors.map(hub => {
+  const name = hub.profile ? localized(byPerson.get(hub.profile)!.name,lang)! : hub.name;
+  return {...hub,name,label:lang === "ru" && hub.profile ? name.split(" ")[0] : hub.surname};
+});
+const hubs = Object.fromEntries(advisors.map(h => [h.id,h]));
+const open = map.topics.filter(topic => topic.open_problems);
+const markdown = open.length && await createSatteriMarkdownProcessor();
+---
+<div class="research-map" data-research-map>
+  <div class="research-map__chips" role="group" aria-label={t.topics}>
+    {[null,...map.directions].map(d =>
+      <div class:list={{"research-map__direction":d}}>
+        {d && <button type="button" class="research-map__direction-name" data-direction={d.id} data-direction-topics={d.topics.join(" ")} aria-pressed="false">
+          {d[lang]} <span class="research-map__count">{d.count}</span>
+        </button>}
+        <div class="research-map__direction-topics">
+          {!d && <button type="button" class="research-map__chip" data-reset aria-pressed="true">
+            {t.reset} <span class="research-map__count">{map.works.length}</span>
+          </button>}
+          {map.topics.filter(topic => d ? topic.direction === d.id : !topic.direction).map(topic =>
+            <button type="button" class="research-map__chip" data-topic={topic.id} aria-pressed="false">
+              {topic[lang]} <span class="research-map__count">{topic.count}</span>
+            </button>)}
+        </div>
+      </div>)}
+  </div>
+  <figure class="research-map__figure">
+    <div class="research-map__zoom">
+      <button type="button" class="research-map__zoom-button" data-zoom="in" aria-label={t.zoom_in} title={t.zoom_in}>+</button>
+      <button type="button" class="research-map__zoom-button" data-zoom="out" aria-label={t.zoom_out} title={t.zoom_out}>−</button>
+      <button type="button" class="research-map__zoom-button research-map__zoom-button--text" data-zoom="reset" title={t.zoom_reset}>{t.zoom_reset}</button>
+    </div>
+    <p class="research-map__zoom-hint" data-zoom-hint aria-hidden="true">{t.zoom_hint}</p>
+    <svg class="research-map__svg" viewBox={"0 0 "+map.width+" "+map.height} role="img" aria-label={t.svg_label}>
+      <g class="research-map__edges">
+        {map.edges.map(e => <line class="research-map__edge" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-advisor={e.advisor} data-work={e.work}/>)}
+      </g>
+      <g class="research-map__nodes">
+        {map.works.map(w => <circle class:list={["research-map__node",{"research-map__node--pub":w.level === 4}]}
+          cx={w.x} cy={w.y} r={w.r} data-id={w.id} data-topics={w.topics.join(" ")} data-advisors={w.advisors.join(" ")}>
+          <title>{w.title} — {w.student}</title>
+        </circle>)}
+      </g>
+      <g class="research-map__labels" aria-hidden="true">
+        {map.topics.map(topic => <text class="research-map__label" x={topic.x} y={topic.y} data-topic={topic.id}>{topic[lang]}</text>)}
+      </g>
+      <g class="research-map__hubs">
+        {advisors.map(h => <g class="research-map__hub" data-advisor={h.id} data-name={h.name} role="button" tabindex="0"
+          aria-pressed="false" transform={"translate("+h.x+" "+h.y+")"}>
+          <title>{h.name}: {h.count}</title>
+          <g class="research-map__fixed-size"><rect x="-5" y="-5" width="10" height="10"/><text x="8" y="-7">{h.label}</text></g>
+        </g>)}
+      </g>
+    </svg>
+    <figcaption class="research-map__legend">
+      {map.levels.map(item => <span class="research-map__legend-item">
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+          <circle class:list={["research-map__node",{"research-map__node--pub":item.level === 4}]} cx="11" cy="11" r={item.r}/>
+        </svg>{t.levels["l"+item.level]}
+      </span>)}
+      <span class="research-map__legend-item">
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><rect class="research-map__legend-hub" x="6" y="6" width="10" height="10"/></svg>{t.advisor}
+      </span>
+    </figcaption>
+  </figure>
+  <section class="research-map__panel" aria-live="polite">
+    <h2 class="research-map__panel-title"><span data-panel-title>{t.works}</span>{" "}<span class="research-map__count" data-panel-count>{map.works.length}</span></h2>
+    {open.map(async topic => <div class="research-map__open" data-open-topic={topic.id} hidden>
+      <h3>{t.open_problems}</h3>
+      <Fragment set:html={(await markdown.render(localized(topic.open_problems,lang))).code}/>
+    </div>)}
+    <p class="research-map__hint" data-panel-hint hidden>{t.hint}</p>
+    <ol class="research-map__works">
+      {map.works.map(w => <li class="research-map__work" data-id={w.id} data-topics={w.topics.join(" ")} data-advisors={w.advisors.join(" ")}>
+        <button type="button" class="research-map__work-title">{w.title}</button>
+        <span class="research-map__work-meta">{w.student} · {t.stages[w.stage]}, {w.year_from !== w.year && w.year_from+"–"}{w.year} ·{" "}
+          {w.advisors.map((id,i) => <>{i > 0 && ", "}{hubs[id]?.profile ?
+            <a href={base+"/people/"+hubs[id].profile+"/"}>{hubs[id].name}</a> : w.advisor_names[i]}</>)}
+        </span>
+        {w.links.length > 0 && <span class="research-map__work-links">
+          {w.links.map(link => <a href={link.url} target="_blank" rel="noopener">{link.label}</a>)}
+        </span>}
+        {w.abstract && <p class="research-map__work-abstract" data-abstract hidden>{w.abstract}</p>}
+      </li>)}
+    </ol>
+  </section>
+  <h2>{t.matrix_title}</h2>
+  <table class="research-map__matrix">
+    <thead>
+      <tr><th></th>
+        {map.directions.map(d => <th class="research-map__matrix-direction" colspan={d.topics.length}>{d[lang]}</th>)}
+        {map.topics.filter(topic => !topic.direction).map(() => <th></th>)}
+      </tr>
+      <tr><th>{t.matrix_advisor}</th>{map.topics.map(topic => <th class="research-map__matrix-topic"><span>{topic[lang]}</span></th>)}</tr>
+    </thead>
+    <tbody>
+      {map.matrix.map(row => {
+        const h = hubs[row.advisor];
+        return <tr>
+          <th scope="row">{h.profile ? <a href={base+"/people/"+h.profile+"/"}>{h.name}</a> : h.name} <span class="research-map__count">{h.count}</span></th>
+          {row.cells.map(cell => <td class={"research-map__cell research-map__cell--"+cell.level}>{cell.n > 0 && cell.n}</td>)}
+        </tr>;
+      })}
+    </tbody>
+  </table>
+</div>
+<script is:inline type="module" src="/javascript/research_map.js"></script>

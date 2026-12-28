@@ -1,0 +1,15 @@
+student_name: Panchenko Sviatoslav
+level: phd
+year: 1
+title: Graph Diffusion Models for the Task of Signal Decoding
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper (Article, draft)
+  url: https://github.com/intsystems/PanchenkoPhD2022/blob/main/paper/Panchenko2022ArticleDraft.pdf
+- label: Code
+  url: https://github.com/intsystems/PanchenkoPhD2022/tree/main/code
+- label: Slides (IDP conf.)
+  url: https://github.com/intsystems/PanchenkoPhD2022/blob/main/paper/PanhenkoIDPslides.pdf
+order: 3

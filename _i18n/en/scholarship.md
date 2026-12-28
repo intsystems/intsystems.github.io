@@ -13,7 +13,7 @@ The scholarship supports 2–4 year Bachelor’s students and 1–2 year Master�
 - Fall deadline: September 2
 - Spring deadline: February 3
 - Submit your application [here, via Google Form](https://forms.gle/4TQrMp4mWPV8CxcE9) <!--(https://www.overleaf.com/2952223929srbyhvyfpbhx#b06fd2) (2025 change to Google form)-->
-- [Applications from previous years and Scholarship Regulations](images/NIR_KV_Rudakov_scholarship.pdf)
+- [Applications from previous years and Scholarship Regulations](/images/NIR_KV_Rudakov_scholarship.pdf)
 
 ### Scholarship Committee
 

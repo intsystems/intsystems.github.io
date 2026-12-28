@@ -1,0 +1,13 @@
+student: kiselev_ns
+level: phd
+year: 1
+title: Ландшафтный метод оценки масштабируемости параметрических моделей машинного обучения
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/kisnikser/PhD-Thesis/blob/main/dissertation/main.pdf
+- label: Slides
+  url: https://github.com/kisnikser/PhD-Thesis/blob/main/slides/main.pdf
+order: 2

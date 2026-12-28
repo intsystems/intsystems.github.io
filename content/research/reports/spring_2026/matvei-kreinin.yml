@@ -1,0 +1,16 @@
+student_name: Matvei Kreinin
+student_url: https://github.com/kreininmv
+level: master
+year: 2
+title: Medical Flow Matching for CT Translation
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/paper/diploma/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Kreinin-MS-Thesis
+- label: Slides
+  url: https://github.com/intsystems/Kreinin-MS-Thesis/blob/main/slides/slides.pdf
+order: 8

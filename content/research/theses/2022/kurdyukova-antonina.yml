@@ -1,0 +1,16 @@
+student_name: Kurdyukova Antonina
+level: bachelor
+title: Dimensionality reduction in the phase space in canonical correlation analysis
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/raw/master/docs/Kurdyukova2022BSThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/raw/master/slides/Kurdyukova2022Slides.pdf
+order: 10

@@ -1,0 +1,11 @@
+student_name: Bishuk Anton
+level: master
+year: 1
+title: Controlled graph generation using the variational autoencoder model
+supervisors:
+- label: Zukhba A.V.
+  url: https://mipt.ru/education/post-graduate/archive_main/fupm_d212.156.05/Candidates/Zukhba_Anastasiya_Viktorovna#.YboMr31Bw-Q
+links:
+- label: Report
+  url: https://github.com/Intelligent-Systems-Phystech/Bishuk-MS-Thesis-public/blob/master/%D0%9E%D0%B1%D0%B7%D0%BE%D1%80-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D1%8B.pdf
+order: 24

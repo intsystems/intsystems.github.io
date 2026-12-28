@@ -1,0 +1,15 @@
+student_name: Kolesov Aleksandr
+level: master
+year: 2
+title: Adverasrial method for Transfer Learning based on Optimal Transport
+supervisors:
+- label: Bakhteev O.Y
+  url: https://scholar.google.ru/citations?hl=ru&user=7eWNuFkAAAAJ&view_op=list_works&sortby=pubdate
+links:
+- label: Paper
+  url: https://github.com/Kolessov/Optimal-Transfer-Learning/blob/main/Diplome_pre.pdf
+- label: Code
+  url: https://github.com/Kolessov/Optimal-Transfer-Learning
+- label: Slides
+  url: https://github.com/Kolessov/Optimal-Transfer-Learning/blob/main/Presentation.pdf
+order: 15

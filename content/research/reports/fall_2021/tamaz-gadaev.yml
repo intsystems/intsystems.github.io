@@ -1,0 +1,11 @@
+student_name: Tamaz Gadaev
+level: phd
+year: 1
+title: Multilinear model choice in forecasting problem
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://www.overleaf.com/read/bfrhvjqybbqw
+order: 3

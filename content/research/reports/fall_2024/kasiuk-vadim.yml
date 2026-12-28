@@ -1,0 +1,15 @@
+student_name: Kasiuk Vadim
+level: bachelor
+year: 4
+title: Application of compression operators in distributed optimization problems
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+links:
+- label: Paper
+  url: https://github.com/KasiukVadim/BacDip24_25/blob/main/docs/Kasiuk2024CompressionForDistributedOptimization.pdf
+- label: Code
+  url: https://github.com/KasiukVadim/BacDip24_25/blob/main/notebooks/MethodsNotebook.ipynb
+- label: Slides
+  url: https://github.com/KasiukVadim/BacDip24_25/blob/main/slides/Kasiuk2024CompressionForDistributedOptimization_slides_pdf__Copy_%20(1).pdf
+order: 38

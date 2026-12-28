@@ -1,0 +1,16 @@
+student_name: Mikhailov Bair
+level: master
+title: Development of Machine Learning Methods for Radiology in Brain Evolution Research
+supervisors:
+- label: Dylov D.V
+  url: https://faculty.skoltech.ru/people/dmitrydylov
+project:
+  label: Project
+  url: https://github.com/intsystems/Mikhailov-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Mikhailov-MS-Thesis/blob/master/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Mikhailov-MS-Thesis/blob/master/slides/slides.pdf
+order: 4

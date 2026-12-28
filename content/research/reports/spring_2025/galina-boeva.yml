@@ -1,0 +1,17 @@
+student_name: Galina Boeva
+level: master
+year: 2
+title: Efficient aggregation by labels for the problem of event sequences
+supervisors:
+- label: Zaytsev A. A.
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Publication
+  url: https://ebooks.iospress.nl/volumearticle/70171?_gl=1*1kzsn7p*_up*MQ..*_ga*MTE2NzcyNzQzLjE3MzM4MjMzNDE.*_ga_6N3Q0141SM*MTczMzgyMzM0MS4xLjAuMTczMzgyMzM0MS4wLjAuMA..
+- label: Slides
+  url: https://github.com/Gaechka777/NIR24_25/blob/master/slides/slides_nir_12sem.pdf
+- label: Paper
+  url: https://arxiv.org/abs/2303.00280
+- label: Code
+  url: https://github.com/intsystems/Boeva-MS-Thesis
+order: 4

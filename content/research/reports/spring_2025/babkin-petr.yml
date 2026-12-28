@@ -1,0 +1,14 @@
+student_name: Babkin Petr
+level: master
+year: 1
+title: Position Informed Convolution for Multi-Agent Computer Vision
+supervisors:
+- label: Shubin N.Y.
+links:
+- label: Paper
+  url: https://github.com/intsystems/position-informed-convolution/blob/main/assets/PIC.pdf
+- label: Code
+  url: https://github.com/intsystems/position-informed-convolution/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/position-informed-convolution/blob/main/assets/PIC_slides.pdf
+order: 22

@@ -1,0 +1,17 @@
+student_name: Matvey Karpov
+student_url: https://github.com/karpovml
+level: bachelor
+title: Параметризация тематических моделей локального контекста
+supervisors:
+- label: Konstantin Vorontsov, DSc
+  url: https://scholar.google.com/citations?user=KIW4fnsAAAAJ&hl=en&oi=ao
+project:
+  label: Project
+  url: https://github.com/karpovml/SciRus-contrastive-retrieval
+paper:
+  label: Thesis
+  url: https://github.com/karpovml/SciRus-contrastive-retrieval/tree/master/paper
+slides:
+  label: Slides
+  url: https://github.com/karpovml/SciRus-contrastive-retrieval/blob/master/slides/main.pdf
+order: 22

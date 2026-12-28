@@ -1,0 +1,16 @@
+student_name: Iryna Zabarianska
+student_url: https://www.researchgate.net/profile/Iryna-Zabarianska
+level: master
+year: 2
+title: Estimation of mutual information based on discrete diffusion bridges
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://akorotin.netlify.app/
+links:
+- label: Paper
+  url: https://doi.org/10.48550/arXiv.2602.08894
+- label: Code
+  url: https://github.com/intsystems/DBMI-/blob/main/notebooks/info-model-universal.ipynb
+- label: Slides
+  url: https://drive.google.com/file/d/1Kfhq-IjRj7QiH2s7BjjyWOmdjSnny7C3/view?usp=sharing
+order: 9

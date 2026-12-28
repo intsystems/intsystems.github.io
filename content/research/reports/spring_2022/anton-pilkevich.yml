@@ -1,0 +1,18 @@
+student_name: Anton Pilkevich
+level: bachelor
+year: 4
+title: Optimization of the criterion given by the neural network model in the text detoxification task
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+- label: "(Popov A.S.)"
+  before: " "
+links:
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Pilkevich-BS-Thesis
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Pilkevich-BS-Thesis/blob/master/docs/pres.pdf
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Pilkevich-BS-Thesis/blob/master/docs/main.pdf
+  before: ","
+order: 29

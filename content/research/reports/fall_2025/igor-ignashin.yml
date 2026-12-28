@@ -1,0 +1,22 @@
+student_name: Igor Ignashin
+student_url: https://github.com/ThunderstormXX
+level: master
+year: 2
+title: Applications of the Frank–Wolfe Algorithm in Machine Learning
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+- label: Demyan Yarmoshik
+  url: https://scholar.google.com/citations?hl=ru&user=MN6KGZsAAAAJ
+  before: "\n"
+links:
+- label: Paper1
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/Stochastic%20Origin%20Frank%20Wolfe.pdf
+- label: Paper2
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/Aligning%20Distributionally%20Robust%20Optimization%20(1).pdf
+  before: " and "
+- label: Code
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/code/code_links.md
+- label: Slides
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/slides/NIR_2.pdf
+order: 21

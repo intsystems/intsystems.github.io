@@ -1,0 +1,15 @@
+student_name: Bogdanov Alexander
+level: bachelor
+year: 4
+title: 'New Aspects of Black Box Conditional Gradient: Variance Reduction and One Point Feedback'
+supervisors:
+- label: Beznosikov A. N.
+  url: https://anbeznosikov.github.io/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis/blob/main/paper/BachelorThesis_paper.pdf
+- label: Code
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis/blob/main/slides/BachelorThesis_slides.pdf
+order: 40

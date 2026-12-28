@@ -1,0 +1,11 @@
+student_name: Nikitin Filipp
+level: phd
+year: 2
+title: Generation and selection of graph neural network models in the problem of organic chemistry
+supervisors:
+- label: Strijov V. V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Strijov
+links:
+- label: Code
+  url: https://github.com/FilippNikitin/Space-of-graphs-of-chemical-reactions
+order: 3

@@ -1,0 +1,20 @@
+student_name: Severilov Pavel
+level: master
+year: 2
+title: Choosing the optimal model in the problem of modeling dynamics of a physical system by neural networks
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/severilov/master-thesis/blob/main/doc/Severilov2022MasterThesis_rus.pdf
+- label: Slides
+  url: https://github.com/severilov/master-thesis/blob/main/pres/Severilov2022MasterThesisPres.pdf
+  before: " "
+- label: Code
+  url: https://github.com/severilov/master-thesis/tree/main/code
+  before: " "
+- label: Paper2
+  url: http://crm.ics.org.ru/uploads/crmissues/crm_2022_02/2022_02_10.pdf
+  before: " "
+order: 16

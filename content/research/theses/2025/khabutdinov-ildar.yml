@@ -1,0 +1,16 @@
+student_name: Khabutdinov Ildar
+level: master
+title: Исправление грамматических ошибок в домене низкоресурсных языков
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io/
+project:
+  label: Project
+  url: https://github.com/intsystems/Khabutdinov-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Khabutdinov-MS-Thesis/blob/master/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Khabutdinov-MS-Thesis/blob/master/slides/slides.pdf
+order: 8

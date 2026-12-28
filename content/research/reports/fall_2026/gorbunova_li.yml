@@ -1,0 +1,16 @@
+student: gorbunova_li
+student_url: https://github.com/linka0492-bit/Causal-inference
+level: master
+year: 1
+title: Прямая и обратная задачи выбора причинно-следственных моделей динамических систем
+supervisors:
+- label: Vadim Strijov, PhD
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://www.overleaf.com/project/6b1829a2d3cdc63acb54da14/share#3c3326dab68e34e13eb580d911491187957e5a93c928e5d2
+- label: Code
+  url: https://github.com/linka0492-bit/Causal-inference
+- label: Slides
+  url: https://github.com/linka0492-bit/Causal-inference/blob/main/%D0%9D%D0%B8%D1%80_%D0%BF%D1%80%D0%B5%D0%B7%D0%B0-2.pdf
+order: 39

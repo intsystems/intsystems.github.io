@@ -1,0 +1,15 @@
+student_name: Bair Mikhailov
+level: master
+year: 2
+title: Сегментация и объяснимое машинное обучение в задачах радиологии
+supervisors:
+- label: Dylov D.V
+  url: https://faculty.skoltech.ru/people/dmitrydylov
+links:
+- label: Slides
+  url: https://github.com/MikhailovBair/Mikhailov-MS-Thesis/blob/master/slides/TSR_MIkhailov_Bair.pptx
+- label: Poster
+  url: https://github.com/MikhailovBair/Mikhailov-MS-Thesis/blob/master/slides/Mikhailov%202024.pdf
+- label: Code
+  url: https://github.com/MikhailovBair/Mikhailov-MS-Thesis
+order: 12

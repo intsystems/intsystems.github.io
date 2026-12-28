@@ -1,0 +1,16 @@
+student_name: Bogdanov Alexander
+level: bachelor
+title: Gradient approximations using a zero-order oracle and memorization technique
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+project:
+  label: Project
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis/blob/main/paper/BachelorThesis_paper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Bogdanov-BS-Thesis/blob/main/slides/BachelorThesis_slides.pdf
+order: 21

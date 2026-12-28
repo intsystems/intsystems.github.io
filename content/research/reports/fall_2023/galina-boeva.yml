@@ -1,0 +1,17 @@
+student_name: Galina Boeva
+level: master
+year: 1
+title: Identifying the relationship between labels using an attention-based algorithm for the Next Basket Recommendation task
+supervisors:
+- label: Zaytsev A.A
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Paper
+  url: https://github.com/Gaechka777/Temporal_sets/tree/main/paper
+- label: Code
+  url: https://github.com/Gaechka777/Temporal_sets/tree/main
+  before: " "
+- label: Slides
+  url: https://github.com/Gaechka777/Temporal_sets/tree/main/slides
+  before: " "
+order: 17

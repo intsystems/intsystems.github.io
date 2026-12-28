@@ -1,0 +1,16 @@
+student_name: Dmitry Protasov
+level: master
+year: 1
+title: Automatic Music Transcription
+supervisors:
+- label: Ivan Matveev
+links:
+- label: Slides
+  url: https://github.com/Vosatorp/MusicNIR/blob/main/docs/MusicNIR_Slides.pdf
+- label: Code
+  url: https://github.com/Vosatorp/MusicNIR/blob/main/code
+  before: " "
+- label: Draft
+  url: https://github.com/Vosatorp/MusicNIR/blob/main/docs/MusicNIR_Paper.pdf
+  before: " "
+order: 23

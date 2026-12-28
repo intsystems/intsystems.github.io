@@ -1,0 +1,21 @@
+student: grishanov_av
+student_url: https://scholar.google.com/citations?user=LLgj-U4AAAAJ&hl=ru
+level: phd
+year: 4
+title: Исследование и разработка методов моделирования долгосрочных и краткосрочных предпочтений пользователя в рекомендательных системах
+supervisors:
+- label: Konstantin Vorontsov, DSc
+  url: https://scholar.google.com/citations?user=KIW4fnsAAAAJ&hl=ru
+links:
+- label: Publication 1
+  url: https://link.springer.com/chapter/10.1007/978-3-032-21300-6_42
+- label: Publication 2
+  url: https://dl.acm.org/doi/pdf/10.1145/3799682.3841135
+- label: Publication 3
+  url: https://aclanthology.org/2024.findings-naacl.291.pdf
+- label: Publication 4
+  url: https://dl.acm.org/doi/pdf/10.1145/3523227.3551485
+- label: Slides
+  url: https://github.com/intsystems/GrishanovPHD2022/blob/main/slides/Grishanov%20DDPG%20(RL%20for%20online%20recsys).pdf
+  before: " "
+order: 5

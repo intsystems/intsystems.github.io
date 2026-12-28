@@ -1,0 +1,18 @@
+student_name: Nikitina Maria
+level: master
+year: 1
+title: Методы векторного представления глубоких генеративных моделей
+supervisors:
+- label: Bakhteev O. Yu.
+  url: https://intsystems.github.io/people/bakhteev_oy/index.html
+- label: Bishuk A. Yu.
+  url: https://intsystems.github.io/people/bishuk_ay/index.html
+  before: " "
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vector-space-of-generative-models/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Vector-space-of-generative-models/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Vector-space-of-generative-models/tree/master/slides
+order: 23

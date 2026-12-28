@@ -1,0 +1,15 @@
+student: minashkin_vm
+level: master
+year: 1
+title: 'Extending Equilibrium Matching: Second-Order Dynamics, Latent Spaces, and Conditional Generation'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/blob/master/paper/
+- label: Code
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/blob/master/code/
+- label: Slides
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/blob/master/slides
+order: 26

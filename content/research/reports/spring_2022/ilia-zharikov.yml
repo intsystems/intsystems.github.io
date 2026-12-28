@@ -1,0 +1,15 @@
+student_name: Ilia Zharikov
+level: phd
+year: 4
+title: Neural network methods for document image recognition
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper
+  url: https://github.com/MIL-Compression-Team/QuantInit/blob/dev/docs/Paper.pdf
+- label: Code
+  url: https://github.com/MIL-Compression-Team/QuantInit
+- label: Slides
+  url: https://github.com/MIL-Compression-Team/QuantInit/blob/dev/docs/Slides.pdf
+order: 9

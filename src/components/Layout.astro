@@ -1,0 +1,95 @@
+---
+import { config, languages, translations } from "../lib/site";
+import Seo from "./Seo.astro";
+import Edit from "./Edit.astro";
+import Social from "./Social.astro";
+const { lang, title, path, edits, toc, original, actions, research, article, description } = Astro.props;
+const t = translations[lang].site;
+const base = lang === "ru" ? "/ru" : "";
+const href = l => (l === "ru" ? "/ru" : "") + path;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{path === "/" ? t.seo.home_title : title+" — "+t.seo.brand}</title>
+  <Seo {lang} {path} {title} {original} {article} {description}/>
+  <link rel="canonical" href={config.url + href(original ?? lang)}/>
+  {languages.filter(l => !original || original === l).map(l => <link rel="alternate" hreflang={l} href={config.url + href(l)}/>)}
+  <link rel="alternate" hreflang="x-default" href={config.url + href(original ?? "en")}/>
+  <link rel="alternate" type="application/atom+xml" title={t.name+" — "+t.nav.names.blog} href="/feed/blog.xml"/>
+  <link rel="shortcut icon" href="/images/logo/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/icon-32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/logo/icon-16.png"/>
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png"/>
+  {["navbar","prevent_flash","fade_in","copy_email","table_scroll"].map(script =>
+    <script is:inline src={"/javascript/" + script + ".js"} defer></script>)}
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#main">{t.seo.skip_to_content}</a>
+  {toc && <nav class="toc" data-toc hidden aria-label={t.toc.title} data-heading-selector={toc}>
+    <div class="toc__container">
+      <div class="toc__header"><p class="toc__title">{t.toc.title}</p></div>
+      <div class="toc__body" data-toc-body><ul class="toc__list" id="toc-list" data-toc-list></ul></div>
+    </div>
+  </nav>}
+  <div class="navbar-page">
+    <nav class="navbar navbar-default navbar-fixed-top" aria-label={t.seo.main_navigation}>
+      <div class="navbar-container">
+        <div class="navbar-header page-scroll">
+          <a class="navbar-brand" href={base + "/"}>
+            <img src={config.navbar_logo} height="50" alt={t.name} class:list={["navbar-logo", {"navbar-logo-ru": lang === "ru"}]}/>
+          </a>
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar">
+          <ul class="nav navbar-nav navbar-center">
+            {config.nav.pages.map(item => <>{" "}{item.dropdown ?
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id={item.id} role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{t.nav.names[item.id]}</a>
+                <div class="dropdown-menu" aria-labelledby={item.id}>
+                  <ul class="nav navbar-nav">{item.dropdown.map(d => <li><a class="name" href={base+d.href}>{t.nav.names[d.id]}</a></li>)}</ul>
+                </div>
+              </li> :
+              <li><a class="name" href={base+item.href}>{t.nav.names[item.id]}</a></li>}</>)}
+          </ul>
+          <div class="navbar-social-mobile">
+            <div class="navbar-social-mobile-item">
+              <span class="navbar-social-mobile-label">Language:</span>
+              <div class="navbar-social-mobile-links">
+                {languages.map(l => <a href={href(l)} class:list={{active:l === lang}}>{l.toUpperCase()}</a>)}
+              </div>
+            </div>
+            <div class="navbar-social-mobile-item">
+              <span class="navbar-social-mobile-label">Connect:</span>
+              <div class="navbar-social-mobile-icons"><Social/></div>
+            </div>
+          </div>
+        </div>
+        <div class="navbar-social-block">
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{lang.toUpperCase()}</a>
+            <div class="dropdown-menu" aria-labelledby="languageDropdown">
+              <ul class="nav navbar-nav">{languages.map(l => <li><a class="name" href={href(l)}>{l.toUpperCase()}</a></li>)}</ul>
+            </div>
+          </div>
+          <Social css="navbar-social"/>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <main id="main" class="container"><div class:list={["content",{"content--home":path === "/"}]} data-toc-content><slot/></div></main>
+  <footer><hr/><div class="footer-body">
+    <Social css="social"/><br/>
+    {t.index.department}, {t.index.address}<br/>
+    Ⓒ 2003 – {new Date().getFullYear()}<br/>
+  </div></footer>
+  {toc && <script is:inline type="module" src="/javascript/toc.js"></script>}
+  {edits.length > 0 && <Edit {lang} {title} {edits} {actions} students={path === "/students/"} {research}/>}
+</body>
+</html>

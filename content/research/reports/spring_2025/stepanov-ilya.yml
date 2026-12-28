@@ -1,0 +1,15 @@
+student_name: Stepanov Ilya
+level: bachelor
+year: 4
+title: Using Synthetic Data Obtained by Generative Neural Networks to Improve the Quality of Detection Models
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Stepanov-BS-Thesis/tree/master/paper
+- label: Code
+  url: https://github.com/ILIAHHne63/PaperFramework
+- label: Slides
+  url: https://github.com/intsystems/Stepanov-BS-Thesis/blob/master/slides/main.pdf
+order: 37

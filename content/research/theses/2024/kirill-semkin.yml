@@ -1,0 +1,16 @@
+student_name: Kirill Semkin
+level: bachelor
+title: Tensor decomposition and forecast for multidimensional time series
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+project:
+  label: Project
+  url: https://github.com/intsystems/tssa_method/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/tssa_method/blob/master/doc/Tensor_SSA_Semkin.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/tssa_method/blob/master/doc/slides/Tensor_SSA_Semkin_Slides.pdf
+order: 18

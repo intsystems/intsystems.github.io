@@ -1,0 +1,16 @@
+student_name: Ksenofontov Gregory
+level: master
+title: Adversarial Schrödinger bridges on domain translation problem
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+project:
+  label: Project
+  url: https://github.com/gregkseno/masters-thesis
+paper:
+  label: Paper
+  url: https://github.com/gregkseno/masters-thesis/blob/master/diploma/KsenofontovMastersThesis2024.pdf
+slides:
+  label: Slides
+  url: https://github.com/gregkseno/masters-thesis/blob/master/slides/KsenofonotvMastersThesisSlides2024.pdf
+order: 5

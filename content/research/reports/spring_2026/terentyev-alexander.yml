@@ -1,0 +1,15 @@
+student_name: Terentyev Alexander
+level: master
+year: 2
+title: Inverse problems in modeling neural partial differential equations
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://scholar.google.ru/citations?user=3TpENmIAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/intsystems/Terentyev-MS-InPDE/blob/main/paper/Inverse_nPDE__Paper_.pdf
+- label: Code
+  url: https://github.com/intsystems/Terentyev-MS-InPDE/tree/main/experiments/base
+- label: Slides
+  url: https://github.com/intsystems/Terentyev-MS-InPDE/blob/main/slides/Inverse_problems_in_modeling_neural_partial_differential_equations_Slides.pdf
+order: 15

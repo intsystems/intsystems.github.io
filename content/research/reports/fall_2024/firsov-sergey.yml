@@ -1,0 +1,15 @@
+student_name: Firsov Sergey
+level: bachelor
+year: 4
+title: Neural architecture search with target hardware control
+supervisors:
+- label: Bakhteev O. Y.
+  url: https://bahleg.site/publications
+links:
+- label: Paper
+  url: https://github.com/intsystems/Firsov_FBNet/blob/master/paper/Firsov_FBNet_0.pdf
+- label: Code
+  url: https://github.com/intsystems/Firsov_FBNet/tree/master/src
+- label: Slides
+  url: https://github.com/intsystems/Firsov_FBNet/blob/master/slides/slides.pdf
+order: 34

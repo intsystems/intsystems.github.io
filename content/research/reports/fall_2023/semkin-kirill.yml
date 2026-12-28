@@ -1,0 +1,15 @@
+student_name: Semkin Kirill
+level: bachelor
+year: 4
+title: Tensor-SSA method in application to time series decomposition
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/sem-k32/scientific_work_Semkin/blob/master/doc/Tensor_SSA_Semkin.pdf
+- label: Code
+  url: https://github.com/sem-k32/scientific_work_Semkin/blob/master/main_experiment.ipynb
+- label: Slides
+  url: https://github.com/sem-k32/scientific_work_Semkin/blob/master/doc/slides/Slides.pdf
+order: 39

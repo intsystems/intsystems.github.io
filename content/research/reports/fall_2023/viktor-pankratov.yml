@@ -1,0 +1,17 @@
+student_name: Viktor Pankratov
+level: phd
+year: 1
+title: Probabilistic topic modeling
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper
+  url: https://github.com/intsystems/PankratovPHD2023/blob/main/paper/Pankratov_MS_Thesis.pdf
+- label: Code
+  url: https://github.com/intsystems/PankratovPHD2023/tree/main/code
+  before: ","
+- label: Slides
+  url: https://github.com/intsystems/PankratovPHD2023/blob/main/slides/PankratovAut2023Slides.pdf
+  before: ","
+order: 1

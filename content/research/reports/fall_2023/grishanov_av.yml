@@ -1,0 +1,16 @@
+student: grishanov_av
+level: phd
+year: 2
+title: Applying Reinforcement Learning for Recommendation Platform Personalization
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper 1
+  url: https://dl.acm.org/doi/pdf/10.1145/3523227.3551485
+- label: Code
+  url: https://github.com/intsystems/GrishanovPHD2022/tree/main/code
+  before: ", Paper 2 - under review, "
+- label: Slides
+  url: https://github.com/intsystems/GrishanovPHD2022/blob/main/slides/Grishanov%20DDPG%20(RL%20for%20online%20recsys).pdf
+order: 3

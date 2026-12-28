@@ -1,0 +1,16 @@
+student_name: Filatov Andrei
+level: master
+title: Text Interfaces for Event Sequences
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/intsystems/Filatov-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Filatov-MS-Thesis/blob/master/paper/FilatovMScThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Filatov-MS-Thesis/blob/master/slides/MScThesisPresentation.pdf
+order: 7

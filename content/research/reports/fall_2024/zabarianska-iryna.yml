@@ -1,0 +1,15 @@
+student_name: Zabarianska Iryna
+level: master
+year: 1
+title: Параметрические методы решения задачи о мосте Шредингера
+supervisors:
+- label: Alexander Korotin
+  url: https://scholar.google.ru/citations?user=1rIIvjAAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2408.01753
+- label: Code
+  url: https://github.com/Akshiira/-5-/blob/main/main.py
+- label: Slides
+  url: https://github.com/Akshiira/-5-/blob/main/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F_%D0%9D%D0%98%D0%A0_5_%D1%81%D0%B5%D0%BC%D0%B5%D1%81%D1%82%D1%80.pdf
+order: 22

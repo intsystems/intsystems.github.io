@@ -1,0 +1,15 @@
+student_name: Ilgam Latypov
+level: bachelor
+year: 4
+title: Research On multicriteria optimization using Shapley Value
+supervisors:
+- label: Dorn Y.V.
+  url: https://scholar.google.ru/citations?hl=ru&user=ByIc-l8AAAAJ&view_op=list_works&sortby=pubdate
+links:
+- label: Paper
+  url: https://github.com/intsystems/NIR_LatypovIM/tree/main/docs/НИР_english.pdf
+- label: Code
+  url: https://github.com/intsystems/NIR_LatypovIM
+- label: Slides
+  url: https://github.com/intsystems/NIR_LatypovIM/tree/main/docs/НИР_презентация.pdf
+order: 30

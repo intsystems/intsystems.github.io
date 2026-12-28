@@ -1,0 +1,3 @@
+interface:
+  display_name: "Department People"
+  short_description: "Update profiles, enrollment, degrees, and alumni"

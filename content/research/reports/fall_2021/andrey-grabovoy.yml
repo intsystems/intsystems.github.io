@@ -1,0 +1,15 @@
+student_name: Andrey Grabovoy
+level: phd
+year: 1
+title: A prior distribution of parameters in problems of choosing deep learning models
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/andriygav/PhDThesis/blob/master/thesis/Grabovoy2021PhDThesis.pdf
+- label: Code
+  url: https://github.com/andriygav/PhDThesis
+- label: Slides
+  url: https://github.com/andriygav/PhDThesis/blob/master/slides/Grabovoy2021PhDSlides.pdf
+order: 1

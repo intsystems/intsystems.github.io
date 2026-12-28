@@ -1,0 +1,15 @@
+student_name: Kolesov Aleksandr
+level: master
+year: 2
+title: Adversarial approach for transfer learning
+supervisors:
+- label: Bahteev O.Yu.
+  url: http://www.machinelearning.ru/wiki/index.php?title=Участник:Oleg_Bakhteev
+links:
+- label: Paper
+  url: https://drive.google.com/file/d/1wazibI5TtWUiOn3k6es5YdXasS3XeMeG/view?usp=sharing
+- label: Slides
+  url: https://docs.google.com/presentation/d/10BEdMzxupJbj7xkb-20MPluqXQ2qTK-ojpaXmtA8E9s/edit?usp=sharing
+- label: Сode
+  url: https://github.com/Intelligent-Systems-Phystech/HeterogenKD/tree/main/code/notebooks
+order: 18

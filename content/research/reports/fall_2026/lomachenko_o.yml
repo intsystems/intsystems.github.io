@@ -1,0 +1,16 @@
+student: lomachenko_o
+student_url: https://github.com/DR-LLL
+level: bachelor
+year: 4
+title: On the Application of Dikin Cones in Conic Optimization
+supervisors:
+- label: Roland Hildebrand, DSc
+  url: https://www.mathnet.ru/eng/person27453
+links:
+- label: Slides
+  url: https://github.com/intsystems/Lomachenko-BS-Thesis/blob/main/slides/main.pdf
+- label: Paper
+  url: https://github.com/intsystems/Lomachenko-BS-Thesis/tree/main/paper
+- label: Code
+  url: https://github.com/intsystems/Lomachenko-BS-Thesis/tree/main/code/figs
+order: 8

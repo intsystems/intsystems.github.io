@@ -1,49 +1,68 @@
-# Intelligent Systems Department Website
+# Intelligent Systems Department, MIPT
+
+This branch builds the **Astro preview** of the [department website].
+For a change to the live site, read the [Jekyll guide] and edit the production files on `main`.
 
 [![License](https://badgen.net/github/license/intsystems/intsystems.github.io)](https://github.com/intsystems/intsystems.github.io/blob/main/LICENSE)
 [![GitHub Contributors](https://img.shields.io/github/contributors/intsystems/intsystems.github.io)](https://github.com/intsystems/intsystems.github.io/graphs/contributors)
 
-This repository contains the source code for the Intelligent Systems Department website. It is designed to provide information about our department, courses, lecturers, research, publications and contact details.
+## Edit the preview
 
-If you want to make a large contribution, please do it in a pull request, and ask [@kisnikser](https://github.com/kisnikser) for a review. Else if your changes are small (typos, small content edits), you can directly edit the files in GitHub web interface as follows.
+Anyone can propose a change.
+Click the pencil on a page to find its source, or open a file below.
+Use the [editing guide] for examples and the [templates] for new entries.
 
-## Blog
+| I want to… | Edit an existing entry | Start a new one |
+| --- | --- | --- |
+| Submit a research report (NIR) | [Reports] by semester | [Report template] |
+| Submit a thesis | [Theses] by year | [Thesis template] |
+| Add a student, record graduation, or update a profile | [People] by ID | [Student] or [instructor] |
+| Change a class time or admission date | [Schedule] by semester | [Semester example] |
+| Change a course or its teaching team | [Courses] by course ID | [Course template] |
+| Write a blog post | [Articles] by URL slug | [Post template] |
+| Fix a page or add a translation | [Pages] by topic | [Translation guide] |
 
-1. Create or edit a file in the [`_blogs`](_blogs/) folder. Use the existing files as a reference for the structure and required fields.
-2. If your blog contains some images, add them to the [`images/blog/{blog-title}`](images/blog/) folder, where `blog-title` equals your `.md` filename under [`_blogs`](_blogs/). Add them as they are — the deploy workflow resizes and compresses every image at build time, so the repository keeps the originals.
+Open a pull request against `refactor/website` once the branch is on GitHub.
+Check the [preview workflow] results and review the affected pages in both languages.
+For a large change, ask [@kisnikser] for review.
 
-## Research Report
+## Local development
 
-1. Go to the file [`_i18n/en/nir.md`](_i18n/en/nir.md).
-2. If you add new semester, create a new section, e.g., `### Fall 2025`, and create a table for your course (see previous semesters for examples).
-3. Add your report information in the format:
-   ```markdown
-   | Student      | Title | Advisor                      | Links                                    |
-   | :----------- | :---- | :--------------------------- | :--------------------------------------- |
-   | Name Surname | Title | [Name Surname, PhD/DSc](URL) | [Paper](URL), [Code](URL), [Slides](URL) |
-   ```
+Follow the [setup guide] for dependencies, checks, and cohort imports.
+After setup, run `npm run build && npm test`, then `npm run preview`.
+See [open tasks] for the schedule and blog indexing checks.
+Maintainers can rehearse the [Pages release and rollback] against the last deployed artifact.
 
-## Thesis
+## Gotchas
 
-1. Go to the file [`_i18n/en/thesis.md`](_i18n/en/thesis.md).
-2. If you add new year, create a new section, e.g., `### 2025`, and create a table for your course (see previous years for examples).
-3. Add your report information in the format:
-   ```markdown
-   | Student      | Title       | Advisor                      | Link to Project | Link to Paper | Link to Slides |
-   | :----------- | :---------- | :--------------------------- | :-------------- | ------------- | -------------- |
-   | Name Surname | Thesis name | [Name Surname, PhD/DSc](URL) | [Project](URL)  | [Thesis](URL) | [Slides](URL)  |
-   ```
+- **GitHub editing needs a published branch.**
+  For a local checkout, run `LOCAL_EDITOR=1 npm run build` and open the preview on localhost to use the pencil with VS Code.
+  Rebuild without this flag before sharing files because the local output includes the checkout path.
+- **The two builds share some inputs.**
+  Changes to images, course materials, translation dictionaries, and styles can affect both sites.
+  Keep the Jekyll sources until the production switch.
 
-## People
-
-1. Create or edit a file in the [`_people`](_people/) folder. Use the existing files as a reference for the structure and required fields. Each file should be named using the format `lastname_firstname.md`.
-2. Add a brief biography and any relevant links (e.g., personal website, scholar, elibrary) to the files in [`_i18n/en/_people/`](_i18n/en/_people/) and [`_i18n/ru/_people/`](_i18n/ru/_people/) directories. Name files consistently across languages, following the same `lastname_firstname` format.
-3. Add the person's profile picture to the [`images/people/`](images/people/) folder — as it is, the deploy workflow compresses it at build time. Add the image filename to the file from the 1st step.
-4. Update meta information `people` in the [`_i18n/en.yml`](_i18n/en.yml) and [`_i18n/ru.yml`](_i18n/ru.yml) files to include the new person, following the same `lastname_firstname` format.
-
-## Courses
-
-1. Create or edit a file in the [`_course`](_course/) folder. Use the existing files as a reference for the structure and required fields. Each file should be named using the format `course_name.md`.
-2. Add course details and any relevant links (e.g., syllabus, resources) to the files in [`_i18n/en/_course/`](_i18n/en/_course/) and [`_i18n/ru/_course/`](_i18n/ru/_course/) directories. Name files consistently across languages, following the same `course_name` format.
-3. Update meta information `courses` in the [`_i18n/en.yml`](_i18n/en.yml) and [`_i18n/ru.yml`](_i18n/ru.yml) files to include the new course, following the same `course_name` format.
-4. Optional: a materials table (weeks, instructors, lecture/seminar files, homeworks) goes into `_data/courses/course_name.yml` (see [`deep_learning.yml`](_data/courses/deep_learning.yml)) and is shown on the page with `{% include course_materials.html course="course_name" part="weeks" %}`. Files listed there are copied from the course repository at build time — see `AGENTS.md`.
+[department website]: https://intsystems.github.io/
+[Jekyll guide]: docs/jekyll.md
+[editing guide]: content/README.md
+[templates]: content/templates/
+[Reports]: content/research/reports/
+[Report template]: content/templates/report.yml
+[Theses]: content/research/theses/
+[Thesis template]: content/templates/thesis.yml
+[People]: content/people/
+[Student]: content/templates/student.md
+[instructor]: content/templates/instructor.md
+[Schedule]: content/schedule/
+[Semester example]: content/schedule/spring_2027.yml
+[Courses]: content/courses/
+[Course template]: content/templates/course.md
+[Articles]: content/blog/
+[Post template]: content/templates/post.md
+[Pages]: content/pages/
+[Translation guide]: content/README.md#translations
+[preview workflow]: .github/workflows/website-preview.yml
+[@kisnikser]: https://github.com/kisnikser
+[setup guide]: docs/refactor.md
+[open tasks]: docs/backlog.md
+[Pages release and rollback]: docs/release.md

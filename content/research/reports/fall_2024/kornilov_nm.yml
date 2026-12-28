@@ -1,0 +1,17 @@
+student: kornilov_nm
+level: master
+year: 2
+title: 'Optimal Flow Matching: Learning Straight Trajectroies in Just One Step'
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.com/citations?user=AmeE8qkAAAAJ&hl=ru&oi=ao
+links:
+- label: Publication
+  url: https://openreview.net/forum?id=kqmucDKVcU
+- label: Paper
+  url: https://github.com/Jhomanik/Optimal-Flow-Matching/blob/main/paper/Optimal_Flow_Matching_NIPS.pdf
+- label: Slides
+  url: https://github.com/Jhomanik/Optimal-Flow-Matching/blob/main/slides/OFM_Research_Fall_2024.pdf
+- label: Code
+  url: https://github.com/Jhomanik/Optimal-Flow-Matching/tree/main
+order: 5

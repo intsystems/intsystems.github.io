@@ -1,0 +1,15 @@
+student_name: Okhotnikov Nikita
+level: master
+year: 1
+title: Improving algorithmic alignment with autoregressive memory
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Slides
+  url: https://github.com/Wayfarer123/ExtraARM-GNN/blob/master/slides/main.pdf
+- label: Code
+  url: https://github.com/Wayfarer123/ExtraARM-GNN/tree/master/code
+- label: Paper
+  url: https://github.com/Wayfarer123/ExtraARM-GNN/tree/master/paper
+order: 27

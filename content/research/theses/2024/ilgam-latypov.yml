@@ -1,0 +1,16 @@
+student_name: Ilgam Latypov
+level: bachelor
+title: An effective method of scalarization and search for a competitive solution without iterative calculations for Lipschitz functions
+supervisors:
+- label: Dorn Y.V.
+  url: https://scholar.google.ru/citations?user=ByIc-l8AAAAJ&hl=ru
+project:
+  label: Project
+  url: https://github.com/intsystems/NIR_LatypovIM/tree/main
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/NIR_LatypovIM/blob/main/paper/Latypov_diploma.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/NIR_LatypovIM/blob/main/paper/Latypov_presentation.pdf
+order: 17

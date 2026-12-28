@@ -1,0 +1,16 @@
+student_name: Andrey Veprikov
+level: master
+title: Задача оптимального управления в системах искусственного интеллекта с обратной связью
+supervisors:
+- label: Anton Khritankov, PhD
+  url: https://scholar.google.com/citations?user=OtxWKpMAAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/intsystems/Veprikov-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/blob/main/paper/main_veprikov.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/blob/main/slides/Veprikov2026MSThesis.pdf
+order: 13

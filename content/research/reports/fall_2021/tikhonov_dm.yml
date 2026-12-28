@@ -1,0 +1,13 @@
+student: tikhonov_dm
+level: master
+year: 2
+title: Model selection for quasiperiodic time series forecasting
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code
+  url: https://github.com/Denis-Tihonov/Spherical_Harmonics_parametrisation
+- label: Slides
+  url: https://github.com/Denis-Tihonov/Spherical_Harmonics_parametrisation/blob/main/slides/Tikhonov2021ApproximatinPresentation.pdf
+order: 12

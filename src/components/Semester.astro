@@ -1,0 +1,31 @@
+---
+import DateList from "./DateList.astro";
+import {byCourse, byPerson, team, translations} from "../lib/site";
+import {localized} from "../lib/registry";
+const {entry,lang} = Astro.props;
+const s = entry.data;
+const t = translations[lang];
+const base = lang === "ru" ? "/ru" : "";
+const [season,year] = entry.id.split("_");
+---
+<h3 id={entry.id.replace("_","-")}>{t.schedule.seasons[season]} {year}</h3>
+{s.draft && <p>{t.schedule.draft}</p>}
+{s.key_dates.length > 0 && <>
+  <h4>{t.schedule.key_dates}</h4>
+  <DateList {lang} items={s.key_dates}/>
+</>}
+{s.groups.map(g => <>
+  <h4>{t.schedule.group.replace("[year]",t.ordinals["n"+g.year_of_study]).replace("[semester]",t.ordinals["n"+g.semester]).replace("[day]",t.days[g.day])}</h4>
+  <table>
+    <thead><tr><th>{t.schedule.time}</th><th>{t.schedule.course}</th><th>{t.schedule.instructors}</th></tr></thead>
+    <tbody>{g.courses.map(item => {
+      const id = item.course_id;
+      const course = byCourse.get(id);
+      return <tr>
+        <td>{item.time}</td>
+        <td>{course ? <a href={base+"/course/"+id+"/"}>{localized(course.title,lang)}{item.type && ": "+t.course[item.type]}</a> : t.schedule.research_work}</td>
+        <td>{course && team(id,entry.id).map((pid,i) => <>{i > 0 && <br/>}<a href={base+"/people/"+pid+"/"}>{localized(byPerson.get(pid)!.name,lang)}</a></>)}</td>
+      </tr>;
+    })}</tbody>
+  </table>
+</>)}

@@ -1,0 +1,15 @@
+student: kiselev_ns
+level: master
+year: 1
+title: 'Unraveling the Hessian: A Key to Smooth Convergence in Loss Function Landscapes'
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://link.springer.com/article/10.1134/S1064562424601987
+- label: Code
+  url: https://github.com/intsystems/landscape-hessian/tree/validation/code
+- label: Slides
+  url: https://github.com/intsystems/landscape-hessian/blob/validation/slides/main.pdf
+order: 16

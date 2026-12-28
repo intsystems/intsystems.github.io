@@ -1,0 +1,16 @@
+student_name: Anastasiia German
+student_url: https://github.com/AnastasiaGerman01
+level: bachelor
+year: 4
+title: Multimodal approximation of fMRI data based on audiovisual stimuli
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/AnastasiaGerman01/2025-Project-172/blob/main/paper/final.pdf
+- label: Code
+  url: https://github.com/AnastasiaGerman01/2025-Project-172/tree/main/code
+- label: Slides
+  url: https://github.com/AnastasiaGerman01/2025-Project-172/blob/main/presentations/Отчёт%20по%20НИР.pdf
+order: 42

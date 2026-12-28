@@ -1,0 +1,15 @@
+student_name: Sergey Firsov
+level: master
+year: 1
+title: Distillation Inductive Bias
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+links:
+- label: Paper
+  url: https://github.com/intsystems/dibias/blob/master/paper/DIBias.pdf
+- label: Code
+  url: https://github.com/intsystems/dibias
+- label: Slides
+  url: https://github.com/intsystems/dibias/blob/master/slides/slides.pdf
+order: 26

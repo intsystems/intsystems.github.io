@@ -1,0 +1,16 @@
+student: dorin_dd
+student_url: https://scholar.google.com/citations?user=LbVyeRgAAAAJ&hl=ru
+level: master
+year: 2
+title: 'Decoding Visual Information from Neural Signals: Image Reconstruction Based on Joint fMRI and EEG Analysis'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://drive.google.com/file/d/1-cJKr3qKSI2GHdn2jjkW4zQuU0P1zOy6/view?usp=drive_link
+- label: Code
+  url: https://github.com/intsystems/CreationOfIntelligentSystems_Simultaneous_fMRI-EEG
+- label: Slides
+  url: https://drive.google.com/file/d/1dz1PhXxdx5VYwUjtllb8hWtGLiOWLkK4/view?usp=drive_link
+order: 10

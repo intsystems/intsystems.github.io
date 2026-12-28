@@ -1,0 +1,15 @@
+student_name: Aleksei Goncharov
+level: phd
+year: 4
+title: Space-time series alignment models
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Papers
+  url: https://scholar.google.com/citations?user=umbRPRkAAAAJ&hl=en
+- label: Slides
+  url: https://github.com/lexix/Goncharov_PhDThesis/blob/main/Goncharov%20-%20Dissertation.pdf
+- label: Thesis
+  url: https://www.overleaf.com/project/62b8bc7c4162ad51f49f5087
+order: 7

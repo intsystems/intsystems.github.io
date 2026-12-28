@@ -1,0 +1,15 @@
+student: zabaryanskiy_a
+student_name: Aleksandr Zabarianskii
+student_url: https://github.com/BobrZol
+level: bachelor
+year: 4
+title: Minimax-Optimal Estimation of Low-Rank Probability Matrices in Polynomial Time
+supervisors:
+- label: Ivan Oseledets, DSc
+  url: https://scholar.google.com/citations?hl=ru&user=5kMqBQEAAAAJ&view_op=list_works&sortby=pubdate
+links:
+- label: Paper
+  url: https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/paper/main.pdf
+- label: Slides
+  url: https://github.com/intsystems/Zabarianskii-BS-Thesis/blob/main/slides/main.pdf
+order: 9

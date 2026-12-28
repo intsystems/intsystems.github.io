@@ -1,0 +1,15 @@
+student_name: Nasyrov Ruslan
+level: master
+year: 1
+title: Marked Temporal Point Process with Neural ODE
+supervisors:
+- label: Zaytsev A. A.
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Paper
+  url: https://github.com/intsystems/DM-TPP-with-Neural-ODE/blob/master/paper/Neural_ODE_thesis%20(1).pdf
+- label: Code
+  url: https://github.com/intsystems/DM-TPP-with-Neural-ODE/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/DM-TPP-with-Neural-ODE/blob/master/slides/DM_TPP_presentation.pdf
+order: 23

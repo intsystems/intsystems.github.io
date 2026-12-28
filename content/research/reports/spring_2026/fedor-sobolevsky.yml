@@ -1,0 +1,20 @@
+student_name: Fedor Sobolevsky
+student_url: https://github.com/TeoSable
+level: master
+year: 1
+title: Automatic Hierarchical Summarization of Scientific Texts
+supervisors:
+- label: Konstantin Vorontsov, DSc
+  url: https://scholar.google.com/citations?user=KIW4fnsAAAAJ&hl=en&oi=ao
+links:
+- label: Publication 1
+  url: https://ieeexplore.ieee.org/document/11289395
+- label: Publication 2
+  url: https://elibrary.ru/item.asp?id=88895788&pff=1
+- label: Paper
+  url: https://github.com/intsystems/Sobolevsky-MS-Thesis/blob/main/paper/2026_paper_draft/2026_paper_draft.pdf
+- label: Code
+  url: https://github.com/intsystems/Sobolevsky-MS-Thesis
+- label: Slides
+  url: https://github.com/intsystems/Sobolevsky-MS-Thesis/blob/main/slides/spring2026report/Sobolevsky_MS_Thesis_Spring_2026_Slides.pdf
+order: 23

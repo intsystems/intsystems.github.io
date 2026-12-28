@@ -1,0 +1,14 @@
+student_name: Parviz Karimov
+level: master
+year: 1
+title: Representation learning for data point groups
+supervisors:
+- label: Roman Isachenko
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+links:
+- label: Slides
+  url: https://github.com/intsystems/Karimov_2023_NIR/tree/master/slides
+- label: Draft
+  url: https://github.com/intsystems/Karimov_2023_NIR/tree/master/paper
+  before: " "
+order: 24

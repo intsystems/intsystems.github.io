@@ -1,0 +1,15 @@
+student: karpeev_ga
+level: master
+year: 1
+title: Experimental Validation of Jacobian Bounds for Iterative Transformers
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Karpeev-MS-Thesis/blob/master/paper/Jacobian_Analysis_of_a_Recurrent_Transformer_Block.pdf
+- label: Code
+  url: https://github.com/intsystems/Karpeev-MS-Thesis/tree/master/src
+- label: Slides
+  url: https://github.com/intsystems/Karpeev-MS-Thesis/blob/master/slides/slides.pdf
+order: 27

@@ -1,0 +1,13 @@
+student_name: Kovaleva Maria
+level: master
+year: 2
+title: Addition of global information for enhancement of local embeddings for transactional data models
+supervisors:
+- label: Zaytsev A.A
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Paper
+  url: https://github.com/MarKovka20/masters_nir/blob/main/thesis.pdf
+- label: Slides
+  url: https://github.com/MarKovka20/masters_nir/blob/main/nir_preso.pdf
+order: 9

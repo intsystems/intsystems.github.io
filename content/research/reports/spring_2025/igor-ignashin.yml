@@ -1,0 +1,15 @@
+student_name: Igor Ignashin
+level: master
+year: 1
+title: Theory for Adaptive Loss Scaling
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/_NIPS__Proof_for_ALSO-2.pdf
+- label: Code
+  url: https://github.com/intsystems/Ignashin_MS_thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/slides/_NIR2025_1__Transport_Ski_Resort___ALSO_convergence%20(1).pdf
+order: 17

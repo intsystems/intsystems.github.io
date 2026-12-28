@@ -1,0 +1,8 @@
+---
+const {items,names} = Astro.props;
+---
+{items.map((item,i) => {
+  const before = item.before ?? (i ? ", " : "");
+  return <>{before === "\n" ? <br/> : before}{typeof item === "string" ? names.get(item) :
+    item.url ? <a href={item.url}>{item.label}</a> : item.label}</>;
+})}

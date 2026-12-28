@@ -1,0 +1,17 @@
+student_name: Vasiliy Alekseev
+level: phd
+year: 4
+title: Incompleteness and Instability of Topic Models
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Conf1
+  url: https://www.youtube.com/live/EdhnmkhkUiQ?feature=shared&t=6980
+- label: Slides1
+  url: http://www.machinelearning.ru/wiki/images/d/d4/Determination_of_the_Number_of_Topics_Intrinsically_Is_It_Possible.pdf
+  before: " ("
+- label: Slides2
+  url: http://www.machinelearning.ru/wiki/images/0/05/TopicBank._Collection_of_Coherent_Topics_Using_Multiple_Model_Training_with_Their_Further_Use_for_Topic_Model_Validation.pdf
+  before: "), "
+order: 5

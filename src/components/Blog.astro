@@ -1,0 +1,36 @@
+---
+import {render} from "astro:content";
+import {text,translations} from "../lib/site";
+import {blogDate,posts} from "../lib/blog";
+import Layout from "./Layout.astro";
+const {lang} = Astro.props;
+const intro = text("pages/blog",lang)!;
+const {Content} = await render(intro);
+const ru = lang === "ru";
+const edits = [[ru ? "Введение" : "Introduction",intro.filePath],
+  ...posts.map(p => [p.data.title,p.filePath,p.data.authors.join(" ")])];
+const actions = [{title:ru ? "Добавить статью" : "Add a post",template:"post.md",path:"content/blog/article-slug.md"}];
+---
+<Layout {lang} path="/materials/blog/" description={intro.data.description} title={translations[lang].titles.blog} {edits} {actions}>
+  <Content/>
+  <div class="blog-grid" data-count={posts.length}>
+    {posts.map(({id,data:p},i) =>
+      <article lang="en" class:list={["blog-card",{"blog-card--featured":i===0}]}>
+        <a class="blog-card__link" href={"/materials/blog/"+id+"/"}>
+          <div class:list={["blog-card__cover",{"blog-card__cover--placeholder":!p.cover}]}>
+            {p.cover ? <img src={p.cover} alt={p.title+" cover"} loading="lazy"/> : <span>{p.tags[0] ?? "Blog"}</span>}
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__meta">
+              <span>{blogDate(p.date)}</span>
+              {p.read_time && <><span>·</span><span>{p.read_time} min</span></>}
+              <span>·</span><span>{p.authors.join(", ")}</span>
+            </div>
+            <h3 class="blog-card__title">{p.title}</h3>
+            <p class="blog-card__summary">{p.summary.length > 200 ? p.summary.slice(0,197)+"..." : p.summary}</p>
+            <ul class="blog-card__tags">{p.tags.map(tag => <li>{tag}</li>)}</ul>
+          </div>
+        </a>
+      </article>)}
+  </div>
+</Layout>

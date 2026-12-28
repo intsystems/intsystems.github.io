@@ -1,0 +1,6 @@
+---
+const {id, files, path, label} = Astro.props;
+const url = "/files/courses/"+id+"/"+path;
+const notebook = path.endsWith(".ipynb");
+---
+<a href={url + (notebook ? ".html" : "")} target="_blank">{label}</a>{notebook && <> <span class="course-file-extra">(<a href={url} download>.ipynb</a>, <a href={"https://colab.research.google.com/github/"+files.repo+"/blob/"+files.ref+"/"+path} target="_blank">Colab</a>)</span></>}

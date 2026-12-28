@@ -1,0 +1,14 @@
+student_name: Severilov Pavel
+level: master
+year: 2
+title: Differential analysis of phase spaces in the problem of decoding signals
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Slides
+  url: https://github.com/severilov/master-thesis/blob/main/pres/Severilov2022MasterThesisPres.pdf
+- label: Code
+  url: https://github.com/severilov/master-thesis/tree/main/code
+  before: " "
+order: 15

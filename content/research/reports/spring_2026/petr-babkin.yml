@@ -1,0 +1,15 @@
+student_name: Petr Babkin
+level: master
+year: 2
+title: Structure Aware Neural Architecture Search for Mixture of Experts
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/nas-for-moe/blob/experiments/paper/MoE_NAS.pdf
+- label: Code
+  url: https://github.com/intsystems/nas-for-moe/tree/experiments/code
+- label: Slides
+  url: https://github.com/intsystems/nas-for-moe/blob/master/slides/slides.pdf
+order: 12

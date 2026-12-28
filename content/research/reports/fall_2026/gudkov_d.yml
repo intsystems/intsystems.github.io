@@ -1,0 +1,14 @@
+student: gudkov_d
+student_url: https://github.com/den1shh
+level: bachelor
+year: 4
+title: Римановы ансамблевые методы декодирования временных рядов
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Gudkov-BS-Thesis/blob/master/paper/main.pdf
+- label: Slides
+  url: https://github.com/intsystems/Gudkov-BS-Thesis/blob/master/slides/main.pdf
+order: 19

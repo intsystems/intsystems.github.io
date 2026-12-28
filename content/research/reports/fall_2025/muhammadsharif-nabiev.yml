@@ -1,0 +1,15 @@
+student_name: Muhammadsharif Nabiev
+level: master
+year: 1
+title: Heterogenous Knowledge Distillation
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+links:
+- label: Paper
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/tree/master
+- label: Slides
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/master/slides/Nabiev2025FirstReport.pdf
+order: 27

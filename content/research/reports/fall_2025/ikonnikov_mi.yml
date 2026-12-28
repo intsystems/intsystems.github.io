@@ -1,0 +1,16 @@
+student: ikonnikov_mi
+student_url: https://github.com/makemebright
+level: bachelor
+year: 4
+title: Bayesian Causal Inference in the Convergent Cross-Mapping test
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://scholar.google.com/citations?user=3TpENmIAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/makemebright/Ikonnikov_BS_thesis/blob/master/paper/Ikonnikov_CI_%D0%A1%D0%A1M_thesis_raw.pdf
+- label: Code
+  url: https://github.com/makemebright/Ikonnikov_BS_thesis/blob/master/code/CCA_CI_experiments.ipynb
+- label: Slides
+  url: https://github.com/makemebright/Ikonnikov_BS_thesis/blob/master/slides/Ikonnikov_CI_CCM_slides_raw.pdf
+order: 43

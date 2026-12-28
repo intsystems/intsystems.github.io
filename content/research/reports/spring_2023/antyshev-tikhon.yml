@@ -1,0 +1,16 @@
+student_name: Antyshev Tikhon
+level: bachelor
+year: 4
+title: Gradient Sliding for Saddle Point problems with one composite
+supervisors:
+- label: Gasnikov A. V.
+links:
+- label: Code
+  url: https://github.com/intsystems/Antyshev-BS-Thesis
+- label: Paper
+  url: https://github.com/intsystems/Antyshev-BS-Thesis/blob/master/paper/SaddleSlidingArticle.pdf
+  before: " "
+- label: Slides
+  url: https://github.com/intsystems/Antyshev-BS-Thesis/blob/master/slides/slides.pdf
+  before: " "
+order: 25
