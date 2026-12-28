@@ -1,6 +1,6 @@
 ---
 import {getCollection,render} from "astro:content";
-import {courses,translations,text} from "../lib/site";
+import {courses,translations,text,winter} from "../lib/site";
 import {localized} from "../lib/registry";
 import Layout from "./Layout.astro";
 import Social from "./Social.astro";
@@ -20,6 +20,10 @@ const edits = [[ru ? "Текст и фотографии" : "Text and photos",pa
 <Layout {lang} title={t.seo.home_title} description={h.description} path="/" {edits}>
   <div class="hero">
     <div class="hero__bg"></div><div class="hero__overlay"></div>
+    {winter.snow && <>
+      <canvas class="hero__snow" aria-hidden="true"></canvas>
+      <script is:inline src="/javascript/winter.js" defer></script>
+    </>}
     <div class="hero__content">
       {h.eyebrow && <p class="fade-in-left hero__eyebrow">{h.eyebrow}</p>}
       <h1 class:list={["fade-in-left hero__title",{"hero__title--sm":ru}]}>{h.title}</h1>

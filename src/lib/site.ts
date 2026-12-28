@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { winterTheme } from "./winter";
 import { sourceError } from "./source-error";
 import { checkCareer, checkEducation, teachers, termIndex } from "./registry";
 
@@ -15,6 +16,7 @@ export const materials = new Map((await getCollection("materials")).map(e => [e.
 export const byPerson = new Map(people.map(e => [e.id, e.data]));
 export const byCourse = new Map(courses.map(e => [e.id, e.data]));
 export const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Moscow" });
+export const winter = winterTheme(config.winter_theme, today);
 const current = semesters.find(s => s.data.start <= today && today <= s.data.end);
 const [year, month] = today.split("-").map(Number);
 export const now = current ? termIndex(current.id) : year * 2 + (month >= 9 ? 1 : month === 1 ? -1 : 0);

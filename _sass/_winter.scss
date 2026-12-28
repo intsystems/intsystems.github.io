@@ -1,0 +1,54 @@
+.snowcap {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/logo/snowcap.svg") no-repeat center / contain;
+    pointer-events: none;
+  }
+}
+
+.garland {
+  position: absolute;
+  top: 57px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  z-index: 3;
+  pointer-events: none;
+
+  @media (max-width: $md-width) {
+    top: 41px;
+    transform: scaleY(.8);
+    transform-origin: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    g { animation: twinkle 2.8s ease-in-out infinite alternate; }
+    g:nth-of-type(even) { animation-delay: -2.8s; }
+    g:nth-of-type(3n) { animation-delay: -1.4s; }
+  }
+}
+
+@keyframes twinkle {
+  from { opacity: .58; }
+  to { opacity: 1; }
+}
+
+.hero__snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  mask-image: radial-gradient(ellipse, rgba(0,0,0,.22) 35%, black 75%);
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: reduce) { display: none; }
+}
+
+@media print {
+  .garland, .snowcap::after, .hero__snow { display: none; }
+}

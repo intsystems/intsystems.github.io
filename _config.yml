@@ -1,3 +1,6 @@
+# Set to false to turn off all winter decorations, including homepage snow.
+winter_theme: true
+
 # Used by jekyll-feed (feed.xml) and as the last-resort SEO title
 title: Intelligent Systems
 description: Intelligent Systems Department at MIPT — courses, people and research

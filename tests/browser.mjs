@@ -73,7 +73,11 @@ try {
         }
         texts.push(await page.locator("main").evaluate(el => el.innerText.replace(/\s+/g," ").trim()));
         if (["","materials/blog","instructors","course","course/deep_learning"].includes(route)) await page.addStyleTag({content:".edit-floating-btn {visibility:hidden!important}"});
-        images.push(await page.screenshot({fullPage:true,animations:"disabled"}));
+        // Jekyll has no seasonal decorations. Compare the underlying pages.
+        images.push(await page.screenshot({
+          fullPage:true, animations:"disabled",
+          style:".garland,.snowcap::after,.hero__snow{display:none!important}",
+        }));
       }
       if (texts[0] !== texts[1]) {
         const i = Array.from(texts[0]).findIndex((c,i) => texts[1][i] !== c);
