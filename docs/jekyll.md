@@ -1,21 +1,20 @@
-# Production Jekyll reference
+# Legacy Jekyll reference
 
-Use this guide for the live site on `main`.
-For the Astro preview, follow the [content guide].
-The links open files in your current branch.
-Switch to `main` before proposing a production edit.
+Astro publishes the live site from `main`.
+Follow the [content guide] for website edits.
+This reference covers the retained Jekyll build and the files that support rollback and existing media tools.
 
-| Edit on the production branch | Source |
+| Legacy content | Source |
 | --- | --- |
 | NIR reports and theses | [Report table] and [thesis table] |
 | Students and semesters | [Student registry] and [schedule] |
 | Profiles and courses | [People] and [courses] plus the [translations] |
 | Blog posts | [Blog] |
 
-Jekyll 4.3 static site for the Intelligent Systems Department (MIPT), deployed to GitHub Pages via GitHub Actions.
+Jekyll can rebuild the previous version of the Intelligent Systems Department website.
 Bilingual (EN default at `/`, RU at `/ru/`) using `jekyll-multiple-languages-plugin` 1.8.
 
-## Build & deploy
+## Build and deploy when Jekyll is selected
 
 - Local: `bundle install && bundle exec jekyll serve` (Ruby 3.1 in CI).
   With macOS system Ruby use `BUNDLE_PATH=vendor/bundle bundle install && BUNDLE_PATH=vendor/bundle bundle exec jekyll build`.

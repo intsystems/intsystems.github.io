@@ -1,34 +1,31 @@
 # GitHub Pages release and rollback
 
 [The Pages workflow] selects the renderer with `PAGES_RENDERER`.
-The checked-in default is `jekyll`.
+The production renderer is `astro`.
 Keep the filename `jekyll.yml` because [the weekly refresh] dispatches it by name.
 Both builds use the daily schedule, image optimization, and course fetcher.
 Only the deploy job gets Pages write access.
 A pull request builds without deploying.
 A manual run from a branch other than `main` also stops before upload.
 
-## Before the first Astro deployment
+## Downstream readers
 
-1. Compare the candidate with the latest successful deployment from `main`.
-   Check the commit SHA in the [Pages environment] against `git rev-parse origin/main` after `git fetch`.
-   Reconcile any newer content in the Astro sources.
-2. Confirm the semester teaching teams and the remaining [schedule questions].
-   Keep the historical records and the MachineLearning.ru recovery task.
-3. Check downstream readers before accepting Astro-only updates.
-   The local `intsystems-media` checkout uses the following production inputs.
+Keep the following files current while `intsystems-media` uses them.
+Check these consumers when updating the corresponding records in `content/`.
 
-   | Consumer | Files to keep current until the reader migrates |
-   | --- | --- |
-   | `watch_conferences.py` | `_data/students.yml`, `_people/*.md` for OpenReview IDs, and `_data/conferences.yml` |
-   | `research_stats.py` | `_i18n/en/thesis.md` |
-   | `sync_site.py` | `_i18n/ru.yml`, `_people/`, `_course/`, `_i18n/en/thesis.md`, `_data/schedule.yml`, `_data/stats.yml`, and images |
+| Consumer | Files to keep current until the reader migrates |
+| --- | --- |
+| `watch_conferences.py` | `_data/students.yml`, `_people/*.md` for OpenReview IDs, and `_data/conferences.yml` |
+| `research_stats.py` | `_i18n/en/thesis.md` |
+| `sync_site.py` | `_i18n/ru.yml`, `_people/`, `_course/`, `_i18n/en/thesis.md`, `_data/schedule.yml`, `_data/stats.yml`, and images |
 
-4. Confirm the publishing source in the [Pages settings] and the deployment rules for `github-pages`.
-   On December 28, 2026, the API reported `legacy` with source `gh-pages`, while [the successful deployment] used the Actions artifact from `main` at `3f8371d`.
-   Both branches were allowed by the environment.
-   Check for competing publishers before switching.
-   Preserve the working Actions path and keep the site at the domain root.
+## Publishing source
+
+Check the [Pages environment] against `git rev-parse origin/main` after `git fetch`.
+The [Pages settings] API reported a legacy `gh-pages` source on December 28, 2026.
+[The successful deployment] used the Actions artifact from `main` at `3f8371d`.
+Check for competing publishers before changing the source or pushing to `gh-pages`.
+Keep the site at the domain root.
 
 ## Rehearse locally
 
@@ -69,17 +66,13 @@ It rejects preview edit links and local checkout paths.
 A missing course file can mean the local cache predates the last deployment.
 Refresh the files using [local setup] and repeat the check.
 
-## Switch
+## Release
 
-Keep the migration and activation in separate pull requests.
-First land the reviewed migration with Jekyll selected.
-Verify that this revision deploys and record its SHA as the rollback point.
-
-In a separate activation pull request to `main`, change `PAGES_RENDERER: jekyll` to `PAGES_RENDERER: astro` in [the Pages workflow].
-Update the contributor and agent instructions to point editors to `content/` on `main`.
-Keep content changes out of that pull request.
-Review the `website-preview` artifact and both build results before merging.
+[The migration PR] deployed Jekyll at `de39408`.
+It provides the rollback point for the Astro activation.
 The deployment workflow selects `dist/` for Astro and `_site/` for Jekyll.
+Review the `website-preview` artifact and both build results before merging a pull request.
+Track unconfirmed dates in the [schedule questions].
 
 ## Verify the deployment
 
@@ -106,6 +99,7 @@ Watch the new run until the deploy job succeeds, verify its SHA, and repeat the 
 A rerun of an Astro revision still selects Astro.
 
 [The Pages workflow]: ../.github/workflows/jekyll.yml
+[The migration PR]: https://github.com/intsystems/intsystems.github.io/pull/40
 [the weekly refresh]: ../.github/workflows/refresh-data.yml
 [Pages environment]: https://github.com/intsystems/intsystems.github.io/deployments/github-pages
 [Pages settings]: https://github.com/intsystems/intsystems.github.io/settings/pages

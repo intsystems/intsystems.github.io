@@ -1,8 +1,7 @@
-# Website migration preview
+# Build and edit the department website
 
-The refactor branch builds a local Astro preview in `dist/`.
-The production workflow still deploys Jekyll.
-Keep the Jekyll sources intact until the replacement passes the migration checks.
+Astro builds `dist/` for GitHub Pages.
+Keep the Jekyll sources for comparisons, downstream readers, and rollback.
 
 ## Run locally
 
@@ -10,6 +9,7 @@ Use Node 24, Ruby 3.3 with Bundler, and `uv` for the course material fetcher.
 Run these commands at the repository root.
 
 ```sh
+export SITE_TARGET=production
 npm ci
 bundle install
 uv run --python 3.12 --with pyyaml --with nbconvert scripts/fetch_course_files.py
@@ -41,11 +41,11 @@ The preview does not read `_site/` during the build.
 ## Edit the preview
 
 Use the [content guide] to create profiles, assign instructors, and submit research.
-Default builds point the pencil at `refactor/website` once that branch is published.
-A build with `SITE_TARGET=production` targets `main` and rejects `LOCAL_EDITOR=1`.
-To open files in VS Code locally, run `LOCAL_EDITOR=1 npm run build` and use the localhost preview.
+The setup above points the pencil at `main`.
+With `SITE_TARGET` unset, builds target the migration branch `refactor/website`.
+To open files in VS Code, run `SITE_TARGET=preview LOCAL_EDITOR=1 npm run build` and use the localhost preview.
 The local build embeds the worktree path in HTML.
-Run `npm run build` again before sharing the output.
+Rebuild with `SITE_TARGET=production` and `LOCAL_EDITOR` unset before sharing the output.
 
 ## Import a cohort
 
@@ -112,7 +112,7 @@ Older entries without a clear identity retain their original name until reconcil
 The map reader uses the structured files and preserves the existing map keys.
 New map entries still require topic tags and a separate map build.
 
-## Before switching production
+## Deployment and comparisons
 
 Follow the [release guide] to check the latest deployment, confirm teaching teams, verify downstream readers, and rehearse rollback.
 Track [historical recovery] separately and keep the original sources.

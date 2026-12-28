@@ -1,6 +1,6 @@
 ---
 name: department-teaching
-description: Edit courses, semester teaching teams, weekly materials, class times, and admission dates in the department’s Astro preview.
+description: Edit courses, semester teaching teams, weekly materials, class times, and admission dates in the department’s Astro site.
 ---
 
 # Update teaching information

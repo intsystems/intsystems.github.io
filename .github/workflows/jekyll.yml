@@ -14,7 +14,7 @@ on:
 
 # The weekly refresh dispatches this workflow by filename.
 env:
-  PAGES_RENDERER: jekyll
+  PAGES_RENDERER: astro
 
 permissions:
   contents: read

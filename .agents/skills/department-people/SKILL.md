@@ -1,6 +1,6 @@
 ---
 name: department-people
-description: Add or update student, alumni, instructor, and supervisor profiles in the department’s Astro preview. Use for enrollment changes, graduations, degrees, appointments, and cohort imports.
+description: Add or update student, alumni, instructor, and supervisor profiles in the department’s Astro site. Use for enrollment changes, graduations, degrees, appointments, and cohort imports.
 ---
 
 # Update a person
