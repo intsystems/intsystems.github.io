@@ -8,6 +8,9 @@ const url = (lang === "ru" ? "/ru" : "")+redirect;
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script is:inline define:vars={{url}}>
+      if (location.hash) location.replace(url + location.hash);
+    </script>
     <meta http-equiv="refresh" content={"0;URL="+url}/>
     <meta name="robots" content="noindex"/>
     <link rel="canonical" href={config.url+url}/>

@@ -37,10 +37,6 @@
   background: $bg-default;
   box-shadow: 0 4px 24px rgba(0,0,0,.16);
 
-  &:popover-open {
-    display: flex;
-    flex-direction: column;
-  }
 
   header, .edit-create, .edit-prompt { padding: .75rem 1rem; }
   header {
@@ -65,8 +61,6 @@
   }
   input { margin-top: .6rem; }
   .edit-list {
-    overflow-y: auto;
-    overscroll-behavior: contain;
     border-top: 1px solid #eee;
     padding: .35rem 0;
     font-size: $font-size-small;
@@ -140,4 +134,23 @@
     span { display: none; }
   }
   #edit-options { right: 16px; bottom: 72px; }
+}
+
+#edit-options:popover-open {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 4rem;
+  header {
+    position: sticky;
+    top: 0;
+    background: $bg-default;
+    z-index: 1;
+  }
+  a, strong { overflow-wrap: anywhere; }
+  @media (max-height: 540px) {
+    bottom: 8px;
+    max-height: calc(100dvh - 16px);
+    .edit-prompt { padding-block: .4rem; }
+  }
 }

@@ -19,7 +19,7 @@ We expect that
 
 ## What to Do
 
-1. Add links to your paper, slides, and code to [your group's table](/materials/nir).
+1. Add links to your paper, slides, and code to [your group's table](/materials/nir/#edit-options).
 2. Prepare a five-minute talk on the results you obtained personally this semester.
 3. Give the talk according to the schedule. <span class="todo">TODO: link to the talk schedule.</span>
 4. Upload the report for the dean's office to the shared folder. <span class="todo">TODO: link to the folder.</span>

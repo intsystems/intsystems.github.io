@@ -73,6 +73,8 @@ try {
         }
         texts.push(await page.locator("main").evaluate(el => el.innerText.replace(/\s+/g," ").trim()));
         if (["","materials/blog","instructors","course","course/deep_learning"].includes(route)) await page.addStyleTag({content:".edit-floating-btn {visibility:hidden!important}"});
+        // Astro also links students who have no legacy profile.
+        if (route === "students") await page.addStyleTag({content:".roster a{text-decoration:none!important}"});
         // Jekyll has no seasonal decorations. Compare the underlying pages.
         images.push(await page.screenshot({
           fullPage:true, animations:"disabled",

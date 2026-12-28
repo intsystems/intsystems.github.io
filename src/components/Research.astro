@@ -36,9 +36,14 @@ for (const section of sections) for (const group of section.groups) for (const r
 ---
 <Layout {lang} {title} description={intro.data.description} {path} {edits} {original} {toc} {actions} research>
   <Content/>
-  {sections.map(s => <>
-    <h3 id={s.id}>{s.title}</h3>
-    {s.groups.map(g => <>
+  <div class="archive-filter" hidden lang={lang}>
+    <label for="archive-query">{lang === "ru" ? "Студент, руководитель, тема или год" : "Student, advisor, title or year"}</label>
+    <input id="archive-query" type="search" autocomplete="off"/>
+    <output for="archive-query" aria-live="polite"></output>
+  </div>
+  {sections.map((s,i) => <details class="data-table archive-period" open={i === 0}>
+    <summary><h3 id={s.id}>{s.title}</h3></summary>
+    {s.groups.map(g => <section>
       <h4 id={g.id}>{g.label}</h4>
       <table>
         <thead><tr>{g.columns.map(col => <th class:list={{year:col === "Year"}}>{col}</th>)}</tr></thead>
@@ -46,7 +51,9 @@ for (const section of sections) for (const group of section.groups) for (const r
           {g.rows.map(row => {
             const r = row.data;
             const name = r.student_name ?? names.get(r.student!);
-            return <tr>
+            const aliases = [r.student,...r.supervisors].flatMap(id =>
+              typeof id === "string" ? Object.values(byPerson.get(id)!.name) : []);
+            return <tr data-names={aliases.join(" ")}>
               <td>{r.student_url ? <a href={r.student_url}>{name}</a> : name}</td>
               {g.phd && <td class="year">{r.year}</td>}
               <td>{r.title}</td>
@@ -57,8 +64,9 @@ for (const section of sections) for (const group of section.groups) for (const r
           })}
         </tbody>
       </table>
-    </>)}
-  </>)}
+    </section>)}
+  </details>)}
+  <script is:inline src="/javascript/archive.js" defer></script>
 </Layout>
 <style>
   th, td { text-align: left; }
