@@ -1,0 +1,13 @@
+student: vladimirov_ea
+level: phd
+year: 2
+title: 'IG-DYNOTEARS: информационно-геометрическое ранжирование связей в многомерных временных рядах'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vladimirov-IG_DYNOTEARS/blob/main/docs/paper/journal-2026-12-14/vladimirovea-manuscript.pdf
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-IG_DYNOTEARS/blob/main/slides/ig_dynotears_rus_target_format.pdf
+order: 7

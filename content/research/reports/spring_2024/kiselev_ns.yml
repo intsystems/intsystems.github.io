@@ -1,0 +1,21 @@
+student: kiselev_ns
+level: bachelor
+year: 4
+title: Bayesian Sample Size Estimation
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Thesis
+  url: https://github.com/intsystems/Kiselev-BS-Thesis
+- label: Paper 1
+  url: https://github.com/kisnikser/Posterior-Distributions-Proximity/blob/main/paper/main.pdf
+- label: Code 1
+  url: https://github.com/kisnikser/Posterior-Distributions-Proximity/tree/main/code
+- label: Paper 2
+  url: https://github.com/kisnikser/Likelihood-Bootstrapping/blob/main/paper/main.pdf
+- label: Code 2
+  url: https://github.com/kisnikser/Likelihood-Bootstrapping/tree/main/code
+- label: Slides
+  url: https://www.overleaf.com/read/gvvjjvgqhmkb#211daf
+order: 23

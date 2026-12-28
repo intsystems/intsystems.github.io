@@ -1,0 +1,14 @@
+student_name: Yakovlev Konstantin
+level: master
+year: 1
+title: Concordant Neural Architecture Search on Multidomain Data
+supervisors:
+- label: Bakhteev O. Y.
+links:
+- label: Paper
+  url: https://github.com/Konstantin-Iakovlev/Concord-NAS/blob/e0695bf94256170ceb6e2860815b1f45bea950eb/paper/main.pdf
+- label: Code
+  url: https://github.com/Konstantin-Iakovlev/Concord-NAS/tree/rnn
+- label: Slides
+  url: https://github.com/Konstantin-Iakovlev/Concord-NAS/blob/rnn/slides/main.pdf
+order: 19

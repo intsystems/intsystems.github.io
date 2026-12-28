@@ -1,0 +1,16 @@
+student: kiselev_ns
+level: bachelor
+title: Bayesian Sample Size Estimation
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+project:
+  label: Project
+  url: https://github.com/intsystems/Kiselev-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kiselev-BS-Thesis/blob/master/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kiselev-BS-Thesis/blob/master/slides/main.pdf
+order: 8

@@ -1,0 +1,13 @@
+student_name: Pankratov Viktor
+level: master
+year: 1
+title: Topic balancing of topic models
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Pankratov-MS-Thesis/blob/main/%D0%9D%D0%98%D0%A0_%D0%92%D0%B5%D1%81%D0%BD%D0%B02022_%D0%BA%D0%BE%D0%B4.ipynb
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Pankratov-MS-Thesis/blob/main/slides_spring_2022.pdf
+order: 24

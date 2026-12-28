@@ -1,0 +1,14 @@
+student_name: Nabiev Muhammadsharif
+level: bachelor
+year: 4
+title: Inductive Bias in Model Selection
+supervisors:
+- label: Bakhteev O. Y.
+links:
+- label: Paper
+  url: https://github.com/mikhmed-nabiev/IB-in-model-selection/blob/main/papers/IB_in_model_selection.pdf
+- label: Code
+  url: https://github.com/mikhmed-nabiev/IB-in-model-selection/tree/main/src
+- label: Slides
+  url: https://github.com/mikhmed-nabiev/IB-in-model-selection/blob/main/papers/Nabiev2024FirstReport.pdf
+order: 31

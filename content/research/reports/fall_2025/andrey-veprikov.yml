@@ -1,0 +1,15 @@
+student_name: Andrey Veprikov
+level: master
+year: 2
+title: Optimal Control of Feedback Loops in Continual Learning
+supervisors:
+- label: Anton Khritankov, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=OtxWKpMAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/tree/main/paper
+- label: Code
+  url: https://gitlab.com/repeated_ml/dynamic-replay/-/tree/andrey_branch
+- label: Slides
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/tree/main/slides
+order: 9

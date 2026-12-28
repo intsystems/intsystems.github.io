@@ -1,0 +1,15 @@
+student_name: Safiullin Robert
+level: master
+year: 1
+title: Multimodel representation of dynamic systems
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Safiullin-MS-Thesis/blob/master/Paper/readme.md
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Safiullin-MS-Thesis/blob/master/code/code.ipynb
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Safiullin-MS-Thesis/blob/master/slides/SafiullinMS_slides_2.pdf
+order: 23

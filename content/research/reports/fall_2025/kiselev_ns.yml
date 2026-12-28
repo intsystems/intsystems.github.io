@@ -1,0 +1,16 @@
+student: kiselev_ns
+student_url: https://kisnikser.github.io/
+level: master
+year: 2
+title: Robust Convergence of Loss Landscapes through Distributional Averaging
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/robust-loss-landscape-convergence/blob/main/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/robust-loss-landscape-convergence
+- label: Slides
+  url: https://github.com/intsystems/robust-loss-landscape-convergence/blob/main/slides/main.pdf
+order: 8

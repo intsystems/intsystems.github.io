@@ -50,11 +50,11 @@ conferences:
 - name: ICCV
   ccfddl: AI/iccv
   full_name: International Conference on Computer Vision
-  abstract_deadline: '2025-03-04'
-  submission_deadline: '2025-03-08'
-  conference_date: '2025-10-19'
-  location: Honolulu, Hawaii
-  website: https://iccv.thecvf.com/Conferences/2025
+  abstract_deadline: '2027-03-04'
+  submission_deadline: '2027-03-11'
+  conference_date: '2027-10-05'
+  location: Hong Kong, China
+  website: https://iccv.thecvf.com/Conferences/2027
   rank: A*
   active: true
 - name: ECCV
@@ -120,10 +120,10 @@ conferences:
 - name: EMNLP
   ccfddl: AI/emnlp
   full_name: Conference on Empirical Methods in Natural Language Processing
-  submission_deadline: '2026-05-25'
-  conference_date: '2026-10-25'
-  location: Budapest, Hungary (Hybrid)
-  website: https://2026.emnlp.org/
+  submission_deadline: '2027-04-05'
+  conference_date: '2027-11-02'
+  location: Barceló Maya Riviera, Mexico
+  website: https://2027.emnlp.org/
   rank: A*
   active: true
 - name: COLT

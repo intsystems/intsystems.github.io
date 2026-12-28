@@ -1,0 +1,15 @@
+student_name: Kseniia Petrushina
+level: master
+year: 2
+title: Detection of Hallucinations in Multimodal Models Based on Internal Representations
+supervisors:
+- label: Alexander Panchenko
+  url: https://msc.skoltech.ru/alexanderpanchenko
+links:
+- label: Paper
+  url: https://github.com/intsystems/Petrushina_2024_NIR/blob/master/paper/NIR2024Petrushina.pdf
+- label: Slides
+  url: https://github.com/intsystems/Petrushina_2024_NIR/blob/master/slides/NIR2024Slides.pdf
+- label: Code
+  url: https://github.com/intsystems/Petrushina_2024_NIR/tree/master/code
+order: 9

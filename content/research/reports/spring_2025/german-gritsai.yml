@@ -1,0 +1,15 @@
+student_name: German Gritsai
+level: master
+year: 2
+title: Verification of artificially generated text fragments
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Gritsai-MS-Thesis/tree/master/paper
+- label: Slides
+  url: https://github.com/intsystems/Gritsai-MS-Thesis/blob/master/slides/mipt_nir.pdf
+- label: Code
+  url: https://github.com/intsystems/Gritsai-MS-Thesis/tree/master/src
+order: 8

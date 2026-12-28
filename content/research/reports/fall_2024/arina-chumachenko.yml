@@ -1,0 +1,15 @@
+student_name: Arina Chumachenko
+level: master
+year: 2
+title: Controlled Image Editing Mechanisms Based on Diffusion Models
+supervisors:
+- label: Oseledets I.V.
+  url: https://scholar.google.com/citations?user=5kMqBQEAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/arina-chumachenko/Chumachenko_NIR2024/tree/master/paper
+- label: Slides
+  url: https://github.com/arina-chumachenko/Chumachenko_NIR2024/tree/master/slides
+- label: Code
+  url: https://github.com/arina-chumachenko/Chumachenko_NIR2024/tree/master/code
+order: 7

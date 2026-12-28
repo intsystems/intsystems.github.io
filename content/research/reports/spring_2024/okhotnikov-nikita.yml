@@ -1,0 +1,15 @@
+student_name: Okhotnikov Nikita
+level: bachelor
+year: 4
+title: Interconnected latent representations for outfit generation task
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+links:
+- label: Paper
+  url: https://github.com/Wayfarer123/BS_Thesis/blob/main/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Okhotnikov-BS-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/Wayfarer123/BS_Thesis/blob/main/slides/slides.pdf
+order: 36

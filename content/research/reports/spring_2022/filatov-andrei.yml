@@ -1,0 +1,13 @@
+student_name: Filatov Andrei
+level: master
+year: 1
+title: Novel view synthesis
+supervisors:
+- label: Lempitsky Victor
+links:
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Filatov-MS-Thesis/blob/master/FilatovAndreiS10.pdf
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Filatov-MS-Thesis
+  before: " "
+order: 22

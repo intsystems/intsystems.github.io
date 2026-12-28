@@ -1,0 +1,16 @@
+student_name: Nikita Okhotnikov
+level: master
+title: Анализ выразительности и обобщающей способности LoRA
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+project:
+  label: Code
+  url: https://github.com/intsystems/lora_stable_rank/tree/main/code
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/lora_stable_rank/blob/main/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/lora_stable_rank/blob/main/slides/slides_ru.pdf
+order: 9

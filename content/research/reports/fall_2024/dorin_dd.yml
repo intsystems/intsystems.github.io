@@ -1,0 +1,21 @@
+student: dorin_dd
+level: master
+year: 1
+title: Декодирование визуальных стимулов из мультимодальных сигналов мозга
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Publication
+  url: https://link.springer.com/article/10.1007/s13755-024-00315-5
+- label: Paper1
+  url: https://drive.google.com/file/d/1XD056tNYgLA3KNU5s8w6mxgR2W5tXUE-/view?usp=drive_link
+- label: Paper2
+  url: https://drive.google.com/file/d/1Vqa48auYId8cRfX20Y4T-Irv3kLDMF3V/view?usp=sharing
+- label: Code1
+  url: https://github.com/intsystems/CreationOfIntelligentSystems_Simultaneous_fMRI-EEG
+- label: code2
+  url: https://github.com/DorinDaniil/Spatial-and-Temporal-Characteristics
+- label: Slides
+  url: https://ru.overleaf.com/read/bcxqhzhdndzv#83b8ae
+order: 14

@@ -1,0 +1,16 @@
+student_name: Kasiuk Vadim
+student_url: https://github.com/KasiukVadim
+level: master
+year: 1
+title: Pre-normalization in transformer-looped architecture
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/KasiukVadim/pre-normalization-transformer-loop/tree/main/paper
+- label: Code
+  url: https://github.com/KasiukVadim/pre-normalization-transformer-loop/blob/main/code/experiment.ipynb
+- label: Slides
+  url: https://github.com/KasiukVadim/pre-normalization-transformer-loop/blob/main/slides/slides_Kasiuk_spring_2026_pre-norm.pdf
+order: 24

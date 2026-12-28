@@ -1,0 +1,13 @@
+student: ksenofontov_gs
+level: master
+year: 1
+title: Creating a personalized avatar of a person for a virtual fitting of clothes
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+- label: ", Yanina A.O."
+  before: ''
+links:
+- label: Slides
+  url: https://github.com/gregkseno/master-thesis/blob/master/slides/1st/1st%20term.pdf
+order: 19

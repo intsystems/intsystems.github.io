@@ -1,0 +1,16 @@
+student: baronov_m
+student_url: https://github.com/baronovM
+level: bachelor
+year: 4
+title: Порождение интерпретируемых суперпозиций в задачах математического моделирования
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Slides
+  url: https://github.com/intsystems/Baronov-BS-Thesis/blob/main/slides/slides.pdf
+- label: Paper
+  url: https://github.com/intsystems/Baronov-BS-Thesis/blob/main/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Baronov-BS-Thesis/tree/main/code
+order: 18

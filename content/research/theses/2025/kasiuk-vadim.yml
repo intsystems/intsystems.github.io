@@ -1,0 +1,16 @@
+student_name: Kasiuk Vadim
+level: bachelor
+title: Application of the compression operator in federative learning
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+project:
+  label: Project
+  url: https://github.com/intsystems/Kasiuk-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kasiuk-BS-Thesis/blob/main/docs/Kasiuk2024CompressionForDistributedOptimization.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kasiuk-BS-Thesis/blob/main/slides/Kasiuk2024CompressionForDistributedOptimization_slides_pdf__Copy_%20(1).pdf
+order: 20

@@ -1,0 +1,16 @@
+student: ikonnikov_mi
+student_url: https://github.com/makemebright
+level: master
+year: 1
+title: Can Epiplexity Guide Synthetic Data Selection for Time Series Forecasting
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/episynth/blob/main/publications/cpal2027/main.pdf
+- label: Code
+  url: https://github.com/intsystems/episynth/tree/main
+- label: Slides
+  url: https://github.com/intsystems/episynth/blob/main/publications/article/Epiplexity_theory.pdf
+order: 35

@@ -1,0 +1,16 @@
+student_name: Meshkov Vladislav
+level: bachelor
+title: 'ConvNets Landscape Convergence: Hessian-Based Analysis of Matricized Networks'
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+project:
+  label: Project
+  url: https://github.com/intsystems/Hessian-Based-Analysis-of-Matricized-Networks/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Hessian-Based-Analysis-of-Matricized-Networks/blob/master/diploma/main_diploma.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Hessian-Based-Analysis-of-Matricized-Networks/blob/master/diploma/slides_diploma.pdf
+order: 21

@@ -1,0 +1,16 @@
+student_name: Maria Kovaleva
+level: master
+title: Addition of external information for enhancement of local embeddings for event sequences data models
+supervisors:
+- label: Zaytsev A. A.
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+project:
+  label: Project
+  url: https://github.com/MarKovka20/transactions_gen_models/tree/main
+paper:
+  label: Thesis
+  url: https://github.com/MarKovka20/transactions_gen_models/blob/main/thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/MarKovka20/transactions_gen_models/blob/main/Kovaleva_Maria_thesis_presentation_en.pdf
+order: 1

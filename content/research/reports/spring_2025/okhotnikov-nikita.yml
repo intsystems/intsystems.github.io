@@ -1,0 +1,15 @@
+student_name: Okhotnikov Nikita
+level: master
+year: 1
+title: Low rank attention denoising
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/LowRankAttentionDenoising/blob/main/paper/main.pdf
+- label: Slides
+  url: https://github.com/intsystems/LowRankAttentionDenoising/tree/main/slides
+- label: Code
+  url: https://github.com/intsystems/LowRankAttentionDenoising/tree/main/code/adapter
+order: 19

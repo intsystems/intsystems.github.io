@@ -1,0 +1,18 @@
+student_name: Boeva Galina
+level: master
+year: 1
+title: Label Attention Network for Temporal Sets prediction
+supervisors:
+- label: Zaytsev A. A.
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Full Paper
+  url: https://github.com/Gaechka777/NIR_2024/blob/main/full_paper.pdf
+- label: Paper
+  url: https://github.com/Gaechka777/NIR_2024/blob/main/paper/Boeva2024LabelRelation.pdf
+  before: " "
+- label: Slides
+  url: https://github.com/Gaechka777/NIR_2024/blob/main/slides/Final_presentation_.pdf
+- label: Code
+  url: https://github.com/Gaechka777/NIR_2024/tree/main
+order: 15

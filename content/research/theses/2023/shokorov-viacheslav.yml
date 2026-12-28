@@ -1,0 +1,16 @@
+student_name: Shokorov Viacheslav
+level: master
+title: Deep ensemble boosting
+supervisors:
+- label: Vetrov D.P.
+  url: https://scholar.google.ca/citations?user=7HU0UoUAAAAJ
+project:
+  label: Project
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting
+paper:
+  label: Thesis
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting/blob/main/reports/Shokorov2023MasterThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting/blob/main/reports/Shokorov2023MasterSlides.pdf
+order: 6

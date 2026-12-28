@@ -1,0 +1,15 @@
+student: vladimirov_ea
+level: bachelor
+year: 4
+title: Ways to account for data noise in a Neural ODE model
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/raw/master/paper/VladimirovNODEandNoise.pdf
+- label: Code
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/blob/master/code/main.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/raw/master/slides/VladimirovNODEandNoiseSlides.pdf
+order: 21

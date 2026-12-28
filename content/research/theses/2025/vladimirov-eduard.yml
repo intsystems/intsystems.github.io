@@ -1,0 +1,16 @@
+student_name: Vladimirov Eduard
+level: master
+title: Причинно-ориентированное снижение размерности для анализа данных нейроинтерфейсов
+supervisors:
+- label: Strijov V.V
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/paper/Vladimirov2024GenerativeCIPaper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/slides/Vladimirov2024GenerativeCISlides.pdf
+order: 3

@@ -1,0 +1,15 @@
+student_name: Maria Kovaleva
+level: master
+year: 1
+title: Research of efficient transformers
+supervisors:
+- label: Alexey Zaytsev
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Paper
+  url: https://github.com/MarKovka20/Models-of-sequential-data-project/blob/main/literature_review.pdf
+- label: Code
+  url: https://github.com/MarKovka20/Models-of-sequential-data-project
+- label: Slides
+  url: https://github.com/MarKovka20/Models-of-sequential-data-project/blob/main/slides.pdf
+order: 16

@@ -1,0 +1,17 @@
+student_name: Ilgam Latypov
+student_url: https://github.com/xxamxam
+level: master
+title: UCB-type Algorithm for Budget-Constrained Expert Learning
+supervisors:
+- label: Yuriy Dorn, PhD
+  url: https://scholar.google.com/citations?user=ByIc-l8AAAAJ
+project:
+  label: Code
+  url: https://github.com/intsystems/Latypov-MS-Thesis/tree/main
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Latypov-MS-Thesis/blob/main/paper/paper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Latypov-MS-Thesis/blob/main/slides/slides_Latypov.pdf
+order: 10

@@ -1,0 +1,16 @@
+student: kornilov_nm
+level: master
+year: 1
+title: Intermediate Gradients Methods with Relative Inexactness
+supervisors:
+- label: Alexandr Gasnikov
+links:
+- label: Slides
+  url: https://github.com/intsystems/Kornilov_2023_NIR/blob/master/slides/InterRel_pres_rus.pdf
+- label: Code
+  url: https://github.com/intsystems/Kornilov_2023_NIR/blob/master/code/Numerical_exp_ISTM.ipynb
+  before: " "
+- label: Paper
+  url: https://github.com/intsystems/Kornilov_2023_NIR/blob/master/paper/2023_JOTA_Intermediate_Methods_with_Relative_Inexactness.pdf
+  before: " "
+order: 22

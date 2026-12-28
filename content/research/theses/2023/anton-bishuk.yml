@@ -1,0 +1,16 @@
+student_name: Anton Bishuk
+level: master
+title: Controlled Graph Generation
+supervisors:
+- label: Zukhba A.V.
+  url: https://mipt.ru/education/post-graduate/archive_main/fupm_d212.156.05/Candidates/Zukhba_Anastasiya_Viktorovna#.YboMr31Bw-Q
+project:
+  label: Project
+  url: https://github.com/intsystems/Bishuk-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Bishuk-MS-Thesis/blob/main/paper/Bishuk-MS-thesis-defense.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Bishuk-MS-Thesis/blob/main/slides/Bishuk-MS-slides-defense.pdf
+order: 3

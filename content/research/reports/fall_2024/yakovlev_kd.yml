@@ -1,0 +1,13 @@
+student: yakovlev_kd
+level: phd
+year: 1
+title: Tensor Methods in Federated Learning
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.com/citations?user=AmeE8qkAAAAJ&hl=ru&oi=ao
+links:
+- label: Publication 1
+  url: https://openreview.net/pdf?id=uvFDaeFR9X
+- label: Publication 2
+  url: https://aclanthology.org/2024.findings-emnlp.345/
+order: 2

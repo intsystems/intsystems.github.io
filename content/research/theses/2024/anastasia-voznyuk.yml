@@ -1,0 +1,16 @@
+student_name: Anastasia Voznyuk
+level: bachelor
+title: Detection of machine-generated fragments based on text style change analysis
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+project:
+  label: Project
+  url: https://github.com/intsystems/Voznyuk-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Voznyuk-BS-Thesis/blob/master/paper/thesis/Voznyuk_BS_Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Voznyuk-BS-Thesis/blob/master/slides/ThesisDefenseSlides.pdf
+order: 12

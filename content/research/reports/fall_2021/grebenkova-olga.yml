@@ -1,0 +1,15 @@
+student_name: Grebenkova Olga
+level: master
+year: 1
+title: Automated detection of focal cortical dysplasia
+supervisors:
+- label: Burnaev E
+  url: https://faculty.skoltech.ru/people/evgenyburnaev
+links:
+- label: Paper
+  url: http://www.mathnet.ru/links/bf98d4af33339019591a1b13329cae49/ia710.pdf
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/VarHyperNet
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Grebenkova-BS-Thesis/blob/main/Grebenkova2020OptimizationSlides.pdf
+order: 20

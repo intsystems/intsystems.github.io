@@ -1,0 +1,15 @@
+student: dementev_sa
+level: bachelor
+year: 4
+title: Mathematical model of hidden feedback loop
+supervisors:
+- label: Anton Khritankov, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=OtxWKpMAAAAJ
+links:
+- label: Paper
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/tree/main/paper
+- label: Code
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/tree/main/code
+- label: Slides
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/tree/main/slides
+order: 31

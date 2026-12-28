@@ -1,0 +1,17 @@
+student: chernousov_dv
+student_url: https://github.com/Chernousovdv
+level: bachelor
+title: Геометрический подход к оценке сложности данных на основе генеративных диффузионных моделей
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+project:
+  label: Project
+  url: https://github.com/intsystems/Chernousov-BSc-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Chernousov-BSc-Thesis/blob/main/paper/report.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Chernousov-BSc-Thesis/blob/main/slides/defense.pdf
+order: 21

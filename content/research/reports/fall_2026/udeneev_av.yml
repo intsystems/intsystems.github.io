@@ -1,0 +1,16 @@
+student: udeneev_av
+student_url: https://github.com/Demoren1
+level: master
+year: 1
+title: Learning Transferable Neural Network Structure
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/Demoren1/InductionBiasResearch/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/Demoren1/InductionBiasResearch/tree/master/experiments
+- label: Slides
+  url: https://github.com/Demoren1/InductionBiasResearch/blob/master/slides/slides.pdf
+order: 33

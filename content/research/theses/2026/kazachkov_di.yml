@@ -1,0 +1,17 @@
+student: kazachkov_di
+student_url: https://github.com/wolkendolf
+level: bachelor
+title: Recovering Pairwise Correspondences from Grouped Unpaired Data
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://akorotin.netlify.app/
+project:
+  label: Project
+  url: https://github.com/intsystems/Kazachkov-BSc-Diploma
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kazachkov-BSc-Diploma/blob/main/docs/report/BSc_diploma.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kazachkov-BSc-Diploma/blob/main/docs/presentation/Kazachkov_BSc_diploma_presentation.pdf
+order: 16

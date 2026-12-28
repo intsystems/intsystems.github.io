@@ -1,0 +1,13 @@
+student: dorin_dd
+level: phd
+year: 1
+title: Пространственно-временные методы декодирования сигналов высокой размерности в условиях ограниченного объема выборки
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/DorinDaniil/PhD-Thesis/blob/main/pdf/dissertation.pdf
+- label: Slides
+  url: https://github.com/DorinDaniil/PhD-Thesis/blob/main/slides/main.pdf
+order: 1

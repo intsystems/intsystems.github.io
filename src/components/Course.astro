@@ -1,0 +1,29 @@
+---
+import {team,translations} from "../lib/site";
+import Card from "./Card.astro";
+import Materials from "./Materials.astro";
+const {course,title,lang,sections,data} = Astro.props;
+const t = translations[lang];
+const id = course.id;
+const teachers = team(id);
+const parts = sections.map(entry => {
+  const html = entry?.rendered?.html;
+  const marker = 'href="#grades-sheet"';
+  if (!html?.includes(marker)) return html;
+  if (!URL.canParse(data?.grades) || !/^https?:/.test(data.grades)) {
+    throw Error("_data/courses/"+id+".yml: provide a grades URL for "+entry.filePath);
+  }
+  const link = new URL(data.grades).href.replaceAll("&", "&amp;");
+  return html.replaceAll(marker, () => 'href="'+link+'"');
+});
+---
+<div class="no_toc_section"><h1 id={title} class="title page-title page-heading">{title}</h1></div>
+{course.data.site && <>
+  <a href={course.data.site} class="course-website-link" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i> {t.course.website}</a>
+  <br/>
+</>}
+{teachers.length > 0 && <div class="list people">{teachers.map(id => <Card {id} {lang}/>)}</div>}
+{parts.map((html,i) => <>
+  {html && <Fragment set:html={html}/>}
+  {data && i < 2 && <Materials {id} {lang} {data} homeworks={i===1}/>}
+</>)}

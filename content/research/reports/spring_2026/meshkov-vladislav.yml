@@ -1,0 +1,15 @@
+student_name: Meshkov Vladislav
+level: master
+year: 1
+title: 'Model Compression via Internal Regularization: A Comparative Study of Sparsity-Inducing Algorithms for Layer Pruning'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/VseMeshkov/GreedyModelReduction/blob/main/greedy_reduction_paper_temp.pdf
+- label: Code
+  url: https://github.com/historyproblem/sample_complexity_of_feature_selection_in_deep_tabular_models/tree/develop
+- label: Slides
+  url: https://github.com/VseMeshkov/GreedyModelReduction/blob/main/greedy_reduction_pres.pdf
+order: 28

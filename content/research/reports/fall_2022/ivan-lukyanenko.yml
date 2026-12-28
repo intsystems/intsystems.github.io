@@ -1,0 +1,13 @@
+student_name: Ivan Lukyanenko
+level: bachelor
+year: 4
+title: Joint NER and RE in manipulation news
+supervisors:
+- label: Vorontsov K.V.
+links:
+- label: Code
+  url: https://github.com/AlexeyVatolin/manipulation
+- label: Slides
+  url: https://ru.overleaf.com/read/tzjhtywnzvvr
+  before: " "
+order: 23

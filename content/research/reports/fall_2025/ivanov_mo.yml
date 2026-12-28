@@ -1,0 +1,15 @@
+student: ivanov_mo
+level: bachelor
+year: 4
+title: Surrogate-based neural network structural pruning
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+links:
+- label: Paper
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/blob/master/notebooks/depgraph-experiments.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/blob/master/slides/slides.pdf
+order: 35

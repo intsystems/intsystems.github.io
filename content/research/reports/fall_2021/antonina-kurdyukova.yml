@@ -1,0 +1,15 @@
+student_name: Antonina Kurdyukova
+level: bachelor
+year: 4
+title: Phase detection of human motions with signals of wearable devices
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/raw/master/docs/Kurdyukova2021Phase%20(44).pdf
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Kurdyukova-BS-Thesis/raw/master/slides/Kurdyukova2021Phase%20(46).pdf
+order: 26

@@ -1,0 +1,17 @@
+student_name: Natalia Varenik
+level: master
+year: 2
+title: Building a connectivity map of functional groups in the problem of decoding brain signals
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Natalia-Varenik/MasterThesis/blob/main/doc/Graphs_for_BCI-5.pdf
+- label: Slides
+  url: https://github.com/Natalia-Varenik/MasterThesis/blob/main/slides/master_thesis_presentation.pdf
+  before: " "
+- label: Code
+  url: https://github.com/Natalia-Varenik/MasterThesis/tree/main/code
+  before: " "
+order: 14

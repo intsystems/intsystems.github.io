@@ -1,0 +1,12 @@
+student_name: Molozhavenko Alexander
+level: bachelor
+year: 4
+title: Solution of a block multidimensional eigenvalues search problem
+supervisors:
+- label: Gasnikov A.V.
+links:
+- label: Slides
+  url: https://www.overleaf.com/read/gxtnzbdhzhcj
+- label: Code
+  url: https://github.com/SuperCrabLover/BachelorDiploma
+order: 26

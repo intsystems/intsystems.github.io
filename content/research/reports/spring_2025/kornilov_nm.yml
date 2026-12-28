@@ -1,0 +1,16 @@
+student: kornilov_nm
+level: master
+year: 2
+title: 'Optimal Flow Matching: Learning Straight Trajectories in Just One Step'
+supervisors:
+- label: Gasnikov A.V.
+links:
+- label: Publication
+  url: https://proceedings.neurips.cc/paper_files/paper/2024/file/bc8f76d9caadd48f77025b1c889d2e2d-Paper-Conference.pdf
+- label: Slides
+  url: https://github.com/intsystems/Kornilov_2024_NIR/blob/master/slides/Kornilov%20slides%20Research.pdf
+- label: Paper
+  url: https://github.com/intsystems/Kornilov_2024_NIR/blob/master/paper/Kornilov_Nikita_Thesis.pdf
+- label: Code
+  url: https://github.com/intsystems/Kornilov_2024_NIR/tree/master
+order: 3

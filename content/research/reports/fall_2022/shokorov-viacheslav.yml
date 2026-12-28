@@ -1,0 +1,12 @@
+student_name: Shokorov Viacheslav
+level: master
+year: 2
+title: Deep ensembles bootstrapping
+supervisors:
+- label: Vetrov D.P.
+links:
+- label: Notes
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting/issues/5
+- label: Code
+  url: https://github.com/vshokorov/margin_based_ensembles_boosting
+order: 13

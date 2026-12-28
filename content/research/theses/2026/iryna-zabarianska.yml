@@ -1,0 +1,17 @@
+student_name: Iryna Zabarianska
+student_url: https://www.researchgate.net/profile/Iryna-Zabarianska
+level: master
+title: Оценка взаимной информации на основе дискретных диффузионных мостов
+supervisors:
+- label: Alexander Korotin, PhD
+  url: https://akorotin.netlify.app/
+project:
+  label: Project
+  url: https://github.com/intsystems/DBMI-/blob/main/notebooks/info-model-universal.ipynb
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/DBMI-/blob/main/thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/DBMI-/blob/main/sl.pdf
+order: 1

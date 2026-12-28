@@ -1,0 +1,14 @@
+student: tikhonov_dm
+level: master
+year: 2
+title: Quasiperiodic time signals classification with spherical harmonics
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Denis-Tihonov/MsThesis/blob/main/Paper/Tikhonov2022Classification_rus.pdf
+- label: Slides
+  url: https://github.com/Denis-Tihonov/MsThesis/blob/main/Slides/Tikhonov2022ClassificationPresentation.pdf
+  before: ", Code, "
+order: 12

@@ -1,0 +1,16 @@
+student_name: Olga Grebenkova
+level: master
+title: Automatic detection of focal cortical dysplasia for sparse data representation
+supervisors:
+- label: Burnaev E.V.
+  url: https://scholar.google.ru/citations?user=pCRdcOwAAAAJ
+project:
+  label: Project
+  url: https://github.com/intsystems/Grebenkova-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Grebenkova-MS-Thesis/blob/main/MSc_Thesis_PreDefence_Grebenkova.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Grebenkova-MS-Thesis/blob/main/Slides_predef.pdf
+order: 2

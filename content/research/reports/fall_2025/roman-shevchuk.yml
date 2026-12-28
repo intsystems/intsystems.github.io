@@ -1,0 +1,18 @@
+student_name: Roman Shevchuk
+student_url: https://github.com/RomanS123
+level: bachelor
+year: 4
+title: Analysis of the Relationship Between Electroencephalography (EEG) and Functional Magnetic Resonance Imaging (fMRI) Signals
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=en
+links:
+- label: GitHub
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/tree/main
+- label: Paper
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/blob/main/paper/article_ru.pdf
+- label: Code
+  url: https://github.com/intsystems/Shevchuk-BS-Thesis/tree/main
+- label: ", Slides"
+  before: ''
+order: 45

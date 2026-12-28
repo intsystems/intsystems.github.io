@@ -1,0 +1,14 @@
+student_name: Babkin Petr
+level: bachelor
+year: 4
+title: Differential neural ensemble search with diversity control
+supervisors:
+- label: Bakhteev O.Y.
+links:
+- label: Paper
+  url: https://github.com/intsystems/2023-Project-120/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/2023-Project-120/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/2023-Project-120/blob/master/slides/slides_for_m1p.pdf
+order: 36

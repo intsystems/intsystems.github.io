@@ -1,0 +1,15 @@
+student_name: Kornilov Nikita
+level: bachelor
+title: Gradient Free Methods for Non-Smooth Convex Stochastic Optimization with Heavy Tails on Convex Compact
+supervisors:
+- label: Gasnikov A.V.
+project:
+  label: Project
+  url: https://github.com/intsystems/Kornilov-BS-Thesis
+paper:
+  label: Paper
+  url: https://github.com/intsystems/Kornilov-BS-Thesis/blob/main/paper/Kornilov_Diploma_full.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kornilov-BS-Thesis/blob/main/slides/InfZero_Grad_Pres_RUS.pdf
+order: 14

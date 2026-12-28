@@ -1,0 +1,14 @@
+student_name: Anastasiia Linich
+level: bachelor
+year: 4
+title: Топологический анализ математических доказательств, генерируемых большими языковыми моделями на формальном языке Lean4
+supervisors:
+- label: Barannikov S.A.
+links:
+- label: Code
+  url: https://github.com/khilling/diploma/tree/main
+- label: Paper
+  url: https://github.com/khilling/diploma/blob/main/srw_text.pdf
+- label: Slides
+  url: https://github.com/khilling/diploma/blob/main/srw_presentation.pdf
+order: 32

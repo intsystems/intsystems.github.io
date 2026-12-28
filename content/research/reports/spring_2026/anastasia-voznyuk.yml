@@ -1,0 +1,16 @@
+student_name: Anastasia Voznyuk
+student_url: https://github.com/natriistorm
+level: master
+year: 2
+title: Automated Text Quality Analysis based on Graph Representations
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/TextQualityAnalyser/tree/main/paper
+- label: Code
+  url: https://github.com/intsystems/TextQualityAnalyser/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/TextQualityAnalyser/tree/main/slides
+order: 18

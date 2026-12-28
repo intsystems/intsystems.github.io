@@ -1,0 +1,16 @@
+student_name: Yakovlev Konstantin
+level: master
+title: Generalized Greedy Gradient-Based Hyperparameter Optimization
+supervisors:
+- label: Bakhteev O.Y.
+  url: https://scholar.google.ru/citations?user=7eWNuFkAAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt
+paper:
+  label: Paper
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt/blob/main/paper/MsThesisYakovlev.pdf
+slides:
+  label: Slides
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt/blob/main/slides/main.pdf
+order: 7

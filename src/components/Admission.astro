@@ -1,0 +1,22 @@
+---
+import {semesters,text,today,translations} from "../lib/site";
+import Layout from "./Layout.astro";
+import DateList from "./DateList.astro";
+const {lang} = Astro.props;
+const t = translations[lang];
+const page = text("pages/admission",lang)!;
+const [before,after] = page.rendered!.html.split("<!-- admission dates -->");
+if (!after) throw Error(page.filePath+": mark the dates with <!-- admission dates -->");
+const edits = [[t.titles.admission,page.filePath]];
+const items = semesters.flatMap(s => {
+  const dates = s.data.key_dates.filter(d => d.tag === "admission" && d.date >= today);
+  const [season,year] = s.id.split("_");
+  if (dates.length) edits.push([t.schedule.admission_dates+" · "+t.schedule.seasons[season]+" "+year,s.filePath]);
+  return dates;
+}).sort((a,b) => a.date.localeCompare(b.date));
+---
+<Layout {lang} title={t.titles.admission} description={page.data.description} path="/admission/" {edits}>
+  <Fragment set:html={before}/>
+  {items.length > 0 && <><h3>{t.schedule.admission_dates}</h3><DateList {items} {lang}/></>}
+  <Fragment set:html={after}/>
+</Layout>

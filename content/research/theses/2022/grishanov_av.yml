@@ -1,0 +1,16 @@
+student: grishanov_av
+level: master
+title: Application of Reinforcement Learning for recommendation system personalization
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+project:
+  label: Project
+  url: https://github.com/Intelligent-Systems-Phystech/Grishanov-MS-Thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/Intelligent-Systems-Phystech/Grishanov-MS-Thesis/blob/master/Grishanov2022Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Grishanov-MS-Thesis/blob/master/Grishanov2022presentation.pdf
+order: 6

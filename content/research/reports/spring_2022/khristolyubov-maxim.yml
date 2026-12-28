@@ -1,0 +1,16 @@
+student_name: Khristolyubov Maxim
+level: bachelor
+year: 4
+title: Approximation of the phase trajectory of the time series
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis/blob/main/paper/Khristolyubov_Bacalavr_Thesis%20(21).pdf
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis/tree/main/code
+  before: " "
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis/tree/main/slides
+order: 31

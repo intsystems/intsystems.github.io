@@ -1,0 +1,16 @@
+student: karpeev_ga
+student_url: https://github.com/gkarpeev
+level: master
+year: 2
+title: Выбор каузального графа как обратная задача машинного обучения
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://github.com/gkarpeev/causal-graph-sampling/blob/main/paper/q1_paper_ru.pdf
+- label: Code
+  url: https://github.com/gkarpeev/causal-graph-sampling
+- label: Slides
+  url: https://github.com/gkarpeev/causal-graph-sampling/blob/main/slides/q1_presentation.pdf
+order: 25

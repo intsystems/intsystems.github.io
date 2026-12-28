@@ -1,0 +1,16 @@
+student_name: Nikita Okhotnikov
+student_url: https://github.com/Wayfarer123
+level: master
+year: 2
+title: More realistic expressivity bounds for low-rank adaptation
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/lora_stable_rank/blob/main/paper/draft.pdf
+- label: Code
+  url: https://github.com/intsystems/lora_stable_rank/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/lora_stable_rank/tree/main/slides
+order: 17

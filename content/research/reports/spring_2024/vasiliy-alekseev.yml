@@ -1,0 +1,21 @@
+student_name: Vasiliy Alekseev
+student_url: http://www.machinelearning.ru/wiki/index.php?title=User:Alvant
+level: phd
+year: 4
+title: Incompleteness and Instability of Topic Models
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper1
+  url: https://www.dialog-21.ru/media/4281/alekseevva.pdf
+- label: Paper2
+  url: https://aclanthology.org/2020.lrec-1.833
+- label: Paper3
+  url: https://www.sciencedirect.com/science/article/pii/S0169023X21000483
+- label: Slides1
+  url: http://www.machinelearning.ru/wiki/images/4/49/Iterative_improvement_of_an_additive_regularized_topic_model.pdf
+  before: "; "
+- label: Slides2
+  url: http://www.machinelearning.ru/wiki/images/f/f2/Determination_of_the_Number_of_Topics_Intrinsically_Is_It_Possible_.pdf
+order: 1

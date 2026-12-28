@@ -1,0 +1,15 @@
+student_name: Alkin Emil
+level: master
+year: 2
+title: Expressive Power of Recurrent Neural Networks, II
+supervisors:
+- label: Ivan Oseledets
+  url: https://faculty.skoltech.ru/people/ivanoseledets
+links:
+- label: Draft
+  url: https://github.com/AlkinEmil/MasterThesisPublic/blob/main/tensors_strong_hyp_sketch.pdf
+- label: Slides
+  url: https://github.com/AlkinEmil/MasterThesisPublic/blob/main/Slides(S12).pdf
+- label: Code
+  url: https://github.com/AlkinEmil/MasterThesisPublic
+order: 14

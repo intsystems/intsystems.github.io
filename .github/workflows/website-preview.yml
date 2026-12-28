@@ -1,0 +1,59 @@
+name: Check website preview
+
+on:
+  pull_request:
+    branches: [main, refactor/website]
+  push:
+    branches: [refactor/website]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+      SITE_TARGET: ${{ github.base_ref == 'main' && 'production' || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch linked course materials
+        run: |
+          python -m pip install pyyaml nbconvert
+          python scripts/fetch_course_files.py
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build the standalone Astro preview
+        run: npm run build
+      - name: Build Jekyll for regression checks
+        run: bundle exec jekyll build
+      - name: Check the registry, local links and edit destinations
+        run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Test source edits and templates offline
+        run: npm run test:flow
+      - name: Save the pull request preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: website-preview
+          path: dist/
+          retention-days: 7

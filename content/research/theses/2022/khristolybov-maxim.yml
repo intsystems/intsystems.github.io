@@ -1,0 +1,16 @@
+student_name: Khristolybov Maxim
+level: bachelor
+title: Model parameter space for phase trajectory approximation
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis/blob/main/paper/Khristolyubov_Bacalavr_Thesis%20(24).pdf
+slides:
+  label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Khristolyubov-BS-Thesis/blob/main/slides/BS_slides_.pdf
+order: 14

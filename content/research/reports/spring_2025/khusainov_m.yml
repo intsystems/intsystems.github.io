@@ -1,0 +1,14 @@
+student: khusainov_m
+level: master
+year: 2
+title: Understanding the Plasticity of Neural Networks Employed in GFlowNets
+supervisors:
+- label: Samsonov S.V.
+links:
+- label: Paper
+  url: https://github.com/intsystems/Khusainov-MS-Thesis/blob/master/paper/main.pdf
+- label: Slides
+  url: https://github.com/intsystems/Khusainov-MS-Thesis/blob/master/slides/slides.pdf
+- label: Code
+  url: https://github.com/intsystems/Khusainov-MS-Thesis/tree/master/code
+order: 10

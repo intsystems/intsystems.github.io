@@ -1,0 +1,16 @@
+student_name: Zadvornov Egor
+level: bachelor
+title: Forecasting highly volatile time series of social trends and public interests
+supervisors:
+- label: Malkov A.S.
+  url: https://scholar.google.ca/citations?user=oDdwPF8AAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/intsystems/Zadvornov_Egor_paper/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Zadvornov_Egor_paper/blob/master/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Zadvornov_Egor_paper/blob/master/slides/Zadvornov_Slides_for_paper_2025.pdf
+order: 10

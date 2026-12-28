@@ -1,0 +1,17 @@
+student: dementev_sa
+student_url: https://github.com/sdem3
+level: bachelor
+title: Алгоритм распознования скрытых петель обратной связи в рекомендательных системах
+supervisors:
+- label: Anton Khritankov, PhD
+  url: https://scholar.google.com/citations?user=OtxWKpMAAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/tree/main
+paper:
+  label: Thesis
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/blob/main/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/sdem3/Hidden-Feedback-Loops-At-RecSys/blob/main/slides/main.pdf
+order: 25

@@ -1,0 +1,16 @@
+student_name: Maria Nikitina
+level: bachelor
+title: Analysis of distribution bias in contrastive learning
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+project:
+  label: Project
+  url: https://github.com/intsystems/Nikitina-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Nikitina-BS-Thesis/blob/master/paper/NikitinaPaper.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Nikitina-BS-Thesis/blob/master/slides/NikitinaSlides.pdf
+order: 11

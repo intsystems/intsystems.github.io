@@ -1,0 +1,16 @@
+student: ivanov_mo
+level: bachelor
+title: Few-shot structural neural network pruning using computational graph information
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://bahleg.site/publications
+project:
+  label: Project
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/blob/master/thesis/thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Zero-shot-structural-pruning/blob/master/slides/slides.pdf
+order: 18

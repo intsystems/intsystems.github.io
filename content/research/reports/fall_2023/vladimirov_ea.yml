@@ -1,0 +1,17 @@
+student: vladimirov_ea
+level: master
+year: 1
+title: Adversarial attacks on neural networks for time series
+supervisors:
+- label: Zaytsev A.A
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov_2023_NIR/blob/master/slides/eavladimirov_2023_nir.pdf
+- label: Code
+  url: https://github.com/intsystems/Vladimirov_2023_NIR/tree/master/code
+  before: " "
+- label: Draft
+  url: https://github.com/intsystems/Vladimirov_2023_NIR/blob/master/paper/Vladimirov_2023_paper.pdf
+  before: " "
+order: 25

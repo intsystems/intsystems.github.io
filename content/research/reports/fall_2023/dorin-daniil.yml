@@ -1,0 +1,15 @@
+student_name: Dorin Daniil
+level: bachelor
+year: 4
+title: Spatial-temporal characteristics in the time series decoding
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/Daniilmipt007/project_VKR/blob/master/paper/main.pdf
+- label: Code
+  url: https://github.com/Daniilmipt007/project_VKR/blob/master/code
+- label: Slides
+  url: https://github.com/Daniilmipt007/project_VKR/blob/master/slides/pres_NIR.pdf
+order: 41

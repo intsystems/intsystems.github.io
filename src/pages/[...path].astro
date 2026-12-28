@@ -1,0 +1,126 @@
+---
+import { getCollection, render } from "astro:content";
+import Redirect from "../components/Redirect.astro";
+import Material from "../components/Material.astro";
+import Blog from "../components/Blog.astro";
+import Post from "../components/Post.astro";
+import {posts} from "../lib/blog";
+import Home from "../components/Home.astro";
+import Admission from "../components/Admission.astro";
+import Research from "../components/Research.astro";
+import Layout from "../components/Layout.astro";
+import Profile from "../components/Profile.astro";
+import Card from "../components/Card.astro";
+import Course from "../components/Course.astro";
+import Semester from "../components/Semester.astro";
+import Students from "../components/Students.astro";
+import { languages, translations, people, courses, description, text, now, hasProfile, instructors, teams, semesters, today, materials } from "../lib/site";
+import { localized, directoryGroup } from "../lib/registry";
+
+export async function getStaticPaths() {
+  const redirects = await getCollection("redirects");
+  return languages.flatMap(lang => {
+    const route = (slug, data = {}) => ({params:{path:[lang === "ru" && "ru",slug].filter(Boolean).join("/") || undefined}, props:{lang, slug, ...data}});
+    return [
+      ...redirects.map(({data}) => route(data.permalink.slice(1,-1),{redirect:data.redirect})),
+      route(""), route("admission"), route("materials/blog"),
+      ...["scholarship","research-map","paper_guidelines","seminars","templates","conferences","nir-credit"]
+        .map(material => route("materials/"+material,{material})),
+      ...posts.map(post => route("materials/blog/"+post.id,{post})),
+      ...people.filter(p => hasProfile(p.id)).map(person => route("people/" + person.id, {person})),
+      ...courses.map(course => route("course/" + course.id, {course})),
+      route("materials/nir",{archive:"reports"}), route("materials/thesis",{archive:"theses"}),
+      route("instructors"), route("students"), route("education"), route("course"),
+    ];
+  });
+}
+const {lang, slug, person, course, archive, post, material, redirect} = Astro.props;
+const t = translations[lang];
+const bio = person && description(person,lang);
+const title = person ? localized(person.data.name,lang) : course ? localized(course.data.title,lang) : t.titles[slug === "instructors" ? "people" : slug];
+const edits = [];
+const label = (en,ru) => lang === "ru" ? ru : en;
+const actions = [];
+if (slug === "students") actions.push({template:"student.md",path:"content/people/lastname_ii.md",title:label("Add student","Добавить студента")});
+if (slug === "instructors") actions.push({template:"instructor.md",path:"content/people/lastname_ii.md",title:label("Add instructor","Добавить преподавателя")});
+if (slug === "course") actions.push({template:"course.md",path:"content/courses/course_id/index.md",title:label("Add course","Добавить курс")});
+if (person) {
+  if (bio && bio.filePath !== person.filePath) edits.push([label("Biography","Биография"),bio.filePath]);
+  edits.push([label("Profile","Карточка"),person.filePath]);
+}
+
+const sections = course ? [description(course,lang),text("courses/"+course.id,lang,"-homeworks"),text("courses/"+course.id,lang,"-more")] : [];
+const files = course && materials.get(course.id);
+if (course) {
+  const labels = [label("Description","Описание"),t.course.homework,label("Grading and prerequisites","Оценивание и требования")];
+  sections.forEach((s,i) => { if (s && s.filePath !== course.filePath) edits.push([labels[i],s.filePath]); });
+  if (files) edits.push([t.course.materials, files.filePath]);
+  edits.push([sections[0]?.filePath === course.filePath ? label("Course and description","Курс и описание") : label("Course details","Данные курса"),course.filePath]);
+  for (const o of teams(course.id)) {
+    const [season,year] = o.id.split("/")[2].split("_");
+    edits.push([t.schedule.instructors + " · " + t.schedule.seasons[season] + " " + year,o.filePath]);
+  }
+}
+const intro = slug === "education" && text("pages/education",lang);
+const Intro = intro && (await render(intro)).Content;
+const past = semesters.filter(s => s.data.end < today).reverse();
+const upcoming = semesters.filter(s => s.data.end >= today)
+  .sort((a,b) => Number(b.data.featured) - Number(a.data.featured));
+if (intro) {
+  for (const s of [...upcoming,...past]) {
+    const [season,year] = s.id.split("_");
+    edits.push([t.schedule.seasons[season]+" "+year,s.filePath]);
+  }
+  edits.push([label("Introduction","Введение"),intro.filePath]);
+}
+if (slug === "course") for (const c of courses) edits.push([localized(c.data.title,lang), c.filePath]);
+if (slug === "students" || slug === "instructors") {
+  for (const p of people) {
+    if (slug === "students" ? p.data.education : directoryGroup(p.data, now, instructors.has(p.id))) {
+      edits.push([localized(p.data.name,lang), p.filePath, Object.values(p.data.name).join(" ")]);
+    }
+  }
+}
+---
+{redirect ? <Redirect {lang} {redirect}/> :
+material ? <Material {lang} {material}/> :
+post ? <Post {lang} {post}/> : slug === "materials/blog" ? <Blog {lang}/> :
+slug === "" ? <Home {lang}/> : slug === "admission" ? <Admission {lang}/> :
+archive ? <Research {lang} {archive} path={"/"+slug+"/"}/> :
+<Layout {lang} {title} path={"/"+slug+"/"} {edits} {actions}>
+  {person && <Profile {person} {lang} {bio}/>}
+  {course && <Course {course} {title} {lang} {sections} data={files?.data}/>}
+  {slug === "course" && <>
+    <h1 class="sr-only">{title}</h1>
+    {["bachelor","master","deprecated","draft"].map(type => <>
+      <div class="list-header"><h2 id={t.site.global.course.types[type]}>{t.site.global.course.types[type]}</h2></div>
+      <div class="list-course">
+        {courses.filter(c => c.data.type === type).map(c =>
+          <a class="course-name" href={(lang === "ru" ? "/ru" : "") + "/course/" + c.id + "/"}>
+            <div class="list-item-course"><p class="list-item-course-title">{localized(c.data.title,lang)}</p></div>
+          </a>)}
+      </div>
+    </>)}
+  </>}
+  {slug === "students" && <Students {lang}/>}
+  {Intro && <>
+    <Intro/>
+    {upcoming.map(entry => <Semester {entry} {lang}/>)}
+    {past.length > 0 && <details class="data-table">
+      <summary><h3>{t.schedule.past}</h3></summary>
+      {past.map(entry => <Semester {entry} {lang}/>)}
+    </details>}
+  </>}
+  {slug === "instructors" && <>
+    <h1 class="sr-only">{title}</h1>
+    {["hotd","dos","phd","pgs","gs","other"].map(group => {
+      const members = people.filter(p => directoryGroup(p.data, now, instructors.has(p.id)) === group);
+      const anchor = t.site.global.people.roles[group] ?? t.site.nav.names.lecturers;
+      const name = group === "phd" ? "PhD" : anchor;
+      return members.length > 0 && <>
+        <div class="list-header"><h2 id={anchor}>{name}</h2></div>
+        <div class="list people">{members.map(p => <Card id={p.id} {lang}/>)}</div>
+      </>;
+    })}
+  </>}
+</Layout>}

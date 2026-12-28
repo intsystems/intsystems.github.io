@@ -1,0 +1,16 @@
+student_name: Ruslan Nasyrov
+student_url: https://github.com/2001092236
+level: master
+year: 2
+title: Analyzing large-dimensional data with a small sample size
+supervisors:
+- label: Alexei Zaikin, PhD
+  url: https://scholar.google.com/citations?user=SE0YfKkAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/intsystems/Modelling-data-with-parenclitic-and-synolitic-networks/blob/master/paper/Synolitic_Graphs_%D0%BC%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%94%D0%98%D0%9F%D0%9B%D0%9E%D0%9C%20(4).pdf
+- label: Code
+  url: https://github.com/intsystems/Modelling-data-with-parenclitic-and-synolitic-networks/blob/master/code/experiment_(fixed).ipynb
+- label: Slides
+  url: https://github.com/intsystems/Modelling-data-with-parenclitic-and-synolitic-networks/blob/master/slides/Synolitic_Geaphs_presentation%20(1).pdf
+order: 19

@@ -1,0 +1,15 @@
+student_name: Parviz Karimov
+level: master
+year: 1
+title: Representation learning for collections of data
+supervisors:
+- label: Isachenko R.V.
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+links:
+- label: Paper
+  url: https://github.com/IPPK93/Karimov_2024_NIR/blob/master/paper/paper.pdf
+- label: Slides
+  url: https://github.com/IPPK93/Karimov_2024_NIR/blob/master/slides/slides.pdf
+- label: Code
+  url: https://github.com/IPPK93/Karimov_2024_NIR/tree/master
+order: 20

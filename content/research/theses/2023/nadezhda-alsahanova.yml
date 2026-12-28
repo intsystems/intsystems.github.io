@@ -1,0 +1,16 @@
+student_name: Nadezhda Alsahanova
+level: master
+title: Selection of tensor representations for multiview forecasting
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/NadezhdaAlsahanova/MSThesis
+paper:
+  label: Thesis
+  url: https://github.com/NadezhdaAlsahanova/MSThesis/blob/main/Doc/MS_Thesis_rus.pdf
+slides:
+  label: Slides
+  url: https://github.com/NadezhdaAlsahanova/MSThesis/blob/main/Slides/Presentation_rus.pdf
+order: 4

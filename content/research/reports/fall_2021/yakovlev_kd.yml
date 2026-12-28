@@ -1,0 +1,12 @@
+student: yakovlev_kd
+level: bachelor
+year: 4
+title: Selection of concordant architectures with complexity control
+supervisors:
+- label: Bakhteev O.Y.
+links:
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/DARTS-CC
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/Yakovlev-BS-Thesis/raw/master/slides/main.pdf
+order: 30

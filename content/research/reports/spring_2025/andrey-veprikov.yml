@@ -1,0 +1,15 @@
+student_name: Andrey Veprikov
+level: master
+year: 1
+title: 'Оптимальное управление в системах машинного обучения с обратной связью: предотвращение деградации и оттока пользователей'
+supervisors:
+- label: Khritankov A.S.
+  url: https://scholar.google.com/citations?user=OtxWKpMAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/blob/main/paper/%D0%A2%D0%B5%D0%B7%D0%B8%D1%81%D1%8B%20%D0%92%D0%B5%D0%BF%D1%80%D0%B8%D0%BA%D0%BE%D0%B2.pdf
+- label: Code
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/tree/main/dynamic-systems-model
+- label: Slides
+  url: https://github.com/intsystems/Veprikov-MS-Thesis/blob/main/slides/67_%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D1%8F_%D0%9C%D0%A4%D0%A2%D0%98.pdf
+order: 18

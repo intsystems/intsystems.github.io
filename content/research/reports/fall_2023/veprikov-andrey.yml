@@ -1,0 +1,15 @@
+student_name: Veprikov Andrey
+level: bachelor
+year: 4
+title: A mathematical model of the hidden feedback loop effects in machine learning systems
+supervisors:
+- label: Khritankov A.S.
+  url: https://www.hse.ru/org/persons/501143261
+links:
+- label: Paper
+  url: https://www.overleaf.com/read/whbcvrmnhgpj#914b2d
+- label: Code
+  url: https://gitlab.com/repeated_ml/2023-project-119
+- label: Slides
+  url: https://www.overleaf.com/read/nrhdjnjmxfqd#517273
+order: 33

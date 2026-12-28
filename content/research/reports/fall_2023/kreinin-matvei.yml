@@ -1,0 +1,15 @@
+student_name: Kreinin Matvei
+level: bachelor
+year: 4
+title: On methods with preconditioning and weight decaying
+supervisors:
+- label: Beznosikov A. N.
+  url: https://anbeznosikov.github.io/
+links:
+- label: Paper
+  url: https://github.com/kreininmv/NIR/blob/master/paper.pdf
+- label: Code
+  url: https://github.com/kreininmv/NIR/tree/master/code
+- label: Slides
+  url: https://github.com/kreininmv/NIR/blob/master/slides.pdf
+order: 29

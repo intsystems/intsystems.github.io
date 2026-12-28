@@ -1,0 +1,15 @@
+student_name: Sapronov Yuri
+level: master
+year: 1
+title: Solving the ranking problem with continuous optimization methods
+supervisors:
+- label: Gasnikov A. V.
+  url: https://www.hse.ru/org/persons/49503846/
+links:
+- label: Paper
+  url: https://github.com/Sapr7/Learning-To-Rank/blob/sapr/icml2025.pdf
+- label: Code
+  url: https://github.com/Sapr7/Learning-To-Rank/tree/bobr
+- label: Slides
+  url: https://github.com/Sapr7/Learning-To-Rank/blob/sapr/%D0%9D%D0%98%D0%A0_presentation.pdf
+order: 25

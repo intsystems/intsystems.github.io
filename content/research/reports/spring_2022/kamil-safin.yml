@@ -1,0 +1,10 @@
+student_name: Kamil Safin
+level: phd
+year: 3
+title: Combined methods for text plagiarism detection
+supervisors:
+- label: Chehovich Y.V.
+links:
+- label: Paper
+  url: https://ispranproceedings.elpub.ru/jour/article/view/1501/1320
+order: 7

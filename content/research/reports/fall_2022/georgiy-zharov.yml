@@ -1,0 +1,10 @@
+student_name: Georgiy Zharov
+level: bachelor
+year: 4
+title: Search for manipulations and their relations with named entities in texts
+supervisors:
+- label: Vorontsov K.V.
+links:
+- label: Slides
+  url: https://drive.google.com/file/d/1oYjCU8GJPjGBfe2d_tHbeBHT1WyB8R5i/view?usp=share_link
+order: 25

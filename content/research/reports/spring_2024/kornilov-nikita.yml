@@ -1,0 +1,14 @@
+student_name: Kornilov Nikita
+level: master
+year: 1
+title: Optimal Flow Matching
+supervisors:
+- label: Gasnikov A.V.
+links:
+- label: Paper
+  url: https://github.com/intsystems/Kornilov_2024_NIR/blob/master/paper/Optimal_Flow_matching_v17_05.pdf
+- label: Slides
+  url: https://github.com/intsystems/Kornilov_2024_NIR/blob/master/slides/OFM_NIR_Spring_2024.pdf
+- label: Code
+  url: https://github.com/intsystems/Kornilov_2024_NIR/blob/master/notebooks/ofm_alae.ipynb
+order: 18

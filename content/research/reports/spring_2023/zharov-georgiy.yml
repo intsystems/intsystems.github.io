@@ -1,0 +1,13 @@
+student_name: Zharov Georgiy
+level: bachelor
+year: 4
+title: Classification of manipulative fragments in news texts
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Code
+  url: https://github.com/Egor-s-gor/Zharov-BS-Thesis/tree/main/models
+- label: Slides
+  url: https://github.com/Egor-s-gor/Zharov-BS-Thesis/tree/main/slides
+order: 28

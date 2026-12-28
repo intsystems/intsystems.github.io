@@ -1,0 +1,16 @@
+student_name: Igor Ignashin
+level: master
+title: Приложения алгоритма Франк-Вульфа к задачам машинного обучения
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+project:
+  label: Project
+  url: https://github.com/intsystems/Ignashin_MS_thesis/tree/master/code
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/MasterThesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/slides/thesis_slides.pdf
+order: 4

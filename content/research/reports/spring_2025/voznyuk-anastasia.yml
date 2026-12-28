@@ -1,0 +1,18 @@
+student_name: Voznyuk Anastasia
+level: master
+year: 1
+title: Анализ внутренних представлений языковых моделей для поиска сгенерированных документов
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper 1
+  url: https://arxiv.org/pdf/2503.03601
+- label: Paper 2
+  url: https://github.com/intsystems/Internal_States_Level_MachineGen_NIR/blob/main/paper/m1p.pdf
+- label: Code
+  url: https://github.com/intsystems/Internal_States_Level_MachineGen_NIR/tree/main/code
+  before: " "
+- label: Slides
+  url: https://github.com/intsystems/Internal_States_Level_MachineGen_NIR/blob/main/slides/16_05_2024_NIR_Report.pdf
+order: 20

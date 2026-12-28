@@ -1,0 +1,16 @@
+student_name: Kolesov Alexander
+level: master
+title: Adversarial training approach for a neural network in Transfer Learning problem
+supervisors:
+- label: Bahteev O.Y.
+  url: https://scholar.google.ru/citations?user=7eWNuFkAAAAJ&hl=ru
+project:
+  label: Project
+  url: https://github.com/justkolesov/Optimal-Transfer-Learning
+paper:
+  label: Thesis
+  url: https://github.com/justkolesov/Optimal-Transfer-Learning/blob/main/Thesis_Kolesov.pdf
+slides:
+  label: Slides
+  url: https://github.com/justkolesov/Optimal-Transfer-Learning/blob/main/Kolesov_presentation.pdf
+order: 9

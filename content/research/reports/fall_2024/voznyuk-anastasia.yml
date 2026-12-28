@@ -1,0 +1,19 @@
+student_name: Voznyuk Anastasia
+level: master
+year: 1
+title: Анализ неопределенности и внутренних представлений языковых моделей для поиска сгенерированных документов
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Paper 1
+  url: https://arxiv.org/abs/2410.14677
+- label: Paper 2
+  url: https://arxiv.org/abs/2410.02343
+- label: Paper 3
+  url: https://arxiv.org/abs/2411.11736
+- label: Code
+  url: https://github.com/intsystems/Uncertainty_MachineGen_NIR/blob/main/code
+- label: Slides
+  url: https://github.com/intsystems/Uncertainty_MachineGen_NIR/blob/main/slides/21_12_2024_NIR_Report.pdf
+order: 26

@@ -1,0 +1,19 @@
+student_name: German Gritsai
+level: master
+year: 2
+title: Verification of artificially generated text fragments
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Paper 1
+  url: https://github.com/grgera/Text-detection-dataset/blob/main/nir/papers/2410.14677v1.pdf
+- label: Paper 2
+  url: https://github.com/grgera/Text-detection-dataset/blob/main/nir/papers/2411.07343v1.pdf
+- label: Paper 3
+  url: https://github.com/grgera/Text-detection-dataset/blob/main/nir/papers/2411.11736v1.pdf
+- label: Slides
+  url: https://github.com/grgera/Text-detection-dataset/blob/main/nir/slides/mipt_nir-5.pdf
+- label: Code
+  url: https://github.com/grgera/Text-detection-dataset/tree/main
+order: 10

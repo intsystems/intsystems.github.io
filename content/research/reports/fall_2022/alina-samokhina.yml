@@ -1,0 +1,17 @@
+student_name: Alina Samokhina
+level: phd
+year: 2
+title: Continous-in-time representations of signals
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code old
+  url: https://github.com/Alina-Samokhina/continuous_time_paper
+- label: Paper published
+  url: http://www.ipiran.ru/journal_system/article/08696527220304.html
+- label: Paper draft
+  url: https://www.overleaf.com/read/fcwdwfkhthnv
+- label: Slides
+  url: https://www.overleaf.com/read/mhwjngzpfmps
+order: 5

@@ -1,0 +1,19 @@
+student: vasilenko_da
+student_name: Dmitrii Vasilenko
+student_url: https://github.com/Dimundel
+level: master
+year: 2
+title: 'Sink vs. Diagonal Attention: Sharpened Cost Bounds and Comparison Regimes'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper 1 (workshop)
+  url: https://openreview.net/forum?id=PcyRPozsBF
+- label: Paper 2
+  url: https://github.com/intsystems/Vasilenko-Research-Work/blob/main/attention-sinks/paper/preprint.pdf
+- label: Code
+  url: https://github.com/intsystems/Vasilenko-Research-Work/tree/main/attention-sinks/code
+- label: Slides
+  url: https://github.com/intsystems/Vasilenko-Research-Work/blob/main/attention-sinks/slides/main.pdf
+order: 23

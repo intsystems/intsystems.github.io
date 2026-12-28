@@ -1,0 +1,15 @@
+student: meshkov_vs
+level: master
+year: 1
+title: Robust Convergence of Loss Landscapes through Distributional Averaging
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/robust-loss-landscape-convergence/blob/main/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/robust-loss-landscape-convergence
+- label: Slides
+  url: https://drive.google.com/file/d/1XUbP_6iZ4DdDK5uQm1SKp-MwBKFqp4tb/view?usp=sharing
+order: 25

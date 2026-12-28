@@ -1,0 +1,14 @@
+student_name: Pavel Bartenev
+level: master
+year: 1
+title: MRI data augmentation via conditional generative 3D inpainting
+supervisors:
+- label: Maxim Sharaev
+  url: https://faculty.skoltech.ru/people/msharaev
+links:
+- label: Slides
+  url: https://github.com/intsystems/MRI-Inpainting/tree/master/slides
+- label: Code
+  url: https://github.com/intsystems/MRI-Inpainting/tree/master/code
+  before: " "
+order: 19

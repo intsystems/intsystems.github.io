@@ -1,0 +1,19 @@
+student_name: Maria Nikitina
+student_url: https://github.com/NikitinaMaria
+level: master
+year: 2
+title: Spectral characteristics of autoencoder parameters as a vector representation of data
+supervisors:
+- label: Oleg Bahteev, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ
+- label: Anton Bishuk
+  url: https://intsystems.github.io/people/bishuk_ay/index.html
+  before: "\n"
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vector-space-of-generative-models/blob/master/paper/README.md
+- label: Code
+  url: https://github.com/intsystems/Vector-space-of-generative-models/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Vector-space-of-generative-models/blob/master/slides/NikitinaSlides.pdf
+order: 10

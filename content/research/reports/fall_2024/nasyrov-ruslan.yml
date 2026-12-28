@@ -1,0 +1,15 @@
+student_name: Nasyrov Ruslan
+level: master
+year: 1
+title: Decomposition of uncertainty in neural networks
+supervisors:
+- label: Zaytsev A. A.
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Paper
+  url: https://github.com/intsystems/uncertainty_quantification_2024/blob/master/paper/Calibration_thesis.pdf
+- label: Code
+  url: https://github.com/intsystems/uncertainty_quantification_2024/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/uncertainty_quantification_2024/blob/master/slides/Calibration_Presentation_Shortened%20(1).pdf
+order: 21

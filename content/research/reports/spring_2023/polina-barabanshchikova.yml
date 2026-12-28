@@ -1,0 +1,13 @@
+student_name: Polina Barabanshchikova
+level: master
+year: 1
+title: Helly type problems for d-intervals
+supervisors:
+- label: Polyanskii A.A.
+  url: https://mipt.ru/education/chairs/dm/staff/polyanskii.php
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2303.10706
+- label: Slides
+  url: https://github.com/pollinab/MasterThesis/blob/main/Helly%20type%20problems%20for%20d-intervals.pdf
+order: 22

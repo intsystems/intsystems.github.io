@@ -1,0 +1,84 @@
+---
+import {getCollection,render} from "astro:content";
+import {courses,translations,text} from "../lib/site";
+import {localized} from "../lib/registry";
+import Layout from "./Layout.astro";
+import Social from "./Social.astro";
+import Card from "./Card.astro";
+const {lang} = Astro.props;
+const page = text("pages/home",lang)!;
+const {Content} = await render(page);
+const h = page.data;
+const ru = lang === "ru";
+const t = translations[lang].site;
+const base = ru ? "/ru" : "";
+const stats = (await getCollection("stats"))[0].data;
+const featured = (await getCollection("featured"))[0];
+const edits = [[ru ? "Текст и фотографии" : "Text and photos",page.filePath],
+  [ru ? "Личности" : "Featured people",featured.filePath]];
+---
+<Layout {lang} title={t.seo.home_title} description={h.description} path="/" {edits}>
+  <div class="hero">
+    <div class="hero__bg"></div><div class="hero__overlay"></div>
+    <div class="hero__content">
+      {h.eyebrow && <p class="fade-in-left hero__eyebrow">{h.eyebrow}</p>}
+      <h1 class:list={["fade-in-left hero__title",{"hero__title--sm":ru}]}>{h.title}</h1>
+      <p class="fade-in-right">{h.intro}</p>
+      <div class="fade-in-right hero__socials"><Social css="hero__social-link" hero/></div>
+    </div>
+  </div>
+  <section class="fade-in-section">
+    <h2>{h.about}</h2>
+    <div class="section-lead"><Content/></div>
+  </section>
+  <div class="stats"><div class="stats__grid">
+    {h.stats.map(({value,label},i) => <div class={"stat fade-in-"+(i%2 ? "right" : "left")}>
+      <p class:list={["stat__value",{"stat__value--md":i===4,"stat__value--sm":i===5}]}
+        set:html={value==="github" ? Math.floor(stats.github_repos/10)*10+"+" : value}/>
+      <p class="stat__label" set:html={label}/>
+    </div>)}
+  </div></div>
+  <section id="personalities" class="fade-in-section section-block">
+    <h2>{h.people.title}</h2>
+    <p class="section-lead">{h.people.intro}</p>
+    <div class="list people">{featured.data.people.map(id => <Card {id} {lang}/>)}</div>
+  </section>
+  <section class="fade-in-section">
+    <h2>{h.courses.title}</h2>
+    <p>{h.courses.intro}</p>
+    {["bachelor","master"].map(type => <>
+      <div class="list-header"><h3 id={t.global.course.types[type]}>{t.global.course.types[type]}</h3></div>
+      <div class="list-course">
+        {courses.filter(c => c.data.type === type).map(c =>
+          <a class="course-name" href={base+"/course/"+c.id+"/"}>
+            <div class="list-item-course"><p class="list-item-course-title">{localized(c.data.title,lang)}</p></div>
+          </a>)}
+      </div>
+    </>)}
+  </section>
+  <div class="fullwidth-figure"><img loading="lazy" src="/images/main/zhuravlev_rudakov_merged.jpg" alt=""/></div>
+  <section class="fade-in-section">
+    <h2>{h.research.title}</h2>
+    <div class="research-section">
+      <p>{h.research.intro}</p>
+      <div class="research-grid">{h.research.cards.map((card,i) =>
+        <div class={"fade-in-"+(i%2 ? "right" : "left")+" research-block"}>
+          {card.link ? <a class="research-block-title" href={card.link}>{card.title}</a> : <div class="research-block-title">{card.title}</div>}
+          <p class="research-block__text" set:html={card.text}/>
+          {card.footer && <p class="research-block__footer" set:html={card.footer}/>}
+          {card.tags && <div class="tag-list">{card.tags.map(tag => <p>{tag}</p>)}</div>}
+        </div>)}
+      </div>
+    </div>
+  </section>
+  <section class="fade-in-section">
+    <h2>{h.life.title}</h2>
+    <p>{h.life.intro}</p>
+    <div id="carousel-section"><div id="carousel-demo" class="carousel">
+      {h.life.photos.map(photo => <div class="carousel-item">
+        <img loading="lazy" src={photo.src} alt={photo.alt}/><p>{photo.caption}</p>
+      </div>)}
+    </div></div>
+  </section>
+  <script is:inline src="/javascript/carousel.js" defer></script>
+</Layout>

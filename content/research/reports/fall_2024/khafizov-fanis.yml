@@ -1,0 +1,15 @@
+student_name: Khafizov Fanis
+level: bachelor
+year: 4
+title: Adaptive Compression in Distributed Optimization
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Khafizov-BS-Thesis/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Khafizov-BS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Khafizov-BS-Thesis/tree/master/slides
+order: 35

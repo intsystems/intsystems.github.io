@@ -1,0 +1,13 @@
+student_name: Andrey Grabovoy
+level: phd
+year: 1
+title: Bayesian Distilation
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code
+  url: https://github.com/andriygav/PhDThesis
+- label: Thesis
+  url: https://www.frccsc.ru/sites/default/files/docs/ds/002-073-05/diss/35-grabovoy/ds05-35-grabovoy_main.pdf?90
+order: 1

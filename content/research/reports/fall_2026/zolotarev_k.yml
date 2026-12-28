@@ -1,0 +1,18 @@
+student: zolotarev_k
+student_url: https://github.com/kirillzol
+level: bachelor
+year: 4
+title: Сложность данных через диффузию на вложенном многообразии
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Slides
+  url: https://github.com/intsystems/2026-Project-211/blob/main/slides/slides.pdf
+- label: Paper
+  url: https://github.com/intsystems/2026-Project-211/blob/main/paper
+  before: " "
+- label: Code
+  url: https://github.com/intsystems/2026-Project-211/blob/main/code
+  before: " "
+order: 17

@@ -1,0 +1,17 @@
+student: papay_id
+student_name: Papai Ivan
+student_url: https://github.com/papayiv
+level: master
+year: 2
+title: 'Адаптивная генерация причинного ациклического графа: SCM-AGA'
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://github.com/intsystems/Papay-MS-Thesis/blob/master/paper/Адаптивная_генерация_ациклического_причинного_графа.pdf
+- label: Code
+  url: https://github.com/intsystems/Papay-MS-Thesis/blob/master/experiments/experiment.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Papay-MS-Thesis/blob/master/slides/Адаптивная_генерация_ациклического_графа.pdf
+order: 24

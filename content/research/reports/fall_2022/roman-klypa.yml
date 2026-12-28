@@ -1,0 +1,11 @@
+student_name: Roman Klypa
+level: master
+year: 1
+title: Combination of geometrical learning and language models for bioinformatics
+supervisors:
+- label: Grudinin S.V.
+  url: https://team.inria.fr/nano-d/team-members/sergei-grudinin/
+links:
+- label: Slides
+  url: https://github.com/romanklypa/intsystems_thesis/blob/main/report.pdf
+order: 17

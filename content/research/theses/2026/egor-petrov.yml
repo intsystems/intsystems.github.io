@@ -1,0 +1,17 @@
+student_name: Egor Petrov
+student_url: https://github.com/modernTalker
+level: bachelor
+title: Ландшафт функции Потерь для архитектуры Трансформер
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?hl=en&user=ZtI9pgsAAAAJ&view_op
+project:
+  label: Project
+  url: https://github.com/modernTalker/transformer_hessian
+paper:
+  label: Thesis
+  url: https://github.com/modernTalker/BSc-Thesis/blob/main/thesis/Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/modernTalker/BSc-Thesis/blob/main/slides/slides.pdf
+order: 24

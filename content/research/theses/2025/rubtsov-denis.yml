@@ -1,0 +1,16 @@
+student_name: Rubtsov Denis
+level: bachelor
+title: High-probability guarantees in stochastic optimization
+supervisors:
+- label: Gasnikov A.V.
+  url: https://ru.wikipedia.org/wiki/Гасников,_Александр_Владимирович
+project:
+  label: Project
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/blob/master/paper/RUBTSOV_DIPLOMA.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/blob/master/slides/Rubtsov_bachelor_diploma_slides.pdf
+order: 15

@@ -1,0 +1,15 @@
+student_name: Radoslav Neychev
+level: phd
+year: 4
+title: Informative prior in privileged learning
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Old paper
+  url: http://strijov.com/papers/Shibaev2022Symbolic.pdf
+- label: Paper 1
+  url: https://drive.google.com/file/d/1sywZxS5bTXWPzzgUnqzgAH3QZow4BUAi/view?usp=sharing
+- label: ", New paper 2 (in blind review for now)"
+  before: ''
+order: 10

@@ -1,0 +1,15 @@
+student_name: Antyshev Tikhon
+level: bachelor
+year: 4
+title: Zero-order Mirror Descent for Saddle Point Problems
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.ru/citations?user=AmeE8qkAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Antyshev-Zero-order-methods-for-SP/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Antyshev-Zero-order-methods-for-SP
+- label: Slides
+  url: https://github.com/intsystems/Antyshev-Zero-order-methods-for-SP/tree/master/slides
+order: 22

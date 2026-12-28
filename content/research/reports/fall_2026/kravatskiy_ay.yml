@@ -1,0 +1,20 @@
+student: kravatskiy_ay
+student_url: https://scholar.google.com/citations?user=aLnWEyUAAAAJ&hl=en
+level: master
+year: 1
+title: 'Sign compression for Muon: SignMuon, MuonSign, and the Limits of Error Feedback'
+supervisors:
+- label: Ivan Oseledets, DSc
+  url: https://scholar.google.com/citations?user=5kMqBQEAAAAJ&hl=en
+links:
+- label: Paper 1
+  url: https://opt-ml.org/papers/2026/paper120.pdf
+- label: Paper 2
+  url: https://openreview.net/forum?id=EuMRd7RMdy
+- label: Paper 3
+  url: https://opt-ml.org/papers/2026/paper179.pdf
+- label: Code for SignMuon
+  url: https://github.com/intsystems/SignMuon
+- label: Slides for SignMuon
+  url: https://github.com/intsystems/2026-Project-203/blob/main/slides/kravatskiydec2026talk/signmuon-dec-talk.pdf
+order: 34

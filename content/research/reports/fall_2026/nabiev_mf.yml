@@ -1,0 +1,17 @@
+student: nabiev_mf
+student_name: Muhammadsharif Nabiev
+student_url: https://github.com/mikhmed-nabiev
+level: master
+year: 2
+title: Symmetry Transfer from Generative Models
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?hl=ru&user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/paper/main.pdf
+- label: Code
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/notebooks/mnist_nonlinear_augmentation_recovery.ipynb
+- label: Slides
+  url: https://github.com/intsystems/Nabiev-MS-Thesis/blob/symmetry-based/experiments/symmetry-based/slides/main.pdf
+order: 22

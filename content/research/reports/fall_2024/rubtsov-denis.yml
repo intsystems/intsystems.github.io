@@ -1,0 +1,14 @@
+student_name: Rubtsov Denis
+level: bachelor
+year: 4
+title: Сходимость с оценкой вероятностей больших отклонений для задач выпуклой оптимизации и седловых задач в условиях повышенной гладкости
+supervisors:
+- label: "[Gasnikov A.V.]"
+links:
+- label: Paper
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/blob/master/paper/Сходимость_с_оценкой_вероятностей_больших_отклонений_для_задач_выпуклой_оптимизации_и_седловых_задач_в_условиях_повышенной_гладкости%20(1).pdf
+- label: Code
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Rubtsov-BS-thesis/blob/master/slides/Rubtsov_bachelor_diploma_slides.pdf
+order: 37

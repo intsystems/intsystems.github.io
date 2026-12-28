@@ -1,0 +1,31 @@
+---
+import {getCollection} from "astro:content";
+import {languages,text,translations} from "../lib/site";
+import Layout from "./Layout.astro";
+import Deadlines from "./Deadlines.astro";
+import ResearchMap from "./ResearchMap.astro";
+
+const {lang,material} = Astro.props;
+const folder = "pages/"+material;
+const page = text(folder,lang)!;
+const title = translations[lang].titles[material.replaceAll("-","_")];
+const original = languages.every(l => text(folder,l)?.id === page.id) ? page.id.split("/").at(-1) : undefined;
+const edits = [[lang === "ru" ? "Текст страницы" : "Page text",page.filePath]];
+const map = material === "research-map" && (await getCollection("map"))[0].data;
+const conferences = material === "conferences" && (await getCollection("deadlines"))[0];
+if (conferences) edits.unshift([lang === "ru" ? "Дедлайны" : "Deadlines",conferences.filePath]);
+if (map) edits.push([lang === "ru" ? "Темы исследований" : "Research topics","_data/research_topics.yml"]);
+const toc = conferences ? "h3, h4" : material === "nir-credit" ? "h2, h3" : undefined;
+const html = original === "en" && lang === "ru" ?
+  page.rendered!.html.replaceAll('href="/course/','href="/ru/course/') : page.rendered!.html;
+const [before,after] = html.split("<!-- deadlines -->");
+if (conferences && !after) throw Error(page.filePath+": mark the conference calendar with <!-- deadlines -->");
+---
+<Layout {lang} {title} {original} {edits} {toc} path={"/materials/"+material+"/"} description={page.data.description}>
+  <Fragment set:html={map ? before.replace("[years]",map.years) : before}/>
+  {conferences && <>
+    <Deadlines events={conferences.data.conferences}/>
+    <div class="conference-references" set:html={after}/>
+  </>}
+  {map && <ResearchMap {map} {lang}/>}
+</Layout>

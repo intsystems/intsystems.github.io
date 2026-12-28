@@ -1,0 +1,16 @@
+student_name: Yuri Sapronov
+student_url: https://github.com/Sapr7
+level: master
+year: 2
+title: 'TransPointRank: Global Learning to Rank with Attention'
+supervisors:
+- label: Alexander Gasnikov, DSc
+  url: https://scholar.google.com/citations?user=AmeE8qkAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/LtR_intsys/blob/main/paper.pdf
+- label: Code
+  url: https://github.com/intsystems/LtR_intsys/tree/main/Transformer
+- label: Slides
+  url: https://github.com/intsystems/LtR_intsys/blob/main/paper.pdf
+order: 22

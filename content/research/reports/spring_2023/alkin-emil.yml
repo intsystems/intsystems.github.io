@@ -1,0 +1,13 @@
+student_name: Alkin Emil
+level: master
+year: 1
+title: Expessive Power of Recurrent Neural Networks
+supervisors:
+- label: Oseledets I. V.
+  url: https://faculty.skoltech.ru/people/ivanoseledets
+links:
+- label: Slides
+  url: https://www.overleaf.com/read/bxvwpmzvnzvp
+- label: Code
+  url: https://colab.research.google.com/drive/1mTdzgFeBJbxkDu5zR4Lw5snZ-IGUNL50?usp=sharing
+order: 24

@@ -1,0 +1,16 @@
+student_name: Emil Alkin
+level: master
+title: Expressive Power of Tensor-Train Networks With Equal TT-cores
+supervisors:
+- label: Ivan Oseledets
+  url: https://faculty.skoltech.ru/people/ivanoseledets
+project:
+  label: Project
+  url: https://github.com/AlkinEmil/MasterThesisPublic
+paper:
+  label: Thesis
+  url: https://github.com/AlkinEmil/MasterThesisPublic/blob/main/Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/AlkinEmil/MasterThesisPublic/blob/main/PredefenceSlides.pdf
+order: 3

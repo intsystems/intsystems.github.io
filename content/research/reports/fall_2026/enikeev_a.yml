@@ -1,0 +1,16 @@
+student: enikeev_a
+student_url: https://github.com/kibredo
+level: bachelor
+year: 4
+title: Curvature-Calibrated Monte Carlo Estimation of Local Loss-Landscape Properties
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Slides
+  url: https://github.com/intsystems/Enikeev-BS-Thesis/blob/main/slides/slides.pdf
+- label: paper
+  url: https://github.com/intsystems/Enikeev-BS-Thesis/blob/main/paper/original_paper/2026_project_209-final_paper.pdf
+- label: code
+  url: https://github.com/intsystems/Enikeev-BS-Thesis/tree/main/code
+order: 14

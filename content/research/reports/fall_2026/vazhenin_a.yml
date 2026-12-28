@@ -1,0 +1,16 @@
+student: vazhenin_a
+student_url: https://github.com/VazheninAlex
+level: bachelor
+year: 4
+title: Восстановление пропусков в многомерных временных рядах по фазовой траектории ковариационных матриц
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vazhenin-BS-Thesis/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Vazhenin-BS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Vazhenin-BS-Thesis/blob/master/slides/main.pdf
+order: 16

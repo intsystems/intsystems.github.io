@@ -1,0 +1,37 @@
+---
+import {today} from "../lib/site";
+const {events} = Astro.props;
+const format = date => new Date(date).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"2-digit",year:"numeric"});
+const upcoming = events.filter(c => c.active && c.submission_deadline >= today).map(c => {
+  const abstract = c.abstract_deadline >= today;
+  const deadline = abstract ? c.abstract_deadline : c.submission_deadline;
+  return {c,abstract,deadline,days:(Date.parse(deadline)-Date.parse(today))/86400000};
+}).sort((a,b) => a.deadline.localeCompare(b.deadline) || a.c.name.localeCompare(b.c.name));
+---
+<section class="conference-calendar">
+  <h3>Conferences Deadlines</h3>
+  <p>Stay up-to-date with the most important events in the field!</p>
+  <div class="conference-grid">
+    {!upcoming.length && <p class="conference-empty">No upcoming conference deadlines at the moment. Check back later!</p>}
+    {upcoming.map(({c,abstract,days}) =>
+      <a href={c.website} target="_blank" rel="noopener" class="conference-card">
+        <div class="conference-name"><h4>{c.name}</h4><span class="conference-rank">{c.rank}</span></div>
+        <p class="conference-full-name">{c.full_name}</p>
+        <div class="conference-deadline-box">
+          {abstract && <div class="deadline-row deadline-row--abstract">
+            <span class="deadline-label">Abstract Deadline</span>
+            <span class="deadline-date">{format(c.abstract_deadline)}</span>
+          </div>}
+          {(!abstract || c.submission_deadline !== c.abstract_deadline) && <div class="deadline-row">
+            <span class="deadline-label">Submission Deadline</span>
+            <span class="deadline-date">{format(c.submission_deadline)}</span>
+          </div>}
+          {days <= 30 && <div class="deadline-warning">
+            ⚠️ Only {days} days left until {abstract ? "abstract" : "submission"} deadline!
+          </div>}
+        </div>
+        <div class="conference-info">📅 Conference: {format(c.conference_date)}</div>
+        <div class="conference-info">📍 {c.location}</div>
+      </a>)}
+  </div>
+</section>

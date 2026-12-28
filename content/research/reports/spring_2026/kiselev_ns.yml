@@ -1,0 +1,16 @@
+student: kiselev_ns
+student_url: https://kisnikser.github.io/
+level: master
+year: 2
+title: Curvature-Aligned Probing for Local Loss-Landscape Stabilization
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2604.14870
+- label: Code
+  url: https://github.com/intsystems/curvature-subspace-landscape
+- label: Slides
+  url: https://github.com/intsystems/Kiselev-MS-Thesis/blob/main/slides/nir-12.pdf
+order: 5

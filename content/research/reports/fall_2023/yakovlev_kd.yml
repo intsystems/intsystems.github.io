@@ -1,0 +1,14 @@
+student: yakovlev_kd
+level: master
+year: 2
+title: Concordant Neural Architecture Search on Multidomain Data
+supervisors:
+- label: Bakhteev O. Y.
+links:
+- label: Paper
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt/blob/main/paper/HPO.pdf
+- label: Slides
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt/blob/main/slides/main.pdf
+- label: Code
+  url: https://github.com/Konstantin-Iakovlev/HyperOpt/tree/main
+order: 13

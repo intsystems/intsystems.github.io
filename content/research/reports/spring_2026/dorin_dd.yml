@@ -1,0 +1,16 @@
+student: dorin_dd
+student_url: https://scholar.google.com/citations?user=LbVyeRgAAAAJ&hl=ru
+level: master
+year: 2
+title: Декодирование визуальной информации из сигналов мозга на основе пространственно-временных характеристик
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Dorin-MS-Thesis/blob/master/paper/Dorin_MS_Thesis.pdf
+- label: Code
+  url: https://github.com/intsystems/CreationOfIntelligentSystems_Simultaneous_fMRI-EEG
+- label: Slides
+  url: https://github.com/intsystems/Dorin-MS-Thesis/blob/master/slides/Slides_Dorin_MS_Thesis.pdf
+order: 13

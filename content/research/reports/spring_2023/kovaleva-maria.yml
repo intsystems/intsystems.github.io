@@ -1,0 +1,15 @@
+student_name: Kovaleva Maria
+level: master
+year: 1
+title: Neural architecture search with early stopping
+supervisors:
+- label: Alexey Zaytsev
+  url: https://faculty.skoltech.ru/people/alexeizaitsev
+links:
+- label: Code
+  url: https://github.com/MarKovka20/Project_reseach/tree/main
+- label: Slides
+  url: https://github.com/MarKovka20/Project_reseach/blob/main/presentation.pdf
+- label: Draft
+  url: https://docs.google.com/document/d/1A0nhXXczofwsRUDMEmy6MImaiPf9JAJ5CazqGcetn5Q/edit?usp=sharing
+order: 20

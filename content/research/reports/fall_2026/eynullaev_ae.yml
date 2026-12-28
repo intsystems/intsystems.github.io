@@ -1,0 +1,16 @@
+student: eynullaev_ae
+student_name: Altay Eynullayev
+level: master
+year: 2
+title: DAG-GFlowNets for learning structure of large bayesian nets
+supervisors:
+- label: Sergey Samsonov, PhD
+  url: https://scholar.google.com/citations?user=8BwDmyMAAAAJ&hl=en
+links:
+- label: Paper
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/paper/DAG_GenFlowNets.pdf
+- label: Code
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/code/README.md
+- label: Slides
+  url: https://github.com/Chessmatus/Eynullayev-MSc-Thesis/blob/master/slides/NIR_slides.pdf
+order: 31

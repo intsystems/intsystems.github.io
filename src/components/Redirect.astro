@@ -1,0 +1,17 @@
+---
+import {config} from "../lib/site";
+const {lang,redirect} = Astro.props;
+const url = (lang === "ru" ? "/ru" : "")+redirect;
+---
+<!doctype html>
+<html {lang}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta http-equiv="refresh" content={"0;URL="+url}/>
+    <meta name="robots" content="noindex"/>
+    <link rel="canonical" href={config.url+url}/>
+    <title>Redirecting...</title>
+  </head>
+  <body><p>Redirecting to <a href={url}>{url}</a>...</p></body>
+</html>

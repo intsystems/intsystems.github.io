@@ -1,0 +1,18 @@
+student_name: Babkin Petr
+level: master
+year: 1
+title: Position Informed Convolution for Multi-Agent Curve Detection
+supervisors:
+- label: Shubin N.Y.
+links:
+- label: Paper1
+  url: https://github.com/petr-parker/position-informed-convolution/blob/main/assets/PIC.pdf
+- label: Code1
+  url: https://github.com/petr-parker/position-informed-convolution/tree/main/code
+- label: Paper2
+  url: https://github.com/intsystems/2023-Project-120/blob/master/paper/main.pdf
+- label: Code2
+  url: https://github.com/intsystems/2023-Project-120/tree/master/code
+- label: Slides
+  url: https://github.com/petr-parker/position-informed-convolution/blob/main/assets/PIC_slides.pdf
+order: 19

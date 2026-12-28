@@ -1,0 +1,16 @@
+student_name: Kornilov Nikita
+level: master
+title: 'Optimal Flow Matching: новый подход к генеративному моделированию и оптимальному транспорту'
+supervisors:
+- label: Gasnikov A.V.
+  url: https://scholar.google.ru/citations?user=AmeE8qkAAAAJ&hl=ru
+project:
+  label: Project
+  url: https://github.com/intsystems/Kornilov_MS_Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kornilov_MS_Thesis/blob/master/paper/Kornilov_Nikita_Thesis_IAD_v3.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kornilov_MS_Thesis/blob/master/slides/Корнилов_Слайды_защиты_2025%20final.pdf
+order: 1

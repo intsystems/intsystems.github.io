@@ -1,0 +1,17 @@
+student: dementev_sa
+student_name: Sergei Dementev
+student_url: https://github.com/sdem3
+level: master
+year: 1
+title: Объяснение механизма гроккинга с помощью принципа информационного бутылочного горлышка
+supervisors:
+- label: Oleg Bakhteev, PhD
+  url: https://scholar.google.com/citations?user=7eWNuFkAAAAJ
+links:
+- label: Paper
+  url: https://github.com/sdem3/grokking/blob/master/paper/experiments.md
+- label: Code
+  url: https://github.com/sdem3/grokking/tree/master/code
+- label: Slides
+  url: https://github.com/sdem3/grokking/blob/master/slides/grokking.pdf
+order: 38

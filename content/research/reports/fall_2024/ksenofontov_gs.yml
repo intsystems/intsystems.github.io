@@ -1,0 +1,15 @@
+student: ksenofontov_gs
+level: phd
+year: 1
+title: Discrete Schrödinger Bridges
+supervisors:
+- label: Korotin A.A.
+  url: https://scholar.google.ru/citations?user=1rIIvjAAAAAJ&hl=en
+links:
+- label: Publication
+  url: https://openreview.net/forum?id=LikKyNlzgP
+- label: Code
+  url: https://github.com/gregkseno/ipmf
+- label: Slides
+  url: https://www.overleaf.com/read/jvfmrzpbdbzw#343d8d
+order: 3

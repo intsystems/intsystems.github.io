@@ -1,0 +1,16 @@
+student_name: Matvei Kreinin
+level: bachelor
+title: On methods with preconditioning and weight decaying
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+project:
+  label: Project
+  url: https://github.com/intsystems/Kreinin-BS-Thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kreinin-BS-Thesis/blob/master/docs/Kreinin_BS_Thesis.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kreinin-BS-Thesis/blob/master/slides/slides.pdf
+order: 19

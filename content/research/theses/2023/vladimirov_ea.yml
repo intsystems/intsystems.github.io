@@ -1,0 +1,16 @@
+student: vladimirov_ea
+level: bachelor
+title: State space models in ECoG signal classification problem
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis
+paper:
+  label: Paper
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/blob/master/paper/VladimirovTSModels.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Vladimirov-BS-Thesis/blob/master/slides/VladimirovTSModels.pdf
+order: 9

@@ -1,0 +1,72 @@
+start: 2026-09-07
+end: 2027-02-08
+draft: false
+key_dates:
+- date: 2026-09-02
+  en: Deadline for [scholarship]({baseurl}/materials/scholarship) applications
+  ru: Подача заявок на [стипендию К.В. Рудакова]({baseurl}/materials/scholarship)
+- date: 2026-09-07
+  en: Start of classes at the department
+  ru: Начало занятий на кафедре
+- date: 2026-10-23
+  tag: admission
+  en: Department presentation for 3rd year students
+  ru: Презентация кафедры для студентов 3 курса
+- date: 2026-11-07
+  tag: admission
+  en: Interview for 3rd year students applying to the department, [read this]({baseurl}/admission)
+  ru: Собеседование для студентов 3 курса, поступающих на кафедру, [подробнее]({baseurl}/admission)
+- date: 2026-12-15
+  date_end: 2026-12-21
+  en: Exam week for 3rd to 6th year students
+  ru: Экзаменационная неделя для студентов 3-6 курсов
+- date: 2026-12-19
+  en: "❗️ Credit on research work (be ready with paper/code/presentation), [read this]({baseurl}/materials/nir-credit)"
+  ru: "❗️ Зачет по исследовательской работе (научная статья/код/презентация), [подробнее]({baseurl}/materials/nir-credit)"
+groups:
+- year_of_study: 4
+  semester: 7
+  day: tuesday
+  courses:
+  - time: 10:30-12:00
+    course_id: deep_learning
+    type: lecture
+  - time: 12:10-13:40
+    course_id: deep_learning
+    type: seminar
+  - time: 14:30-16:00
+    course_id: bayesian_model_selection
+  - time: 16:10-17:40
+    course_id: forecasting_methods
+  - time: ''
+    course_id: research_work
+- year_of_study: 5
+  semester: 9
+  day: tuesday
+  courses:
+  - time: 12:10-13:40
+    course_id: bioinformatics
+  - time: 14:30-16:00
+    course_id: bayesian_multimodeling
+  - time: 16:10-17:40
+    course_id: rnd_in_ai
+  - time: 18:00-19:30
+    course_id: deep_generative_models
+    type: lecture
+  - time: 19:30-21:00
+    course_id: deep_generative_models
+    type: seminar
+  - time: ''
+    course_id: research_work
+- year_of_study: 6
+  semester: 11
+  day: thursday
+  courses:
+  - time: 10:30-12:00
+    course_id: functional_data_analysis
+  - time: 12:10-13:40
+    course_id: intellectual_data_analysis
+  - time: 14:30-16:00
+    course_id: probabilistic_topic_models
+  - time: ''
+    course_id: research_work

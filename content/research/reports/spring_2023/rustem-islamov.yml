@@ -1,0 +1,17 @@
+student_name: Rustem Islamov
+level: master
+year: 2
+title: Distributed Newton-Type Methods with Communication Compression and Bernoulli Aggregation
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+- label: Richtarik P.
+  url: https://richtarik.org/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Islamov-MS-Thesis/blob/main/Paper/Islamov2023MasterThesis.pdf
+- label: Code
+  url: https://github.com/intsystems/Islamov-MS-Thesis/tree/main/Code
+- label: Slides
+  url: https://github.com/intsystems/Islamov-MS-Thesis/blob/main/Presentation/Islamov2023PresentationMS.pdf
+order: 11

@@ -1,0 +1,17 @@
+student_name: Vasiliy Alekseev
+level: phd
+year: 2
+title: Incompleteness and Instability of Topic Models
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper
+  url: https://www.sciencedirect.com/science/article/pii/S0169023X21000483
+- label: Code
+  url: https://github.com/machine-intelligence-laboratory/OptimalNumberOfTopics
+- label: Slides1
+  url: http://www.machinelearning.ru/wiki/images/f/fa/Alekseev2021TopicBankMMROSlides.pdf
+- label: Slides2
+  url: http://www.machinelearning.ru/wiki/images/2/29/Alekseev2021TopicBankMIPTSlides.pdf
+order: 5

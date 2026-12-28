@@ -1,0 +1,45 @@
+---
+import {byPerson, hasProfile, people, now, translations} from "../lib/site";
+import {enrollment, localized} from "../lib/registry";
+const {lang} = Astro.props;
+const t = translations[lang];
+const base = lang === "ru" ? "/ru" : "";
+const rows = people.flatMap(({id,data}) => (data.education ?? []).flatMap(track => {
+  const state = enrollment(track,now);
+  if (!state) return [];
+  const name = localized(data.name,lang)!;
+  const surname = name.split(" ").at(lang === "ru" ? 0 : -1)!;
+  const [season,year] = track.end?.split("_") ?? [];
+  const graduated = t.schedule.seasons[season] + " " + year + ", " + t.students.levels[track.level];
+  return [{id,name,track,surname,graduated,...state}];
+}));
+---
+<h1 id={t.titles.students.toLowerCase()}>{t.titles.students}</h1>
+<p>{t.students.intro}</p>
+{["c3","c4","c5","c6","phd","alumni"].map(group => {
+  const subset = rows.filter(r => r.group === group).sort((a,b) =>
+    (group === "phd" ? (a.year ?? 99) - (b.year ?? 99) : 0) || a.surname.localeCompare(b.surname,lang) || a.name.localeCompare(b.name,lang));
+  const alumni = group === "alumni";
+  const Wrapper = alumni ? "details" : Fragment;
+  return subset.length > 0 && <Wrapper class={alumni ? "data-table" : undefined}>
+    {alumni ? <summary><h2>{t.students.groups[group]}</h2></summary> : <h2 id={group}>{t.students.groups[group]}</h2>}
+    <table>
+      <thead><tr>
+        <th>{t.students.name}</th>
+        {group === "phd" && <th>{t.students.year}</th>}
+        {alumni && <th>{t.students.graduated}</th>}
+        <th>{t.students.supervisor}</th>
+      </tr></thead>
+      <tbody>{subset.map(row => <tr>
+        <td><a href={base+"/people/"+row.id+"/"}>{row.name}</a></td>
+        {group === "phd" && <td>{row.year ?? "—"}</td>}
+        {alumni && <td>{row.graduated}</td>}
+        <td>{row.track.supervisors?.length ? row.track.supervisors.map((id,i) => {
+          const p = byPerson.get(id)!;
+          const name = localized(p.name,lang);
+          return <>{i > 0 && <br/>}{hasProfile(id) ? <a href={base+"/people/"+id+"/"}>{name}</a> : name}</>;
+        }) : "—"}</td>
+      </tr>)}</tbody>
+    </table>
+  </Wrapper>;
+})}

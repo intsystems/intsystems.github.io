@@ -1,0 +1,15 @@
+student_name: Andrei Filatov
+level: master
+year: 2
+title: Infinite transformers
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Filatov-MS-Thesis/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Filatov-MS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Filatov-MS-Thesis/tree/master/slides
+order: 8

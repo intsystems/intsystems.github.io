@@ -1,0 +1,14 @@
+student: vladimirov_ea
+level: master
+year: 2
+title: Generative Causal Inference for BCI
+supervisors:
+- label: Strijov V.V.
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/blob/master/paper/Vladimirov2024GenerativeCIPaper.pdf
+- label: Slides
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/tree/master/slides
+- label: Code
+  url: https://github.com/intsystems/Vladimirov-MS-Thesis/tree/master/code
+order: 6

@@ -2,7 +2,7 @@
 """Build the research map data (_data/research_map.yml) for /materials/research-map/.
 
 Inputs:
-  _i18n/en/nir.md, _i18n/en/thesis.md -- the Research Reports and Theses tables;
+  content/research and content/people -- reports, theses, and person records;
   _data/research_topics.yml           -- hand-edited: topics, per-work tags, open problems;
   _data/research_abstracts.yml        -- generated cache: abstracts extracted from the linked
                                          thesis/paper PDFs (or repo READMEs); only works missing
@@ -17,7 +17,7 @@ nearest neighbours; pass --relayout to recompute the whole layout.
 Model and layout were chosen by abstract -> own-work retrieval, trustworthiness and
 held-out topic accuracy.
 
-Run locally after adding table rows (CI only renders the committed YAML):
+Run locally after adding research records (CI only renders the committed YAML):
   uv run --python 3.12 --with pyyaml --with pypdf --with sentence-transformers --with umap-learn \
       scripts/build_research_map.py
 New works without tags are listed and the script exits with an error:
@@ -33,6 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -40,7 +41,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TABLES = {"report": ROOT / "_i18n/en/nir.md", "thesis": ROOT / "_i18n/en/thesis.md"}
+RESEARCH = ROOT / "content" / "research"
 TOPICS_FILE = ROOT / "_data/research_topics.yml"
 OUT_FILE = ROOT / "_data/research_map.yml"
 ABSTRACTS_FILE = ROOT / "_data/research_abstracts.yml"
@@ -51,8 +52,6 @@ WIDTH, PAD = 1000, 40  # SVG viewBox width; the height follows the layout's aspe
 LABEL_CHAR_WIDTH = 7.5  # approximate width of one 13px label character, to keep labels inside the frame
 HUB_MIN_WORKS = 3  # advisors with fewer works get no hub and no matrix row
 
-# [label](url): the url may hold one level of balanced parentheses ("...nir%20(1).pdf").
-LINK = re.compile(r"\[([^\]]*)\]\(<?((?:[^()\s<>]|\([^()\s]*\))*)>?\)")
 DEGREE = re.compile(r",?\s*\b(PhD|DSc|Prof\.?|Professor|Ph\.D\.)\b\.?", re.I)
 # Maturity level of a work (point size): 1 reports only, 2 defended thesis, 3 preprint, 4 peer-reviewed.
 PREPRINT = re.compile(
@@ -100,10 +99,6 @@ TRANSLIT = dict(
 )
 
 
-def plain(cell: str) -> str:
-    return re.sub(r"\s+", " ", LINK.sub(r"\1", cell).replace("<br>", " ")).strip()
-
-
 def advisor_key(name: str) -> str:
     """'Strijov V.V', 'Vadim Strijov', 'Y.V. Dorn' -> 'strijov'."""
     low = name.lower()
@@ -117,8 +112,8 @@ def advisor_key(name: str) -> str:
 
 
 def advisors(cell: str) -> list[tuple[str, str]]:
-    """Advisor cell -> [(key, name as written)]; adjacent links are separate advisors."""
-    cell = DEGREE.sub("", LINK.sub(r"\1;", cell))
+    """Split historical supervisor labels that list several people."""
+    cell = DEGREE.sub("", cell)
     out = []
     for name in re.split(r"<br\s*/?>|;|,|\(|\)|\band\b|\bи\b", cell):
         name = name.strip(" ,.[]()<>")
@@ -138,70 +133,47 @@ def student_key(name: str) -> str:
     return "_".join(sorted(NAME_ALIAS.get(t, t) for t in tokens))
 
 
-def academic_year(period: str) -> int:
-    """'Fall 2025' -> 2026 (the year the academic year ends); 'Spring 2026' and '2026' -> 2026."""
-    year = int(period[-4:])
-    return year + 1 if period.startswith("Fall") else year
+def research_rows() -> Iterator[dict]:
+    names: dict[str, str] = {}
+    for path in (ROOT / "content" / "people").glob("*.md"):
+        if "." in path.stem:
+            continue
+        metadata = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+        name = yaml.safe_load(metadata)["name"]
+        names[path.stem] = name["en"] if "en" in name else name["ru"]
 
-
-def table_rows(path: Path, kind: str):
-    period = level = None
-    header: list[str] = []
-    for line in path.read_text().splitlines():
-        if line.startswith("### "):
-            period = line[4:].strip()
-        elif line.startswith("#### "):
-            level = line[5:].strip()
-        elif line.startswith("|"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if re.fullmatch(r":?-+:?", cells[0].replace(" ", "")):
-                continue
-            if cells[0] in ("Student", "PhD Student"):
-                header = cells
-                continue
-            row = dict(zip(header, cells))
-            student = plain(row[header[0]])
-            if not student:  # the tables have a few empty placeholder rows
-                continue
-            links = [
-                (label.strip(), url.strip())
-                for col, cell in row.items()
-                if col not in ("Student", "PhD Student", "Advisor", "Title")
-                for label, url in LINK.findall(cell)
-                if url.startswith("http")
-            ]
+    for folder in ("reports", "theses"):
+        thesis = folder == "theses"
+        for path in sorted((RESEARCH / folder).glob("*/*.yml")):
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            period = path.parent.name
+            fall = period.startswith("fall_")
+            resources = [data[k] for k in ("project", "paper", "slides")] if thesis else data["links"]
+            labels = [names[a] if isinstance(a, str) else a["label"] for a in data["supervisors"]]
             yield {
-                "kind": kind,
-                "year": academic_year(period),
-                "term": 2
-                if kind == "thesis"
-                else 0
-                if period.startswith("Fall")
-                else 1,
-                "stage": "phd"
-                if "PhD" in level
-                else "master"
-                if "Master" in level
-                else "bachelor",
-                "student": student,
-                "title": plain(row["Title"]),
-                "advisors": advisors(row["Advisor"]),
-                "links": links,
+                "kind": "thesis" if thesis else "report",
+                "year": int(period[-4:]) + int(fall),
+                "term": 2 if thesis else 0 if fall else 1,
+                "stage": data["level"],
+                "order": data.get("order", float("inf")),
+                "student": data["student_name"] if "student_name" in data else names[data["student"]],
+                "title": data["title"],
+                "advisors": [pair for label in labels for pair in advisors(label)],
+                "links": [(item["label"], item["url"]) for item in resources if "url" in item],
             }
 
 
 def collect_works() -> tuple[list[dict], dict[str, Counter]]:
     groups: dict[str, list[dict]] = defaultdict(list)
     spellings: dict[str, Counter] = defaultdict(Counter)
-    for kind, path in TABLES.items():
-        for row in table_rows(path, kind):
-            groups[f"{student_key(row['student'])}__{row['stage']}"].append(row)
-            for key, name in row["advisors"]:
-                spellings[key][name] += 1
+    for row in research_rows():
+        groups[f"{student_key(row['student'])}__{row['stage']}"].append(row)
+        for key, name in row["advisors"]:
+            spellings[key][name] += 1
     works = []
     for wid, rows in groups.items():
         # Chronological: Fall and Spring of one academic year share `year`, the thesis comes last.
-        rows.sort(key=lambda r: (r["year"], r["term"]))
+        rows.sort(key=lambda r: (r["year"], r["term"], r["order"]))
         last = rows[-1]
         advisor_count = Counter(key for r in rows for key, _ in r["advisors"])
         # The latest row (the thesis, if any) has the current links.

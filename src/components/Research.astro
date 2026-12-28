@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import { byPerson, people, semesters, today, text, translations } from "../lib/site";
+import { archiveSections } from "../lib/research";
+import Layout from "./Layout.astro";
+import Citations from "./Citations.astro";
+
+const {lang,archive,path} = Astro.props;
+const reports = archive === "reports";
+const intro = text("research/"+archive,lang)!;
+const {Content} = await render(intro);
+const original = intro.id.endsWith("/ru") ? "ru" : "en";
+const names = new Map(people.map(({id,data}) => [id, data.name.en ?? data.name.ru!]));
+const sections = archiveSections(await getCollection(archive),byPerson);
+const title = translations[lang].titles[reports ? "nir" : "thesis"];
+const toc = reports ? "h1, h2, h3" : "h3, h4";
+const upcoming = semesters.filter(s => s.data.end >= today).slice(0,2);
+const terms = upcoming.length ? upcoming : semesters.slice(-1);
+const periods = reports ? terms.map(t => t.id) : [...new Set(terms.map(t => t.id.slice(-4)))].reverse();
+const actions = periods.map(period => {
+  const [season,year] = period.split("_");
+  const when = reports ? translations[lang].schedule.seasons[season] + " " + year : period;
+  const add = lang === "ru" ? (reports ? "Добавить отчёт" : "Добавить диплом") : (reports ? "Add a report" : "Add a thesis");
+  return {template:reports ? "report.yml" : "thesis.yml", title:add+" · "+when,
+    path:"content/research/"+archive+"/"+period+"/lastname_ii.yml"};
+});
+const edits = [[lang === "ru" ? "Введение" : "Introduction",intro.filePath]];
+for (const section of sections) for (const group of section.groups) for (const row of group.rows) {
+  const name = row.data.student_name ?? names.get(row.data.student!);
+  const student = row.data.student && byPerson.get(row.data.student);
+  const aliases = student ? Object.values(student.name).join(" ") : "";
+  const [season,year] = section.id.split("-");
+  const period = reports ? translations[lang].schedule.seasons[season] + " " + year : section.title;
+  edits.push([name+" · "+period,row.filePath,aliases]);
+}
+---
+<Layout {lang} {title} description={intro.data.description} {path} {edits} {original} {toc} {actions} research>
+  <Content/>
+  {sections.map(s => <>
+    <h3 id={s.id}>{s.title}</h3>
+    {s.groups.map(g => <>
+      <h4 id={g.id}>{g.label}</h4>
+      <table>
+        <thead><tr>{g.columns.map(col => <th class:list={{year:col === "Year"}}>{col}</th>)}</tr></thead>
+        <tbody>
+          {g.rows.map(row => {
+            const r = row.data;
+            const name = r.student_name ?? names.get(r.student!);
+            return <tr>
+              <td>{r.student_url ? <a href={r.student_url}>{name}</a> : name}</td>
+              {g.phd && <td class="year">{r.year}</td>}
+              <td>{r.title}</td>
+              <td><Citations items={r.supervisors} {names}/></td>
+              {row.collection === "reports" ? <td><Citations items={row.data.links} {names}/></td> :
+                [row.data.project,row.data.paper,row.data.slides].map(link => <td><a href={link.url}>{link.label}</a></td>)}
+            </tr>;
+          })}
+        </tbody>
+      </table>
+    </>)}
+  </>)}
+</Layout>
+<style>
+  th, td { text-align: left; }
+  .year { text-align: center; }
+</style>

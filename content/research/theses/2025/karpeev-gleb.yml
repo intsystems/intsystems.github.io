@@ -1,0 +1,16 @@
+student_name: Karpeev Gleb
+level: bachelor
+title: Generative models for forecasting time series sets
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+project:
+  label: Project
+  url: https://github.com/intsystems/2024-Project-152/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/2024-Project-152/blob/master/paper/thesis%20latest.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/2024-Project-152/blob/master/slides/slides%20latest.pdf
+order: 23

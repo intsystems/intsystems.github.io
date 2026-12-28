@@ -1,0 +1,12 @@
+student_name: Zharov Georgiy
+level: master
+year: 1
+title: Search for an effective architecture for solving the problem of obtaining multimodal embeddings for three or more modalities
+supervisors: []
+links:
+- label: Slides
+  url: https://github.com/Egor-s-gor/Zharov_2023_NIR/tree/main/slides
+- label: Code
+  url: https://github.com/Egor-s-gor/Zharov_2023_NIR/tree/main/code
+  before: " "
+order: 26

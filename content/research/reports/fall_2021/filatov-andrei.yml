@@ -1,0 +1,14 @@
+student_name: Filatov Andrei
+level: master
+year: 1
+title: Task Discovery
+supervisors:
+- label: Victor Lempitsky
+  url: https://faculty.skoltech.ru/people/victorlempitsky
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+  before: " "
+links:
+- label: Report
+  url: https://github.com/Intelligent-Systems-Phystech/Filatov-MS-Thesis/blob/master/FilatovAndrei(S9)2021.pdf
+order: 23

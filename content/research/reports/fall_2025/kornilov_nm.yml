@@ -1,0 +1,14 @@
+student: kornilov_nm
+student_url: https://scholar.google.com/citations?user=zvQZigsAAAAJ&hl=ru
+level: phd
+year: 1
+title: Методы оптимизации, устойчивые к тяжелым шумам
+supervisors:
+- label: Alexander Gasnikov, DSc
+  url: https://scholar.google.com/citations?user=AmeE8qkAAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://arxiv.org/pdf/2502.07923
+- label: Slides
+  url: https://drive.google.com/file/d/1YYPKeRNQWb8v24co4cWCCjLOFIasQWX-/view?usp=sharing
+order: 5

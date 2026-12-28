@@ -1,0 +1,11 @@
+student_name: Bair Mikhailov
+level: master
+year: 1
+title: Undersampled MRI Reconstruction
+supervisors:
+- label: Dylov D.V
+  url: https://faculty.skoltech.ru/people/dmitrydylov
+links:
+- label: Slides
+  url: https://github.com/intsystems/MRI_Reconstruction/blob/master/slides/slides.pdf
+order: 18

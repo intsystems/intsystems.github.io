@@ -1,0 +1,17 @@
+student: kiselev_ns
+student_url: https://kisnikser.github.io/
+level: master
+title: Методы определения достаточного размера выборки в параметрических моделях
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+project:
+  label: Project
+  url: https://github.com/intsystems/Kiselev-MS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Kiselev-MS-Thesis/blob/main/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Kiselev-MS-Thesis/blob/main/slides/main.pdf
+order: 7

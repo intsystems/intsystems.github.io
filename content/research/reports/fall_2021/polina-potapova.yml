@@ -1,0 +1,11 @@
+student_name: Polina Potapova
+level: phd
+year: 2
+title: Topic modeling for multilingual topic search
+supervisors:
+- label: Vorontsov K.V.
+  url: http://www.machinelearning.ru/wiki/index.php?title=User:Vokov
+links:
+- label: Paper
+  url: https://github.com/Guince/PhDReports/blob/main/Neuroclustering.pdf
+order: 6

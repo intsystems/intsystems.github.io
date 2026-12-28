@@ -1,0 +1,16 @@
+student_name: Petr Babkin
+level: bachelor
+title: Differentiable algorithm for searching ensembles of deep learning models with diversity control
+supervisors:
+- label: Bakhteev O.Y.
+  url: https://scholar.google.ru/citations?user=7eWNuFkAAAAJ&hl=en
+project:
+  label: Project
+  url: https://github.com/intsystems/2023-Project-120/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/2023-Project-120/blob/master/paper/EdgeNES_diploma-5.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/2023-Project-120/blob/master/slides/EdgeNES_slides.pdf
+order: 20

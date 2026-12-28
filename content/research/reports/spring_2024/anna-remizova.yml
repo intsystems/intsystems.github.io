@@ -1,0 +1,15 @@
+student_name: Anna Remizova
+level: bachelor
+year: 4
+title: reducing the dimension of the space of the trainable parameters in the domain adaptation problem
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+links:
+- label: Paper
+  url: https://github.com/intsystems/Remizova-BS-Thesis/tree/master/paper
+- label: Code
+  url: https://github.com/intsystems/Remizova-BS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Remizova-BS-Thesis/tree/master/slides
+order: 26

@@ -1,0 +1,16 @@
+student_name: Panchenko Sviatoslav
+level: master
+year: 2
+title: Bilinearity of geometric product for the task of signal decoding
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/Intelligent-Systems-Phystech/GeometricAlgebra/blob/main/paper/Panchenko2022MasterThesis.pdf
+- label: Slides
+  url: https://github.com/Intelligent-Systems-Phystech/GeometricAlgebra/blob/main/slides/Panchenko2022MasterPresentation.pdf
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/GeometricAlgebra/tree/main/code
+  before: " "
+order: 17

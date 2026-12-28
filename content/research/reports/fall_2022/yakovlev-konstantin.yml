@@ -1,0 +1,11 @@
+student_name: Yakovlev Konstantin
+level: master
+year: 1
+title: Concordant Neural Architecture Search on multi-domain data
+supervisors:
+- label: Bakhteev O.Y.
+  url: http://www.machinelearning.ru/wiki/index.php?title=Участник:Oleg_Bakhteev
+links:
+- label: Slides
+  url: https://github.com/Konstantin-Iakovlev/Slides/raw/main/IOI/main.pdf
+order: 20

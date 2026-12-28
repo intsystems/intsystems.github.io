@@ -1,0 +1,17 @@
+student: ksenofontov_gs
+level: master
+year: 2
+title: Adversarial Schrödinger Bridges
+supervisors:
+- label: Roman Isachenko
+  url: https://intsystems.github.io/ru/people/isachenko_rv/index.html
+links:
+- label: Code
+  url: https://github.com/gregkseno/masters-thesis/blob/master/code/adversarial_ipfp.ipynb
+- label: Slides
+  url: https://github.com/gregkseno/master-thesis/blob/master/slides/4th/4th%20term.pdf
+- label: Draft
+  url: https://github.com/gregkseno/master-thesis/blob/master/paper/paper.pdf
+- label: Draft
+  url: https://github.com/gregkseno/master-thesis/blob/master/paper/mipt.pdf
+order: 10

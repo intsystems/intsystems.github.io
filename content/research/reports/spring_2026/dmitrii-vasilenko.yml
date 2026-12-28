@@ -1,0 +1,16 @@
+student_name: Dmitrii Vasilenko
+student_url: https://github.com/Dimundel
+level: master
+year: 1
+title: Jacobian Analysis of a Recurrent Transformer Block
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vasilenko-MS-Thesis/blob/main/paper/Jacobian_Analysis_of_a_Recurrent_Transformer_Block.pdf
+- label: Code
+  url: https://github.com/intsystems/Vasilenko-MS-Thesis/tree/main/src
+- label: Slides
+  url: https://github.com/intsystems/Vasilenko-MS-Thesis/blob/main/slides/slides.pdf
+order: 19

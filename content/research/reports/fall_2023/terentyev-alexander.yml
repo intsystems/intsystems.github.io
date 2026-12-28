@@ -1,0 +1,15 @@
+student_name: Terentyev Alexander
+level: bachelor
+year: 4
+title: Classification of trajectories of dynamic systems with physics-informed neural networks
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://github.com/intsystems/Terentev-BS-Thesis/tree/master/paper/paper.pdf
+- label: Code
+  url: https://github.com/intsystems/Terentev-BS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Terentev-BS-Thesis/tree/master/paper/LNN_Classificator_Slides.pdf
+order: 32

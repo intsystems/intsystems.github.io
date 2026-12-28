@@ -1,0 +1,15 @@
+student_name: Kirill Semkin
+level: master
+year: 2
+title: Dynamical systems time series classification
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://github.com/intsystems/n_ode/blob/main/paper/node_classification_Semkin.pdf
+- label: Code
+  url: https://github.com/intsystems/n_ode/tree/main/experiment
+- label: Slides
+  url: https://github.com/intsystems/n_ode/blob/main/slides/neural_ode_Semkin_slides.pdf
+order: 6

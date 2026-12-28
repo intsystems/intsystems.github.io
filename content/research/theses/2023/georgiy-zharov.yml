@@ -1,0 +1,15 @@
+student_name: Georgiy Zharov
+level: bachelor
+title: Searching for links between fragments of manipulations with named entities in texts
+supervisors:
+- label: Vorontsov K.V.
+project:
+  label: Project
+  url: https://github.com/Egor-s-gor/Zharov-BS-Thesis/tree/main
+paper:
+  label: Paper
+  url: https://github.com/Egor-s-gor/Zharov-BS-Thesis/tree/main/paper
+slides:
+  label: Slides
+  url: https://github.com/Egor-s-gor/Zharov-BS-Thesis/tree/main/slides
+order: 10

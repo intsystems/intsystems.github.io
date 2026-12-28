@@ -1,0 +1,18 @@
+student_name: Latypov Ilgam
+level: master
+year: 1
+title: Functional multi-armed bandit and the best function identification problems
+supervisors:
+- label: Y.V. Dorn
+  url: https://scholar.google.com/citations?user=ByIc-l8AAAAJ&hl=ru
+links:
+- label: Paper
+  url: https://arxiv.org/pdf/2503.00509
+- label: Paper Int
+  url: https://github.com/intsystems/Latypov-MS-FMAB/blob/main/paper/FMAB.pdf
+- label: Slides
+  url: https://github.com/intsystems/Latypov-MS-FMAB/blob/main/slides/FMAB_presentation.pdf
+  before: " "
+- label: Code
+  url: https://github.com/intsystems/Latypov-MS-FMAB/tree/main
+order: 14

@@ -1,0 +1,16 @@
+student_name: Igor Ignashin
+student_url: https://scholar.google.com/citations?user=YXllYbsAAAAJ&hl=ru
+level: master
+year: 2
+title: Frank–Wolfe algorithm in machine learning
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/paper/MasterThesis.pdf
+- label: Code
+  url: https://github.com/intsystems/Ignashin_MS_thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Ignashin_MS_thesis/blob/master/slides/thesis_slides.pdf
+order: 11

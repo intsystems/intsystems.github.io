@@ -1,0 +1,16 @@
+student_name: Alexey Grigorev
+level: master
+year: 2
+title: Regularization of neural layer via construction of frame in parameter space
+supervisors:
+- label: Gneushev A.N.
+  url: https://scholar.google.com/citations?hl=en&user=sjlY2q8AAAAJ
+links:
+- label: Slides
+  url: https://drive.google.com/uc?id=19rg9DegVH_rQRsjpasatkpMCMpha3kDt&export=download
+- label: Code
+  url: https://github.com/formica-rufa/WO
+- label: Paper
+  url: https://drive.google.com/uc?id=1lVVXaKIkzWixxp8KK-imWGnvt0JDt1Is&export=download
+  before: "; "
+order: 13

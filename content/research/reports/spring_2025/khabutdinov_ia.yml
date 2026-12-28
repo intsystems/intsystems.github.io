@@ -1,0 +1,15 @@
+student: khabutdinov_ia
+level: master
+year: 2
+title: Исправление грамматических ошибок в домене низкоресурсных языков
+supervisors:
+- label: Grabovoy A.V.
+  url: https://andriygav.github.io
+links:
+- label: Publication
+  url: https://github.com/intsystems/masters-thesis/blob/main/SpellingCorrectionFinal.pdf
+- label: Publication
+  url: https://github.com/intsystems/masters-thesis/blob/main/PCS315-3%20(1).pdf
+- label: Slides
+  url: https://github.com/intsystems/masters-thesis/blob/main/presentation.pdf
+order: 9

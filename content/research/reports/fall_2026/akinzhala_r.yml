@@ -1,0 +1,16 @@
+student: akinzhala_r
+student_url: https://github.com/rknzhl
+level: bachelor
+year: 4
+title: Фазовая регрессия для пространственно-временных рядов
+supervisors:
+- label: Vadim Strijov, DSc
+  url: https://intsystems.github.io/ru/people/strijov_vv/index.html
+links:
+- label: Paper
+  url: https://github.com/intsystems/Akinzhala-BS-Thesis/blob/main/paper/main_ru.pdf
+- label: Code
+  url: https://github.com/intsystems/Akinzhala-BS-Thesis/tree/main/code
+- label: Slides
+  url: https://github.com/intsystems/Akinzhala-BS-Thesis/blob/main/slides/Akinzhala_NIR.pdf
+order: 15

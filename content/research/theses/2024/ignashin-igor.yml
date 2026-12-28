@@ -1,0 +1,16 @@
+student_name: Ignashin Igor
+level: bachelor
+title: Bayesian distillation of transformer-based models
+supervisors:
+- label: Grabovoy A. V.
+  url: https://andriygav.github.io
+project:
+  label: Project
+  url: https://github.com/intsystems/Ignashin-BS-Thesis
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Ignashin-BS-Thesis/blob/master/paper/Paper_Bayesian_distilation_Ignashin_BS_Thesis%20(9).pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Ignashin-BS-Thesis/blob/master/slides/Presentation_Bayesian_distilation_Ignashin_BS_Thesis%20(19).pdf
+order: 16

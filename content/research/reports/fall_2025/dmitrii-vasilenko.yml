@@ -1,0 +1,15 @@
+student_name: Dmitrii Vasilenko
+level: master
+year: 1
+title: Spectral Norm Bounds for the Jacobian of a Recurrent Transformer Block
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ&hl=ru&oi=sra
+links:
+- label: Paper
+  url: https://github.com/intsystems/Vasilenko-MS-Thesis/tree/main/paper
+- label: Code
+  url: https://github.com/intsystems/Physical-interpretation-of-attention/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Vasilenko-MS-Thesis/tree/main/slides
+order: 28

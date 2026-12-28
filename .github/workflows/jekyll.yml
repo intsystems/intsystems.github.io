@@ -12,10 +12,13 @@ on:
     - cron: "0 4 * * *" # 04:00 UTC = 07:00 Moscow
   workflow_dispatch:
 
+# The weekly refresh dispatches this workflow by filename.
+env:
+  PAGES_RENDERER: jekyll
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   # Deploys are serialized; PR builds run independently of each other
@@ -26,13 +29,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check renderer
+        run: |
+          case "$PAGES_RENDERER" in
+            jekyll|astro) ;;
+            *) echo "::error::Expected jekyll or astro"; exit 1 ;;
+          esac
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           fetch-depth: 0 # full history: needed to restore file mtimes from git
       # jekyll-sitemap derives <lastmod> from file mtimes; a fresh checkout would
       # stamp every page with "now". Restore the last-commit time of each file.
       - name: Restore file modification times from git
+        if: env.PAGES_RENDERER == 'jekyll'
         uses: chetan/git-restore-mtime-action@v2
       # Optimized images are cached by the hash of the ORIGINALS (evaluated
       # before optimization). On a hit the compressed set is restored and the
@@ -77,21 +88,46 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.1"
+          ruby-version: ${{ env.PAGES_RENDERER == 'astro' && '3.3' || '3.1' }}
           bundler-cache: true
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
+        if: env.PAGES_RENDERER == 'jekyll'
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - uses: actions/setup-node@v4
+        if: env.PAGES_RENDERER == 'astro'
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Build and verify Astro
+        if: env.PAGES_RENDERER == 'astro'
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+          SITE_TARGET: production
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ -n "$BASE_PATH" ] && [ "$BASE_PATH" != "/" ]; then
+            echo "::error::The Astro site requires a root Pages URL"
+            exit 1
+          fi
+          npm ci
+          npm run build
+          npm test
       - name: Upload artifact
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.PAGES_RENDERER == 'astro' && 'dist' || '_site' }}
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

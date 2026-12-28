@@ -1,0 +1,11 @@
+student_name: Alina Samokhina
+level: phd
+year: 1
+title: Continuous time representation for signal decoding
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Paper
+  url: https://www.overleaf.com/read/dmtgkgpnnjkg
+order: 2

@@ -1,0 +1,16 @@
+student_name: Rebrikov Alexey
+level: bachelor
+title: 'Variance Reduction Methods Do Not Need to Compute Full Gradients: Improved Efficiency through Shuffling'
+supervisors:
+- label: Beznosikov A.N.
+  url: https://anbeznosikov.github.io/
+project:
+  label: Project
+  url: https://github.com/intsystems/Rebrikov-BS-Thesis/tree/master
+paper:
+  label: Thesis
+  url: https://github.com/intsystems/Rebrikov-BS-Thesis/blob/master/paper/main.pdf
+slides:
+  label: Slides
+  url: https://github.com/intsystems/Rebrikov-BS-Thesis/blob/master/slides/main.pdf
+order: 13

@@ -1,0 +1,14 @@
+student_name: Kseniia Petrushina
+level: master
+year: 1
+title: Detection of hallucinations of language models
+supervisors:
+- label: Alexander Panchenko
+  url: https://msc.skoltech.ru/alexanderpanchenko
+links:
+- label: Slides
+  url: https://github.com/intsystems/Petrushina_2024_NIR/blob/сonsistency/slides/Consistency2023Slides.pdf
+- label: Code
+  url: https://github.com/intsystems/Petrushina_2024_NIR/tree/сonsistency/code
+  before: " "
+order: 20

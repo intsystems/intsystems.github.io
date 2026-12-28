@@ -1,0 +1,12 @@
+student_name: Vyacheslav Gorchakov
+level: bachelor
+year: 4
+title: Importance Sampling Approach to Chance-Constrained DC Optimal Power Flow
+supervisors:
+- label: Maximov Y.V.
+links:
+- label: Paper
+  url: https://arxiv.org/abs/2111.11729
+- label: Code
+  url: https://github.com/Intelligent-Systems-Phystech/Gorchakov-BS-thesis/tree/master/code
+order: 29

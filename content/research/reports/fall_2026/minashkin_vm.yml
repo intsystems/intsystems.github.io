@@ -1,0 +1,16 @@
+student: minashkin_vm
+student_url: https://github.com/minashkinvladislav
+level: master
+year: 2
+title: 'Extending Equilibrium Matching: Brachistochrone Finite-Time Potentials And Renormalization Semigroups For Few-Step Autonomous Generation'
+supervisors:
+- label: Andrey Grabovoy, PhD
+  url: https://scholar.google.com/citations?user=ZtI9pgsAAAAJ
+links:
+- label: Paper
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/blob/master/paper/Minashkin_MS_Thesis.pdf
+- label: Code
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/tree/master/code
+- label: Slides
+  url: https://github.com/intsystems/Minashkin-MS-Thesis/blob/master/slides/Minashkin_MS_Thesis_Slides.pdf
+order: 32

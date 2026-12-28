@@ -1,0 +1,15 @@
+student_name: Karpeev Gleb
+level: bachelor
+year: 4
+title: Порождающие модели для прогнозирования (наборов временных рядов) в метрическом вероятностном пространстве
+supervisors:
+- label: Strijov V.V.
+  url: http://www.ccas.ru/strijov/
+links:
+- label: Code
+  url: https://github.com/intsystems/2024-Project-152/blob/master/code/gen_score_based_models.ipynb
+- label: Paper
+  url: https://github.com/intsystems/2024-Project-152/blob/master/paper/diploma.pdf
+- label: Slides
+  url: https://github.com/intsystems/2024-Project-152/blob/master/slides/Karpeev.pdf
+order: 41
