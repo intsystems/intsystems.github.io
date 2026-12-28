@@ -5,7 +5,7 @@
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  z-index: 9999;
+  z-index: 1450;
   min-height: 44px;
   padding: .5rem 1rem .5rem .75rem;
   font: inherit;
@@ -130,6 +130,14 @@
 
 
 @media (max-width: $lt-width) {
-  .edit-floating-btn { right: 16px; bottom: 16px; }
+  .edit-floating-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border: 0;
+    span { display: none; }
+  }
   #edit-options { right: 16px; bottom: 72px; }
 }

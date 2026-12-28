@@ -1,3 +1,5 @@
+$mobile-nav-height: 56px;
+
 // Верхняя навигация. Структурные правила (collapse, dropdown, fixed-top)
 // лежат в _bootstrap_shim.scss; поведение — в javascript/navbar.js.
 
@@ -10,7 +12,7 @@
 
 @media (max-width: $md-width) {
   .navbar-page {
-    height: 30px;
+    height: $mobile-nav-height - 10px;
   }
 }
 
@@ -71,12 +73,6 @@
   border-radius: 0 !important;
 }
 
-@media (max-width: 1365px) {
-  .navbar-logo-ru {
-    display: none !important;
-  }
-}
-
 // Пункты меню
 .navbar {
   margin-bottom: 0;
@@ -121,6 +117,13 @@
   }
 }
 
+@media (min-width: $md-width + 1px) and (max-width: 1365px) {
+  .navbar-center > li > a {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
 .navbar-collapse {
   float: none;
 }
@@ -129,7 +132,8 @@
 %dropdown-panel {
   background-color: $bg-default;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: .75rem;
+  overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 0;
 
@@ -152,7 +156,7 @@
         text-decoration: none;
         font-size: $font-size-navbar;
         font-weight: 400;
-        transition: all 0.2s ease;
+        transition: color .2s, background-color .2s;
 
         &:hover,
         &:focus {
@@ -176,26 +180,13 @@
   }
 }
 
-// Кнопка-гамбургер (мобильные)
-.navbar-toggle,
-.navbar-default,
-.navbar-toggle:hover {
+.navbar-default {
   border: none;
-  background-color: $bg-default;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.navbar-toggle {
-  .icon-bar {
-    background-color: #333;
-    transition: background-color 0.3s ease;
-  }
-
-  &:hover .icon-bar,
-  &:focus .icon-bar {
-    background-color: $href-color;
-  }
+.navbar :focus-visible {
+  outline: 2px solid $href-color;
+  outline-offset: -2px;
 }
 
 // Правый блок: переключатель языка + соцсети (десктоп)
@@ -254,144 +245,181 @@ a.navbar-social {
   transition: opacity 0.3s ease;
 }
 
-// Мобильный блок языка/соцсетей — скрыт на десктопе
-.navbar-social-mobile {
+.navbar-languages, .navbar-social-mobile {
   display: none;
 }
 
 @media (max-width: $md-width) {
-  .navbar-brand {
-    display: none !important;
-  }
-
-  .navbar-social-block {
-    display: none !important;
-  }
-}
-
-// Collapsed (hamburger) layout up to $md-width, same breakpoint as _bootstrap_shim.scss
-@media (max-width: $md-width) {
   .navbar {
-    min-height: auto;
-    padding: 0;
-  }
-
-  // Меню раскрывается без ограничений по высоте
-  .collapse {
-    max-height: none !important;
-    overflow: visible !important;
+    z-index: 1500;
   }
 
   .navbar-container {
-    grid-template-columns: 1fr;
-    justify-content: center;
+    display: block;
     padding: 0;
-    min-height: auto;
+    border-bottom: 1px solid #eee;
+  }
 
-    .navbar-header {
-      justify-self: stretch;
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 5px 15px;
+  .navbar-social-block { display: none; }
 
-      .navbar-toggle {
-        margin: 0;
-        padding: 8px;
-        float: none;
-      }
+  .navbar-header {
+    width: 100%;
+    height: $mobile-nav-height - 1px;
+    padding: 0 12px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .navbar-brand {
+    margin-right: auto;
+    height: 36px;
+    img { height: 36px !important; }
+  }
+
+  .navbar-languages {
+    display: flex;
+    align-items: center;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      text-decoration: none;
+      font-size: $font-size-small;
+      font-weight: 600;
+      color: #666;
+      &.active, &:hover, &:focus-visible { color: $href-color; }
     }
 
-    .navbar-collapse {
-      grid-column: 1;
-      justify-self: stretch;
-      width: 100%;
-      max-height: none !important;
-      overflow: visible !important;
-
-      // Меню по левому краю
-      .navbar-center {
-        text-align: left;
-
-        > li {
-          display: block;
-          width: 100%;
-          padding: 0 5px;
-          margin: 0;
-
-          > a {
-            display: block;
-            width: 100%;
-            padding: 10px;
-            border-bottom: 1px solid #f0f0f0;
-          }
-        }
-      }
+    a + a { position: relative; }
+    a + a::before {
+      content: "";
+      position: absolute;
+      height: 1rem;
+      width: 1px;
+      left: 0;
+      background: #ddd;
     }
   }
 
-  // Мобильный блок языка/соцсетей
-  .navbar-social-mobile {
-    display: block !important;
+  .navbar-toggle {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
     padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #333;
 
-    .navbar-social-mobile-item {
-      margin-bottom: 10px;
+    .icon-bar { background: currentColor; }
+    &[aria-expanded="true"] {
+      background: $href-bg-color;
+      color: $href-color;
+      .icon-bar:first-child { transform: translateY(6px) rotate(45deg); }
+      .icon-bar:nth-child(2) { opacity: 0; }
+      .icon-bar:last-child { transform: translateY(-6px) rotate(-45deg); }
+    }
+  }
 
-      .navbar-social-mobile-label {
-        display: block;
-        font-family: $font-primary;
-        margin-bottom: 6px;
-      }
+  .navbar-collapse {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 12px;
+    width: calc(100% - 24px);
+    max-width: 24rem;
+    max-height: calc(100vh - #{$mobile-nav-height + 18px});
+    max-height: calc(100dvh - #{$mobile-nav-height + 18px});
+    overscroll-behavior: contain;
+    padding: .5rem;
+    border: 1px solid #eee;
+    border-radius: 1rem;
+    background: $bg-default;
+    box-shadow: 0 6px 24px rgba(0,0,0,.15);
+  }
 
-      .navbar-social-mobile-links {
-        display: flex;
-        gap: 12px;
+  .navbar-center {
+    margin: 0;
 
-        a {
-          color: #333;
-          text-decoration: none;
-          font-size: 0.95rem;
-          font-weight: 400;
-          padding: 4px 8px;
-          transition: all 0.2s ease;
+    > li {
+      padding: 0;
 
-          &.active {
-            background-color: $href-color;
-            color: white;
-          }
-
-          &:hover,
-          &:focus {
-            color: $href-color;
-            background-color: white;
-          }
-
-          &.active:hover {
-            background-color: darken($href-color, 10%);
-            color: white;
-          }
-        }
-      }
-
-      .navbar-social-mobile-icons {
+      > a {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        justify-content: space-between;
+        min-height: 46px;
+        padding: .75rem;
+        border-radius: .75rem;
+      }
+    }
 
+    .dropdown-toggle::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-right: .4rem;
+      border-right: 2px solid;
+      border-bottom: 2px solid;
+      transform: rotate(45deg);
+    }
+
+    .open > .dropdown-toggle {
+      color: $href-color;
+      &::after { transform: rotate(225deg); }
+    }
+
+    > li.dropdown .dropdown-menu {
+      border: 0;
+      box-shadow: none;
+
+      ul li {
+        border: 0;
+        padding: 0;
         a {
-          text-decoration: none;
-          color: #333;
-          font-size: 1.3rem;
-          transition: color 0.2s ease;
-
-          &:hover,
-          &:focus {
-            color: $href-color;
-          }
+          padding: .75rem .75rem .75rem 1.75rem;
+          white-space: normal;
+          font-size: $font-size-small;
+          border-radius: .75rem;
         }
       }
     }
+
+    a.name[aria-current="page"] {
+      color: $href-color;
+      font-weight: 600;
+      background: $href-bg-color;
+    }
   }
+
+  .navbar-social-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: .5rem;
+    padding-top: .5rem;
+    border-top: 1px solid #eee;
+
+    a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      text-decoration: none;
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar-collapse.in { animation: menu-open .18s ease-out; }
+    .navbar-toggle .icon-bar, .dropdown-toggle::after { transition: transform .18s, opacity .18s; }
+  }
+}
+
+@keyframes menu-open {
+  from { opacity: 0; transform: translateY(-6px); }
 }
