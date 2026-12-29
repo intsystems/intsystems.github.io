@@ -107,9 +107,8 @@ $rm-ink: #333;
 }
 
 .research-map__zoom {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  justify-content: flex-end;
+  padding: .5rem;
   display: flex;
   gap: 0.3rem;
 }
@@ -389,11 +388,6 @@ $rm-ink: #333;
   }
 }
 
-.research-map__hint {
-  color: #777;
-  margin: 0;
-}
-
 .research-map__legend-item {
   display: inline-flex;
   align-items: center;
@@ -412,4 +406,50 @@ $rm-ink: #333;
   margin: 0.5rem 0 0;
   font-size: $font-size-small;
   line-height: 1.6;
+}
+
+.research-map__controls {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin: .75rem 0;
+  flex-wrap: wrap;
+  select, button {
+    border: 1px solid #ccc;
+    border-radius: .6rem;
+    background: white;
+    color: #333;
+    font: inherit;
+    padding: .5rem;
+    min-height: 44px;
+    max-width: 100%;
+  }
+  output { margin-left: auto; }
+}
+.research-map__ranked, .research-map__controls button { display: none; }
+.research-map__hub:hover text, .research-map__hub:focus-visible text,
+.research-map__hub[aria-pressed=true] text { visibility: visible !important; }
+.research-map__panel-title { scroll-margin-top: 96px; }
+.research-map__ranked button, .research-map__cell button {
+  display: block;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 42px;
+  min-width: 42px;
+}
+.research-map__cell { padding: 0; }
+@media (max-width: $lt-width) {
+  .research-map.has-controls {
+    .research-map__chips, .research-map__panel + h2,
+    .table-scroll:has(.research-map__matrix), .research-map__matrix { display: none; }
+  }
+  .research-map__controls select { width: 100%; }
+  .research-map__ranked, .research-map__controls button { display: block; }
+  .research-map__ranked summary { padding: .65rem 0; cursor: pointer; }
+  .research-map__ranked details { border-top: 1px solid #ddd; padding-left: 1rem; }
+  .research-map__ranked button { text-align: left; }
 }

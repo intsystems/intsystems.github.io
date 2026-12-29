@@ -116,6 +116,11 @@ for (const [i,s] of semesters.entries()) {
   }
 }
 
+export function fullDate(lang: Language, date: string) {
+  return new Date(date).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US",
+    {timeZone:"UTC",month:"long",day:"numeric",year:"numeric"});
+}
+
 export function dateLabel(t: Record<string,any>, lang: Language, date: Date | string, end?: string) {
   const d = new Date(date);
   const month = t.months["m" + (d.getUTCMonth() + 1)];

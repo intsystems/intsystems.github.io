@@ -342,6 +342,22 @@
 }
 
 /* Стрелки навигации (как у bulma-carousel: белые круги с шевроном) */
+.carousel-pause {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    font: inherit;
+    font-size: $font-size-small;
+    color: #333;
+    background: white;
+    border-radius: 2rem;
+    border: 1px solid #e5e5e5;
+    z-index: 2;
+    cursor: pointer;
+}
+
 .carousel-nav {
     position: absolute;
     top: calc(50% - 1.5rem); /* по центру изображения, минус подпись */

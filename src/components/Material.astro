@@ -24,7 +24,7 @@ if (conferences && !after) throw Error(page.filePath+": mark the conference cale
 <Layout {lang} {title} {original} {edits} {toc} path={"/materials/"+material+"/"} description={page.data.description}>
   <Fragment set:html={map ? before.replace("[years]",map.years) : before}/>
   {conferences && <>
-    <Deadlines events={conferences.data.conferences}/>
+    <Deadlines {lang} events={conferences.data.conferences}/>
     <div class="conference-references" set:html={after}/>
   </>}
   {map && <ResearchMap {map} {lang}/>}

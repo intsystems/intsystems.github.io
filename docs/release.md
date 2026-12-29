@@ -19,6 +19,10 @@ Check these consumers when updating the corresponding records in `content/`.
 | `research_stats.py` | `_i18n/en/thesis.md` |
 | `sync_site.py` | `_i18n/ru.yml`, `_people/`, `_course/`, `_i18n/en/thesis.md`, `_data/schedule.yml`, `_data/stats.yml`, and images |
 
+All three readers live in [kisnikser/intsystems-media](https://github.com/kisnikser/intsystems-media/tree/main/scripts).
+Run `node tools/review-data.mjs` to compare OpenReview IDs, Russian names, schedule entries, and thesis titles.
+The preview job includes the report and runs `python scripts/build_research_map.py --check` to flag missing classifications without downloading PDFs or running the embedding model.
+
 ## Publishing source
 
 Check the [Pages environment] against `git rev-parse origin/main` after `git fetch`.

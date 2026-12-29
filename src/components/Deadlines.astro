@@ -1,7 +1,6 @@
 ---
-import {today} from "../lib/site";
-const {events} = Astro.props;
-const format = date => new Date(date).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"2-digit",year:"numeric"});
+import {fullDate,today} from "../lib/site";
+const {events,lang} = Astro.props;
 const upcoming = events.filter(c => c.active && c.submission_deadline >= today).map(c => {
   const abstract = c.abstract_deadline >= today;
   const deadline = abstract ? c.abstract_deadline : c.submission_deadline;
@@ -20,17 +19,17 @@ const upcoming = events.filter(c => c.active && c.submission_deadline >= today).
         <div class="conference-deadline-box">
           {abstract && <div class="deadline-row deadline-row--abstract">
             <span class="deadline-label">Abstract Deadline</span>
-            <span class="deadline-date">{format(c.abstract_deadline)}</span>
+            <span class="deadline-date"><time lang={lang} datetime={c.abstract_deadline}>{fullDate(lang,c.abstract_deadline)}</time></span>
           </div>}
           {(!abstract || c.submission_deadline !== c.abstract_deadline) && <div class="deadline-row">
             <span class="deadline-label">Submission Deadline</span>
-            <span class="deadline-date">{format(c.submission_deadline)}</span>
+            <span class="deadline-date"><time lang={lang} datetime={c.submission_deadline}>{fullDate(lang,c.submission_deadline)}</time></span>
           </div>}
           {days <= 30 && <div class="deadline-warning">
             ⚠️ Only {days} days left until {abstract ? "abstract" : "submission"} deadline!
           </div>}
         </div>
-        <div class="conference-info">📅 Conference: {format(c.conference_date)}</div>
+        <div class="conference-info">📅 Conference: <time lang={lang} datetime={c.conference_date}>{fullDate(lang,c.conference_date)}</time></div>
         <div class="conference-info">📍 {c.location}</div>
       </a>)}
   </div>

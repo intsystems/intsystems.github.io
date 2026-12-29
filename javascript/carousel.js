@@ -21,8 +21,14 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.setAttribute('aria-label', label);
         return btn;
     }
-    var prev = makeButton('prev', 'Previous slide');
-    var next = makeButton('next', 'Next slide');
+    const ru = document.documentElement.lang === 'ru';
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.className = 'carousel-pause';
+    wrap.prepend(pause);
+    var prev = makeButton('prev', ru ? 'Предыдущий слайд' : 'Previous slide');
+    var next = makeButton('next', ru ? 'Следующий слайд' : 'Next slide');
     wrap.appendChild(prev);
     wrap.appendChild(next);
 
@@ -32,12 +38,12 @@ document.addEventListener('DOMContentLoaded', function () {
         index = (i + items.length) % items.length;
         carousel.scrollTo({
             left: index * carousel.clientWidth,
-            behavior: smooth === false ? 'auto' : 'smooth'
+            behavior: motion.matches || smooth === false ? 'auto' : 'smooth'
         });
     }
 
-    prev.addEventListener('click', function () { goTo(index - 1); restart(); });
-    next.addEventListener('click', function () { goTo(index + 1); restart(); });
+    prev.addEventListener('click', function () { goTo(index - 1); });
+    next.addEventListener('click', function () { goTo(index + 1); });
 
     // Keep index in sync with manual swipes
     var scrollTimer;
@@ -51,24 +57,32 @@ document.addEventListener('DOMContentLoaded', function () {
     // Keep the current slide aligned when the window is resized
     window.addEventListener('resize', function () { goTo(index, false); });
 
-    // Autoplay (5s, as before), paused on hover/touch and
-    // disabled entirely for prefers-reduced-motion users
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var timer = null;
-
-    function start() {
-        if (reducedMotion || timer) return;
-        timer = setInterval(function () { goTo(index + 1); }, 5000);
+    let paused = false;
+    let hovering = false;
+    let timer;
+    function update() {
+        clearInterval(timer);
+        pause.hidden = motion.matches;
+        pause.textContent = paused ? (ru ? 'Продолжить' : 'Play') : (ru ? 'Пауза' : 'Pause');
+        if (!paused && !motion.matches && !hovering && !document.hidden) {
+            timer = setInterval(() => goTo(index + 1), 5000);
+        }
     }
     function stop() {
-        clearInterval(timer);
-        timer = null;
+        paused = true;
+        update();
     }
-    function restart() { stop(); start(); }
-
-    wrap.addEventListener('mouseenter', stop);
-    wrap.addEventListener('mouseleave', start);
+    pause.addEventListener('click', () => { paused = !paused; update(); });
+    wrap.addEventListener('focusin', event => { if (event.target !== pause) stop(); });
+    pause.addEventListener('focus', () => { if (pause.matches(':focus-visible')) stop(); });
+    wrap.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') { hovering = true; update(); }
+    });
+    wrap.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') { hovering = false; update(); }
+    });
     carousel.addEventListener('touchstart', stop, { passive: true });
-    carousel.addEventListener('touchend', start, { passive: true });
-    start();
+    motion.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    update();
 });

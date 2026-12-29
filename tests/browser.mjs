@@ -71,6 +71,14 @@ try {
           await page.addStyleTag({content:".fade-in-section,.fade-in-left,.fade-in-right{opacity:1!important;transition:none!important;transform:none!important}"});
           await page.locator("main img").evaluateAll(images => Promise.all(images.map(i => {i.loading="eager";return i.decode();})));
         }
+        // English fallback labels and subscription controls only exist in Astro.
+        await page.locator(".original-language,.map-coverage,.calendar-links,.semester-status").evaluateAll(nodes => nodes.forEach(n => n.remove()));
+        if (route === "materials/conferences") await page.locator("time[datetime]").evaluateAll(nodes => {
+          for (const node of nodes) {
+            const date = new Date(node.dateTime);
+            node.textContent = date.toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"2-digit",year:"numeric"});
+          }
+        });
         texts.push(await page.locator("main").evaluate(el => el.innerText.replace(/\s+/g," ").trim()));
         if (["","materials/blog","instructors","course","course/deep_learning"].includes(route)) await page.addStyleTag({content:".edit-floating-btn {visibility:hidden!important}"});
         // Astro also links students who have no legacy profile.
@@ -160,6 +168,7 @@ try {
     await checkTemplates(archive === "nir" ? "report.yml" : "thesis.yml");
   }
   for (const prefix of ["","ru/"]) {
+    await page.setViewportSize({width:1280,height:900});
     await open("dist",prefix+"materials/research-map");
     const rows = page.locator(".research-map__work:not([hidden])");
     const topic = page.locator("button[data-topic]").first();
@@ -169,7 +178,7 @@ try {
     await rows.first().locator("button").click();
     assert.equal(await rows.count(),1);
     await page.locator("[data-reset]").click();
-    assert.equal(await rows.count(),0);
+    assert.equal(await rows.count(),await page.locator(".research-map__work").count());
     const hub = page.locator(".research-map__hub").first();
     await hub.press("Enter");
     assert.equal(await hub.getAttribute("aria-pressed"),"true");

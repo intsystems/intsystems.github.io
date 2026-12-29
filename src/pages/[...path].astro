@@ -105,6 +105,13 @@ archive ? <Research {lang} {archive} path={"/"+slug+"/"}/> :
   {slug === "students" && <Students {lang}/>}
   {Intro && <>
     <Intro/>
+    <details class="calendar-links">
+      <summary>{lang === "ru" ? "Подписаться на важные даты" : "Subscribe to key dates"}</summary>
+      <p>{lang === "ru" ? "Скопируйте ссылку в календарь для подписки. Время московское. Еженедельные занятия в календарь не входят." : "Copy a link into your calendar app to subscribe. Times are in Moscow time. Weekly classes are excluded."}</p>
+      {["all","2","3","4","5","6","phd"].map(group => <a href={"/calendar/"+lang+"-"+group+".ics"}>
+        {group === "all" ? (lang === "ru" ? "Все даты" : "All dates") : group === "phd" ? "PhD" : lang === "ru" ? group+" курс" : "Year "+group}
+      </a>)}
+    </details>
     {upcoming.map(entry => <Semester {entry} {lang}/>)}
     {past.length > 0 && <details class="data-table">
       <summary><h3>{t.schedule.past}</h3></summary>

@@ -14,7 +14,8 @@ test("Every article has one canonical URL, matching source, cover metadata and s
     const url = origin+"/"+path+"/";
     assert(page.includes('data-file="content/blog/'+id+'.md"'),id);
     assert(page.includes('property="og:url" content="'+url+'"'),id);
-    assert(page.includes('id="MathJax-script"') && page.includes('src="/javascript/mermaid_init.js"'),id);
+    assert(page.includes('id="MathJax-script"'),id);
+    assert.equal(page.includes('src="/javascript/mermaid_init.js"'),page.includes('class="language-mermaid"'),id);
     const records = Array.from(page.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),m => JSON.parse(m[1]));
     const post = records.find(r => r["@type"] === "BlogPosting");
     assert.equal(post.url,url);
@@ -67,5 +68,17 @@ test("Admission and the schedule share dated sources", () => {
     for (const [,file] of page.matchAll(/data-file="(content\/schedule\/[^"]+)"/g)) {
       assert(readPage(prefix+"education").includes('data-file="'+file+'"'));
     }
+  }
+});
+
+test("Student pages keep unresolved placeholders visible and flag new ones", () => {
+  for (const base of ["","ru/"]) for (const [path,limit] of [
+    ["materials/nir-credit",4],["course/bayesian_model_selection",3],["education",0],
+    ["materials/nir",0],["materials/thesis",0],["students",0],
+  ]) {
+    const page = readPage(base+path);
+    const count = page.match(/class="todo"/g)?.length ?? 0;
+    assert(count <= limit,base+path+" has "+count+" placeholders");
+    assert.equal(page.match(/TODO:/g)?.length ?? 0,count);
   }
 });

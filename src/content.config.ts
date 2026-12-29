@@ -35,9 +35,13 @@ const date = z.union([z.iso.date(), z.date().transform(value => value.toISOStrin
 const semester = z.strictObject({
   start: date, end: date, draft: z.boolean().default(false), featured: z.boolean().default(false),
   key_dates: z.array(z.strictObject({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    groups: z.array(z.enum(["2","3","4","5","6","phd"])).nonempty().optional(),
+    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
+    revision: z.int().nonnegative().default(0), cancelled: z.boolean().default(false),
     date: date, date_end: date.optional(),
     en: z.string(), ru: z.string(), tag: z.literal("admission").optional(),
-  })).default([]),
+  }).refine(d => !d.date_end || (!d.time && d.date_end >= d.date), "Check the date range")).default([]),
   groups: z.array(z.strictObject({
     year_of_study: z.int().positive(), semester: z.int().positive(), day: z.enum(["monday","tuesday","wednesday","thursday","friday","saturday","sunday"]),
     courses: z.array(z.strictObject({

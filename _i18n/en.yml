@@ -155,7 +155,6 @@ titles:
 research_map:
   topics: Topics
   reset: Show all
-  hint: Select a topic, an advisor or a point on the map to list its works.
   zoom_in: Zoom in
   zoom_out: Zoom out
   zoom_reset: Reset
