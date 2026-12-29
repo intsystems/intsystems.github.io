@@ -31,7 +31,7 @@ For a large change, ask [@kisnikser] for review.
 Set `winter_theme: false` in [site settings] to remove all decorations on the next deployment.
 Set it back to `true` to follow the annual schedule.
 The daily build uses Moscow time.
-The lights and logo snowcap appear from December 1 through January 14.
+The lights and Santa hat appear from December 1 through January 14.
 Snow falls on the homepage from December 1 through the last day of February.
 
 ## Local development

@@ -1,11 +1,11 @@
-.snowcap {
+.santa-hat {
   position: relative;
 
   &::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: url("/images/logo/snowcap.svg") no-repeat center / contain;
+    inset: -4% 0;
+    background: url("/images/logo/santa-hat.svg") no-repeat center / contain;
     pointer-events: none;
   }
 }
@@ -50,5 +50,5 @@
 }
 
 @media print {
-  .garland, .snowcap::after, .hero__snow { display: none; }
+  .garland, .santa-hat::after, .hero__snow { display: none; }
 }
