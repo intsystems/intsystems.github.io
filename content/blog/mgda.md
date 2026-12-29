@@ -115,7 +115,7 @@ Because the network has limited capacity, these two tasks heavily compete. As se
 MGDA-UB, however, perfectly navigates the capacity competition, matching single-task performance without needing two separate networks.
 
 ###### Figure 1. Authors plot the obtained accuracy in detecting the left and right digits for all baselines. The grid-search results suggest that the tasks compete for model capacity. Proposed method is the only one that finds a solution that is as good as training a dedicated model for each task. Top-right is better.
-*![Placeholder: Figure 3 from paper - MultiMNIST Accuracy Profile](/images/blog/mgda/multimnist.png)*
+*![MultiMNIST accuracy for the left and right digits. The proposed method reaches the intersection of the single-task baselines.](/images/blog/mgda/multimnist.png)*
 
 ###### Table 1. Comparison of proposed method vs baselines on MultiMNIST.
 
@@ -135,7 +135,7 @@ Despite the massive number of tasks, MGDA-UB seamlessly scaled to 40 objectives,
 
 ###### Figure 2. Radar charts of percentage error per attribute on CelebA. Lower is better. Authors divide attributes into two sets for legibility: easy on the left, hard on the right. Zoom in for details.
 
-*![Placeholder: Figure 2 from paper - Radar charts of percentage error per attribute on CelebA](/images/blog/mgda/celeba.png)*
+*![Two radar plots compare attribute error rates on CelebA across single-task and multi-task learning methods.](/images/blog/mgda/celeba.png)*
 
 ###### Table 2. Comparison of proposed method vs baselines on CelebA.
 
@@ -155,9 +155,9 @@ Once again, MGDA-UB achieved state-of-the-art results across all three metrics. 
 
 ###### Figure 3. Authors plot the performance of all baselines for the tasks of semantic segmentation, instance segmentation, and depth estimation. They use mIoU for semantic segmentation, error of per-pixel regression (normalized to image size) for instance segmentation, and disparity error for depth estimation. To convert errors to performance measures, they use 1 - instance error and 1/disparity error. They plot 2D projections of the performance profile for each pair of tasks. Although they plot pairwise projections for visualization, each point in the plots solves all tasks. Top-right is better.
 
-![CS1](/images/blog/mgda/cityscapes_1.png)
-![CS2](/images/blog/mgda/cityscapes_2.png)
-![CS3](/images/blog/mgda/cityscapes_3.png)
+![Cityscapes semantic segmentation mIoU versus inverse disparity error. MGDA-UB exceeds both single-task baselines.](/images/blog/mgda/cityscapes_1.png)
+![Cityscapes semantic segmentation mIoU versus one minus instance error. MGDA-UB reaches the highest mIoU.](/images/blog/mgda/cityscapes_2.png)
+![Cityscapes instance segmentation score versus inverse disparity error. MGDA-UB is above and to the right of the single-task intersection.](/images/blog/mgda/cityscapes_3.png)
 
 ### 4. The Role of the Approximation (Ablation Study)
 

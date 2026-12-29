@@ -104,6 +104,19 @@ try {
     await page.locator(".research-map__controls button").click();
     assert(await page.locator(".research-map__svg").isVisible());
   }
+  const figures = Promise.withResolvers();
+  await page.route("**/images/blog/**",async route => {
+    await figures.promise;
+    await route.fallback();
+  });
+  await page.goto("http://localhost/materials/blog/fds/",{waitUntil:"domcontentloaded"});
+  const photos = page.locator("article img");
+  const sizes = () => photos.evaluateAll(images => images.map(i => [i.clientWidth,i.clientHeight]));
+  const reserved = await sizes();
+  figures.resolve();
+  assert(reserved.length && reserved.every(([w,h]) => w > 0 && h > 0));
+  await photos.evaluateAll(images => Promise.all(images.map(i => {i.loading="eager";return i.decode();})));
+  assert.deepEqual(await sizes(),reserved);
   await open("ru/");
   const pause = page.locator(".carousel-pause");
   await pause.tap();

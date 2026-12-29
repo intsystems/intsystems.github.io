@@ -137,7 +137,12 @@ Leave ambiguous matches for the department to verify.
 Copy the [post template] into [blog] and use a lowercase filename with hyphens.
 The filename becomes the public URL.
 Keep it stable after publication.
-Use a date like `2027-02-09`, start headings at `##`, and put images in `images/blog/<slug>/` at the repository root.
+Keep the original publication `date` in `YYYY-MM-DD` format.
+When a revision changes a result, derivation, or explanation, set `updated` to the revision date in the same format.
+The build rejects future dates and revisions earlier than publication.
+Write a short `summary` for the blog card and search preview.
+Start headings at `##` and put images in `images/blog/<slug>/` at the repository root.
+Use the brackets in `![alternative text](/images/blog/<slug>/figure.png)` to describe the comparison or result shown in each figure.
 Use `$...$` for inline math and put `$$` on separate lines around display math.
 Both indexes link to the original English post.
 

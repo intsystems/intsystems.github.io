@@ -21,7 +21,7 @@ A natural candidate is Hamiltonian Monte Carlo. It uses gradients and can move a
 
 That is exactly the question Son Luu and colleagues explore in “Is Gibbs sampling faster than Hamiltonian Monte Carlo on GLMs?” They show how caching intermediate computations changes the cost of a Gibbs step. In the best case, the speedup reaches roughly 300x. To understand why, all we need is one short formula and a way to measure how useful our samples are.
 
-![](/images/blog/gibbs-makes-a-comeback/gibbs-overview.png)
+![Conventional Gibbs recomputes the sum, cached Gibbs updates one term, and Hamiltonian Monte Carlo moves coordinates together.](/images/blog/gibbs-makes-a-comeback/gibbs-overview.png)
 
 ## What Does a Useful Sample Cost?
 
@@ -53,7 +53,7 @@ Gibbs sampling changes parameters one at a time. Hold every coefficient except t
 
 In ideal Gibbs sampling, each update is an exact draw from the conditional distribution. The paper's experiments use a more practical approach: *slice sampling* within each coordinate. Intuitively, it picks a random horizontal slice under the density curve and looks for a new position within the allowed part of that slice. This update preserves the desired conditional distribution, but it should not be confused with an independent, exact draw from it.
 
-![](/images/blog/gibbs-makes-a-comeback/slice-sampling.png)
+![Slice sampling draws a height below the density at the current point, then draws a new point within the slice at that height.](/images/blog/gibbs-makes-a-comeback/slice-sampling.png)
 
 Unlike Gibbs sampling, HMC uses momentum and gradient information. It introduces an auxiliary momentum variable and then computes a trajectory. This allows many coordinates to change together in a coordinated way.
 
@@ -93,7 +93,7 @@ The authors call this approach **Compute Graph Gibbs**, or **CGGibbs**. A probab
 
 Let's start with the most straightforward test. The authors generate logistic regression problems with 2 to 4096 parameters and measure the time needed for 1000 full sweeps. This comparison only includes Gibbs implementations.
 
-![](/images/blog/gibbs-makes-a-comeback/scaling.png)
+![Time for 1,000 CGGibbs sweeps grows roughly linearly with parameter count while the other samplers approach quadratic growth.](/images/blog/gibbs-makes-a-comeback/scaling.png)
 
 The blue CGGibbs curve roughly follows the linear reference line. As the dimension increases, the other implementations approach quadratic growth.
 
@@ -105,7 +105,7 @@ Of course, this plot confirms the computational speedup. It does not yet tell us
 
 The **colon** dataset contains 62 observations and 2000 gene expression features. The authors randomly shuffle the features and take progressively longer prefixes of that list. For each resulting problem, they compare CGGibbs with Stan NUTS.
 
-![](/images/blog/gibbs-makes-a-comeback/colon.png)
+![On the colon dataset, Stan NUTS takes less time per effective sample with few predictors and CGGibbs wins with many.](/images/blog/gibbs-makes-a-comeback/colon.png)
 
 NUTS wins on the left. With relatively few parameters, its more expensive moves pay off. Then the gap narrows, and CGGibbs takes the lead at higher dimensions.
 
@@ -117,7 +117,7 @@ Theory helps explain the tradeoff: CGGibbs scales favorably with the number of p
 
 Now for an intriguing observation from the experiments.
 
-![](/images/blog/gibbs-makes-a-comeback/sweeps.png)
+![Sweeps per effective sample peak at different predictor counts for sample sizes 8, 16, and 32, then decline.](/images/blog/gibbs-makes-a-comeback/sweeps.png)
 
 Beyond a certain point, the number of sweeps per useful sample starts to decrease. The authors link this to the conditioning stabilizing, or even improving, as the problem enters a regime with more features than observations.
 
@@ -134,7 +134,7 @@ Here are a few examples of the problem sizes:
 | BASEHOCK | 1993 | 4862 | Text |
 | gisette | 7000 | 5000 | Digit recognition |
 
-![](/images/blog/gibbs-makes-a-comeback/datasets.png)
+![Runtime per 100 effective samples across datasets. Points below the diagonal favor CGGibbs and points above favor Stan NUTS.](/images/blog/gibbs-makes-a-comeback/datasets.png)
 
 The diagonal means equal runtime. A point below it is a win for CGGibbs, while a point above it is a win for NUTS. The farther a point lies from the diagonal, the larger the difference. Most points fall on the CGGibbs side. The exception in this plot is **madelon**. Overall, the authors report an advantage on 11 of the 12 datasets, with a speedup of roughly 300x in the best case. The method looks particularly compelling on problems with many features relative to the number of observations.
 

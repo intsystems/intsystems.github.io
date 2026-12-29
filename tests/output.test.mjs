@@ -46,6 +46,35 @@ test("Sitemaps list existing canonical pages and all published profiles once", (
   }
 });
 
+test("Canonical pages have search previews, indexable HTML and reciprocal language links", () => {
+  const summaries = new Map();
+  const origin = "https://intsystems.github.io";
+  const urls = new Set(["","ru/"].flatMap(prefix =>
+    Array.from(readFileSync("dist/"+prefix+"sitemap.xml","utf8").matchAll(/<loc>([^<]+\/)<\/loc>/g),m => m[1])));
+  for (const file of pages("dist")) {
+    if (file.startsWith("files/")) continue;
+    const page = readFileSync("dist/"+file,"utf8");
+    if (page.includes('http-equiv="refresh"')) continue;
+    const url = origin+"/"+file.slice(0,-10);
+    const canonical = page.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    assert(urls.has(canonical),file);
+    assert.equal(urls.has(url),canonical === url,file);
+    assert.match(page,/<meta name="robots" content="index, follow/,file);
+    if (url !== canonical) continue;
+    const summary = page.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert(summary?.trim(),file);
+    assert(page.includes('property="og:description" content="'+summary+'"'),file);
+    assert(page.includes('name="twitter:description" content="'+summary+'"'),file);
+    if (summaries.has(summary)) console.warn("Shared description",summaries.get(summary),file);
+    summaries.set(summary,file);
+    const lang = file.startsWith("ru/") ? "ru" : "en";
+    const sibling = origin+(lang === "en" ? "/ru/" : "/")+file.replace(/^ru\//,"").slice(0,-10);
+    const alternate = lang === "en" ? "ru" : "en";
+    assert(page.includes('hreflang="'+lang+'" href="'+url+'"'),file);
+    assert.equal(page.includes('hreflang="'+alternate+'" href="'+sibling+'"'),urls.has(sibling),file);
+  }
+});
+
 test("Both blog indexes lead to the same canonical posts and only originals enter sitemaps", () => {
   const origin = "https://intsystems.github.io";
   const index = "/materials/blog/";

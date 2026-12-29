@@ -1,24 +1,25 @@
 ---
 import Layout from "./Layout.astro";
-import {articleBody,blogDate} from "../lib/blog";
+import {articleBody,blogDate,timestamp} from "../lib/blog";
 const {lang,post} = Astro.props;
 const p = post.data;
 const body = await articleBody(post.body);
 ---
 <Layout {lang} path={"/materials/blog/"+post.id+"/"} title={p.title} original="en"
   article={p} edits={[[p.title,post.filePath]]}>
-  <article lang="en" class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article lang="en" class="blog-post">
     <header class="blog-post__header">
-      <h1 class="blog-post__title page-heading" itemprop="headline">{p.title}</h1>
-      <ul class="blog-post__tags" itemprop="keywords">{p.tags.map(tag => <li>{tag}</li>)}</ul>
+      <h1 class="blog-post__title page-heading">{p.title}</h1>
+      <ul class="blog-post__tags">{p.tags.map(tag => <li>{tag}</li>)}</ul>
       <div class="blog-post__meta">
-        <time itemprop="datePublished" datetime={p.date+"T00:00:00+03:00"}>{blogDate(p.date,true)}</time>
+        <time datetime={timestamp(p.date)}>{blogDate(p.date,true)}</time>
+        {p.updated && <><span aria-hidden="true">·</span><time datetime={timestamp(p.updated)}>Updated {blogDate(p.updated,true)}</time></>}
         {p.read_time && <><span aria-hidden="true">·</span><span>{p.read_time} min</span></>}
-        <span aria-hidden="true">·</span><span itemprop="author">{p.authors.join(", ")}</span>
+        <span aria-hidden="true">·</span><span>{p.authors.join(", ")}</span>
       </div>
-      <p class="blog-post__summary" itemprop="description">{p.summary}</p>
+      <p class="blog-post__summary">{p.summary}</p>
     </header>
-    <div class="blog-post__content" itemprop="articleBody" set:html={body}/>
+    <div class="blog-post__content" set:html={body}/>
   </article>
   <script is:inline>
     window.MathJax = {tex:{

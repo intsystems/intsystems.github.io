@@ -71,7 +71,7 @@ export const collections = {
   blog: defineCollection({
     loader:source("content/blog","*.md"),
     schema:z.strictObject({
-      title:z.string().min(1),date,lang:z.literal("en").default("en"),
+      title:z.string().min(1),date,updated:date.optional(),lang:z.literal("en").default("en"),
       authors:z.array(z.string().min(1)).min(1),summary:z.string().min(1),
       tags:z.array(z.string()).default([]),cover:z.string().optional(),
       read_time:z.int().positive().optional(),order:z.int().positive().optional(),

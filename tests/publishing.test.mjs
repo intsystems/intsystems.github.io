@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {existsSync,readFileSync,readdirSync} from "node:fs";
 import test from "node:test";
+import {parse} from "yaml";
 
 const read = file => readFileSync(file,"utf8");
 const posts = readdirSync("content/blog").filter(file => file.endsWith(".md")).map(file => file.slice(0,-3));
@@ -19,6 +20,22 @@ test("Every article has one canonical URL, matching source, cover metadata and s
     const records = Array.from(page.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),m => JSON.parse(m[1]));
     const post = records.find(r => r["@type"] === "BlogPosting");
     assert.equal(post.url,url);
+    assert.equal(records.filter(r => r["@type"] === "BlogPosting").length,1,id);
+    assert(!page.includes('itemtype="https://schema.org/BlogPosting"'),id);
+    const data = parse(read("content/blog/"+id+".md").split(/^---\s*$/m)[1]);
+    assert.deepEqual(post.author.map(a => a.name),data.authors,id);
+    const published = data.date+"T00:00:00+03:00";
+    const modified = data.updated && data.updated+"T00:00:00+03:00";
+    assert.equal(post.datePublished,published,id);
+    assert.equal(post.dateModified,modified,id);
+    assert(read("dist/sitemap.xml").includes("<loc>"+url+"</loc><lastmod>"+(modified ?? published)+"</lastmod>"),id);
+    const figures = [...page.matchAll(/<img src="\/images\/blog\/[^>]+>/g)];
+    for (const [i,[tag]] of figures.entries()) {
+      assert.match(tag,/ width="[1-9]\d*"/,id);
+      assert.match(tag,/ height="[1-9]\d*"/,id);
+      assert.equal(tag.includes('loading="lazy"'),i > 0,id);
+      if (/alt="(?:|alt text|Placeholder:[^"]*)"/i.test(tag)) console.warn("Review figure text in "+id,tag);
+    }
     assert(post.headline && post.author.length && post.description && post.datePublished);
     assert(existsSync("dist"+new URL(post.image).pathname),id);
     assert.deepEqual(records.find(r => r["@type"] === "BreadcrumbList").itemListElement.map(item => item.item),
@@ -31,6 +48,8 @@ test("The Atom feed includes each canonical article once", () => {
     const xml = read("dist/"+file);
     assert(xml.includes('rel="self" href="'+origin+"/"+file+'"'));
     const entries = Array.from(xml.matchAll(/<entry .*?<\/entry>/gs), m => m[0]);
+    const dates = entries.map(entry => entry.match(/<updated>([^<]+)<\/updated>/)[1]);
+    assert.equal(xml.match(/<updated>([^<]+)<\/updated>/)[1],dates.sort().at(-1),file);
     const links = entries.map(entry => entry.match(/<link rel="alternate" href="([^"]+)"/)[1]);
     assert.deepEqual(links.sort(),posts.map(id => origin+"/materials/blog/"+id+"/").sort());
     const ids = entries.map(entry => entry.match(/<id>(.*?)<\/id>/)[1]);
@@ -54,7 +73,7 @@ test("The article migration keeps existing heading anchors and each TeX expressi
     for (const [,anchor] of previous.matchAll(/<h[1-6] id="([^"]+)"/g)) assert(page.includes('id="'+anchor+'"'),id+"#"+anchor);
     const source = read("content/blog/"+id+".md");
     const expressions = Array.from(source.matchAll(/(\$\$?)(.+?)\1/gs),m => clean(m[2]));
-    const body = page.split('itemprop="articleBody">')[1].split("</article>")[0];
+    const body = page.split('class="blog-post__content">')[1].split("</article>")[0];
     const rendered = Array.from(body.matchAll(/\\(?:\[|\()(.+?)\\(?:\]|\))/gs),m =>
       clean(m[1].replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&amp;","&").replaceAll("&#39;","'").replaceAll("&quot;",'"')));
     assert.deepEqual(rendered,expressions,id);

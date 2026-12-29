@@ -1,5 +1,5 @@
 ---
-description: "Department of Intelligent Systems, Blog"
+description: "Research notes from the Intelligent Systems Department at MIPT on machine learning, Bayesian inference, optimization, and open-source libraries."
 ---
 
 # Blog Posts

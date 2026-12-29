@@ -1,4 +1,4 @@
-import {articleBody,posts} from "../lib/blog";
+import {articleBody,posts,timestamp} from "../lib/blog";
 import {config} from "../lib/site";
 
 const escape = (s:string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
@@ -9,15 +9,15 @@ export function getStaticPaths() {
 
 export async function GET({params}) {
   const feed = config.url+"/"+params.feed+".xml";
+  const latest = posts.map(p => p.data.updated ?? p.data.date).sort().at(-1)!;
   const entries = await Promise.all(posts.map(async ({id,data,body}) => {
     const url = config.url+"/materials/blog/"+id;
     // Keep the entry IDs that subscribers received from Jekyll.
     const entryId = params.feed === "ru/feed/blog" ? config.url+"/ru/materials/blog/"+id : url;
-    const date = data.date+"T00:00:00+03:00";
     return `<entry xml:lang="en">
       <title>${escape(data.title)}</title>
       <link rel="alternate" href="${url}/"/>
-      <published>${date}</published><updated>${date}</updated>
+      <published>${timestamp(data.date)}</published><updated>${timestamp(data.updated ?? data.date)}</updated>
       <id>${entryId}</id>
       ${data.authors.map(name => "<author><name>"+escape(name)+"</name></author>").join("")}
       <summary>${escape(data.summary)}</summary>
@@ -30,7 +30,7 @@ export async function GET({params}) {
   <subtitle>${escape(config.description)}</subtitle>
   <link rel="self" href="${feed}"/>
   <link rel="alternate" href="${config.url}/"/>
-  <updated>${new Date().toISOString()}</updated>
+  <updated>${timestamp(latest)}</updated>
   <id>${feed}</id>
   ${entries.join("\n")}
 </feed>`,{headers:{"Content-Type":"application/atom+xml; charset=utf-8"}});
