@@ -86,7 +86,7 @@ try {
         // Jekyll has no seasonal decorations. Compare the underlying pages.
         images.push(await page.screenshot({
           fullPage:true, animations:"disabled",
-          style:".garland,.snowcap::after,.hero__snow{display:none!important}",
+          style:".garland,.santa-hat::after,.hero__snow{display:none!important}",
         }));
       }
       if (texts[0] !== texts[1]) {
