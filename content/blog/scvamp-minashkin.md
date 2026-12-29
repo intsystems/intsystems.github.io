@@ -104,7 +104,7 @@ Moreover, the point estimate converges to the Wiener filter $\hat{x} = \frac{P}{
 
 The authors verify empirically that the MSE trajectory of SC-VAMP follows the theoretical SE prediction precisely:
 
-![](/images/blog/scvamp_minashkin/fig1.png)
+![Measured SC-VAMP error closely follows state evolution and levels off after about six iterations.](/images/blog/scvamp_minashkin/fig1.png)
 ***Figure 1:** MSE convergence of SC-VAMP (blue) versus State Evolution theory (red dashed). The trajectories are indistinguishable, confirming that the Fisher-information-based Onsager correction is unbiased.*
 
 This confirms that the score-norm approximation does not break the decoupling principle. The algorithm still decomposes the high-dimensional problem into independent scalar Gaussian channels in the large-system limit.
@@ -123,7 +123,7 @@ As shown in Figure 1, SC-VAMP tracks the theoretical SE curve almost perfectly. 
 
 ### EXIT Chart Analysis
 
-![](/images/blog/scvamp_minashkin/fig2.png)
+![The alternating module updates form a staircase between the observation and denoising curves.](/images/blog/scvamp_minashkin/fig2.png)
 ***Figure 2:** EXIT-style analysis showing Module A (observation) and Module B (denoiser) transfer characteristics. The SE trajectory (green) and actual SC-VAMP trajectory (gray dashed) follow the characteristic curves and converge to the same fixed point.*
 
 The EXIT chart confirms that the score-based SISO modules correctly implement the MMSE estimator and that the mini-batch Fisher information estimator provides an accurate Onsager term.

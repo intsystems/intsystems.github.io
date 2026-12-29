@@ -18,6 +18,7 @@ try {
     cpSync(file,join(sandbox.path,file),{recursive:true});
   }
   symlinkSync(resolve("node_modules"),join(sandbox.path,"node_modules"),"dir");
+  symlinkSync(resolve("images"),join(sandbox.path,"images"),"dir");
   process.chdir(sandbox.path);
   const page = await browser.newPage({viewport:{width:390,height:840}});
   page.setDefaultTimeout(5000);
@@ -109,7 +110,7 @@ try {
     "# lecturers: [lastname_ii]":"lecturers: [primerova_m]",
   });
   await create("ru/materials/blog","content/blog/sample-post.md","post.md",{
-    'title: ""':'title: "Sample post"',"YYYY-MM-DD":"2026-12-21",
+    'title: ""':'title: "Sample post"',"YYYY-MM-DD":"2026-12-20\nupdated: 2026-12-21",
     "authors: []":"authors: [Ivan Testov]",'summary: ""':'summary: "Research notes"',
     "## Introduction":"## Introduction\n\nAn equation $x_i + y_i$.",
   });
@@ -135,7 +136,13 @@ try {
     const html = path => read("dist/"+prefix+path+"/index.html");
     assert(html("people/testov_fixture").includes(prefix ? "Биография для проверки" : "My <strong>first</strong> biography"));
     assert(html("materials/blog").includes('href="/materials/blog/sample-post/"'));
-    assert(html("materials/blog/sample-post").includes("content/blog/sample-post.md"));
+    const article = html("materials/blog/sample-post");
+    assert(article.includes("content/blog/sample-post.md"));
+    assert(article.includes('"datePublished":"2026-12-20T00:00:00+03:00"'));
+    assert(article.includes('"dateModified":"2026-12-21T00:00:00+03:00"'));
+    assert(article.includes("Updated December 21, 2026"));
+    assert(read("dist/"+prefix+"feed/blog.xml").includes(
+      "<published>2026-12-20T00:00:00+03:00</published><updated>2026-12-21T00:00:00+03:00</updated>"));
     assert(html("materials/blog/sample-post").includes("\\(x_i + y_i\\)"));
     assert(read("dist/"+prefix+"feed/blog.xml").includes("/materials/blog/sample-post/"));
     assert.equal(html("course/deep_learning").split('href="'+sheet.replace("&","&amp;")+'"').length-1,2);
@@ -156,6 +163,12 @@ try {
   assert.notEqual(rejected.status,0);
   assert(rejected.stderr.includes(report+":4:"),rejected.stderr);
   assert.match(rejected.stderr,/No matching enrollment/);
+  writeFileSync(profile,graduation);
+  const post = "content/blog/sample-post.md";
+  writeFileSync(post,read(post).replace("updated: 2026-12-21","updated: 2026-12-19"));
+  const badDate = spawnSync("node_modules/.bin/astro",["build"],{encoding:"utf8"});
+  assert.notEqual(badDate.status,0);
+  assert(badDate.stderr.includes(post+": publication and revision dates"),badDate.stderr);
   console.log("Direct source edits, all six templates, cohort import, enrollment history and invalid edit rejection passed.");
 } finally {
   process.chdir(root);

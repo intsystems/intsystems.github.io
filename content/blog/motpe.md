@@ -85,7 +85,7 @@ Points in the good set are then **weighted by their hypervolume contribution** �
 
 MOTPE uses **Expected Hypervolume Improvement (EHVI)** as its acquisition function. Remarkably, after derivation, EHVI simplifies to:
 
-![alt text](/images/blog/EHVI.png)
+![Expected hypervolume improvement is proportional to the reciprocal of gamma plus (one minus gamma) times g(xᵢ) divided by l(xᵢ).](/images/blog/EHVI.png)
 
 
 This means: **To maximize EHVI, simply maximize the ratio l(xᵢ) / g(xᵢ)** — exactly the same as in single-objective TPE! No complex EHVI calculations are needed.

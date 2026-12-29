@@ -18,7 +18,7 @@ const actions = [{title:ru ? "Добавить статью" : "Add a post",temp
       <article lang="en" class:list={["blog-card",{"blog-card--featured":i===0}]}>
         <a class="blog-card__link" href={"/materials/blog/"+id+"/"}>
           <div class:list={["blog-card__cover",{"blog-card__cover--placeholder":!p.cover}]}>
-            {p.cover ? <img src={p.cover} alt={p.title+" cover"} loading="lazy"/> : <span>{p.tags[0] ?? "Blog"}</span>}
+            {p.cover ? <img src={p.cover} alt={p.title+" cover"} loading={i === 0 ? "eager" : "lazy"}/> : <span>{p.tags[0] ?? "Blog"}</span>}
           </div>
           <div class="blog-card__body">
             <div class="blog-card__meta">

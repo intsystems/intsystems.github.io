@@ -15,6 +15,7 @@ import Course from "../components/Course.astro";
 import Semester from "../components/Semester.astro";
 import Students from "../components/Students.astro";
 import { languages, translations, people, courses, description, text, now, hasProfile, instructors, teams, semesters, today, materials } from "../lib/site";
+import { pageSummary } from "../lib/summary";
 import { localized, directoryGroup } from "../lib/registry";
 
 export async function getStaticPaths() {
@@ -87,7 +88,8 @@ material ? <Material {lang} {material}/> :
 post ? <Post {lang} {post}/> : slug === "materials/blog" ? <Blog {lang}/> :
 slug === "" ? <Home {lang}/> : slug === "admission" ? <Admission {lang}/> :
 archive ? <Research {lang} {archive} path={"/"+slug+"/"}/> :
-<Layout {lang} {title} path={"/"+slug+"/"} {edits} {actions}>
+<Layout {lang} {title} path={"/"+slug+"/"} {edits} {actions}
+  description={pageSummary(lang,slug,title,person ?? course,(bio ?? sections[0])?.body)}>
   {person && <Profile {person} {lang} {bio}/>}
   {course && <Course {course} {title} {lang} {sections} data={files?.data}/>}
   {slug === "course" && <>

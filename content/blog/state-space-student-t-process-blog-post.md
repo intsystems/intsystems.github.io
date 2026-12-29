@@ -278,7 +278,7 @@ The experiments in the presentation compare naive inference with the state-space
 
 The first experiment demonstrates the speed advantage of the state-space formulation. Instead of building and factorizing the full covariance matrix, the model updates a compact latent state sequentially. This is where the linear-time scaling becomes visible in practice.
 
-![](/images/blog/ss-tp/figure1.png)
+![State-space Student-t inference takes much less time than naive inference as the dataset approaches 10,000 points.](/images/blog/ss-tp/figure1.png)
 
 *Figure 1: computational efficiency of naive inference versus the state-space method.*
 
@@ -294,7 +294,7 @@ The second experiment compares several data regimes:
 
 These settings test both accuracy and robustness. On clean Gaussian data, the GP and TP behave similarly. On contaminated data, the Student-t model is more stable and produces more meaningful uncertainty estimates.
 
-![](/images/blog/ss-tp/figure2.png)
+![Mean squared error and log-likelihood for Gaussian and Student-t processes with naive and state-space inference across five datasets.](/images/blog/ss-tp/figure2.png)
 
 *Figure 2: comparison of naive and state-space inference for GP and TP, with average MSE and log-likelihood.*
 
@@ -302,7 +302,7 @@ These settings test both accuracy and robustness. On clean Gaussian data, the GP
 
 A particularly useful application is interpolation of missing or unreliable measurements. In such settings, the Student-t process is usually more conservative around suspicious regions and more confident elsewhere, which improves reconstruction quality.
 
-![](/images/blog/ss-tp/figure3.png)
+![Gaussian and Student-t interpolation along the same route, with uncertainty highlighted around missing or unreliable observations.](/images/blog/ss-tp/figure3.png)
 
 *Figure 3: interpolation of missing observations with wider uncertainty around corrupted regions.*
 
